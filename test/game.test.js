@@ -16,6 +16,16 @@ function playPlacements(game, die) {
   return { game, taps };
 }
 
+/** Micha starts; all 15 rounds are played and ended. */
+function playToGameOver() {
+  const die = constantDie(9);
+  let game = newGame({}, fixedDie(MICHA_STARTS));
+  for (let i = 0; i < 15; i++) {
+    game = applyAction(playPlacements(game, die).game, { type: 'endRound' }, die);
+  }
+  return game;
+}
+
 const MICHA_THEN_ANDY = { micha: 1, andy: 1 };
 const MICHA_ONLY = { micha: 1, andy: 0 };
 
@@ -204,11 +214,7 @@ describe('zweite Zeile der Statuszeile', () => {
   });
 
   it('bei Spielende ist sie leer', () => {
-    const die = constantDie(9);
-    let game = newGame({}, fixedDie(MICHA_STARTS));
-    for (let i = 0; i < 15; i++) {
-      game = applyAction(playPlacements(game, die).game, { type: 'endRound' }, die);
-    }
+    const game = playToGameOver();
 
     expect(currentStep(game)).toBe('gameOver');
     expect(statusNote(game)).toBeNull();
@@ -253,11 +259,7 @@ describe('Andys Wurf in der Anzeige', () => {
   });
 
   it('nach der letzten Runde ist kein Wurf mehr frisch', () => {
-    const die = constantDie(9);
-    let game = newGame({}, fixedDie(MICHA_STARTS));
-    for (let i = 0; i < 15; i++) {
-      game = applyAction(playPlacements(game, die).game, { type: 'endRound' }, die);
-    }
+    const game = playToGameOver();
 
     expect(currentStep(game)).toBe('gameOver');
     expect(andyRoll(game)?.justRolled ?? false).toBe(false);
