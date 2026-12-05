@@ -1,19 +1,20 @@
 // Oberfläche: renders the state and sends actions to the Spiellogik. No game logic here.
 
-import { LAST_ROUND, applyAction, currentStep, newGame } from './game.js';
+import { LAST_ROUND, applyAction, currentStep, newGame, nextAction } from './game.js';
 
 const rollD12 = () => Math.floor(Math.random() * 12) + 1;
 
+// Until #5 (storage, confirmed „Neue Partie“), reloading the page starts a new game.
 let state = newGame({}, rollD12);
 
 const START_PLAYER_TEXT = { micha: 'Du beginnst diese Runde', andy: 'Andy beginnt diese Runde' };
 
-/** Per step: status text, button label and the action the button sends (null = new game). */
+/** Per step: status text and the label of the button that sends the next action. */
 const STEPS = {
-  micha: { text: 'Du setzt', button: 'Gesetzt', action: 'michaPlaces' },
-  andy: { text: 'Andy setzt', button: 'Andy setzt', action: 'andyPlaces' },
-  roundEnd: { text: 'Alle Targi gesetzt', button: 'Runde beenden', action: 'endRound' },
-  gameOver: { text: 'Partie zu Ende', button: 'Neue Partie', action: null },
+  micha: { text: 'Du setzt', button: 'Gesetzt' },
+  andy: { text: 'Andy setzt', button: 'Andy setzt' },
+  roundEnd: { text: 'Alle Targi gesetzt', button: 'Runde beenden' },
+  gameOver: { text: 'Partie zu Ende', button: null },
 };
 
 const el = (id) => document.getElementById(id);
@@ -21,7 +22,6 @@ const el = (id) => document.getElementById(id);
 function render() {
   const step = currentStep(state);
   const view = STEPS[step];
-
   const over = step === 'gameOver';
 
   el('round').textContent = `Runde ${state.round} / ${LAST_ROUND}`;
@@ -29,9 +29,10 @@ function render() {
   el('start-player').hidden = over;
   el('start-player').textContent = START_PLAYER_TEXT[state.startPlayer];
   el('reminder').hidden = step !== 'roundEnd';
-  el('next').textContent = view.button;
+  el('next').hidden = !view.button;
+  el('next').textContent = view.button ?? '';
 
-  el('placement-roll').parentElement.hidden = over;
+  el('placement').hidden = over;
   const last = state.andyPlacements.at(-1);
   el('placement-roll').hidden = !last;
   el('placement-roll').textContent = last ? String(last.roll) : '';
@@ -41,8 +42,7 @@ function render() {
 }
 
 el('next').addEventListener('click', () => {
-  const { action } = STEPS[currentStep(state)];
-  state = action ? applyAction(state, { type: action }, rollD12) : newGame({}, rollD12);
+  state = applyAction(state, { type: nextAction(state) }, rollD12);
   render();
 });
 

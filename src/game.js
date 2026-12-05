@@ -30,18 +30,27 @@ export function currentStep(state) {
   return placed % 2 === 0 ? state.startPlayer : otherPlayer(state.startPlayer);
 }
 
-function expectStep(state, step, action) {
-  const actual = currentStep(state);
-  if (actual !== step) throw new Error(`${action.type} not allowed at step ${actual}`);
+/** The one action that moves the game on from each step; none once the game is over. */
+const ACTION_FOR_STEP = { micha: 'michaPlaces', andy: 'andyPlaces', roundEnd: 'endRound' };
+
+/** The action type that moves the game on, or null after the last round. */
+export function nextAction(state) {
+  return ACTION_FOR_STEP[currentStep(state)] ?? null;
+}
+
+function expectNextAction(state, actionType) {
+  if (nextAction(state) !== actionType) {
+    throw new Error(`${actionType} not allowed at step ${currentStep(state)}`);
+  }
 }
 
 export function applyAction(state, action, die) {
   switch (action.type) {
     case 'michaPlaces':
-      expectStep(state, 'micha', action);
+      expectNextAction(state, action.type);
       return { ...state, michaPlaced: state.michaPlaced + 1 };
     case 'andyPlaces': {
-      expectStep(state, 'andy', action);
+      expectNextAction(state, action.type);
       const roll = die();
       return {
         ...state,
@@ -49,7 +58,7 @@ export function applyAction(state, action, die) {
       };
     }
     case 'endRound':
-      expectStep(state, 'roundEnd', action);
+      expectNextAction(state, action.type);
       if (state.round === LAST_ROUND) return { ...state, allRoundsPlayed: true };
       return {
         ...state,

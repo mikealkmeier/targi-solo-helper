@@ -75,7 +75,7 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 ### Module
 
 1. **Spiellogik (game)**, das tiefe Modul und die einzige Test-Seam. Es kennt weder DOM noch Speicher.
-   - Schnittstelle: eine Funktion, die aus Einstellungen (eingeschaltete Bereiche) und einem Würfel eine neue Partie erzeugt, und eine Funktion, die zu einem Zustand und einer Aktion den Folgezustand liefert.
+   - Schnittstelle: eine Funktion, die aus Einstellungen (eingeschaltete Bereiche) und einem Würfel eine neue Partie erzeugt, und eine Funktion, die zu einem Zustand und einer Aktion den Folgezustand liefert. Dazu kommen lesende Abfragen auf den Zustand: welcher Schritt dran ist (Micha setzt, Andy setzt, Rundenende, Partie zu Ende) und welche Aktion weiterführt. Die Oberfläche fragt diese ab, statt den Ablauf selbst zu kennen.
    - Der Würfel wird hineingereicht, als Funktion, die eine Zahl von 1 bis 12 liefert. Im Browser ist er zufällig, in Tests liefert er feste Folgen.
    - Aktionen, mindestens: Micha hat gesetzt, Andy setzt (löst den Einsetzwurf aus), Runde beenden, Zurück, Spielende (mit Grund: letzte Runde oder zwölfte Stammeskarte; mit Michas Siegpunkten und den abgehakten Aufgaben).
    - Der Zustand ist reine, JSON-serialisierbare Daten: Einstellungen, ausgewürfelte Aufgaben und Hindernis (je mit Würfelzahl und wirksamem Eintrag), Startspieler, aktuelle Runde, Position im Setzablauf, Andys Einsetzwürfe dieser Runde, Verlauf für Zurück, Ergebnis.

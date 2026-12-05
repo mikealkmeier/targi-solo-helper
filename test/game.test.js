@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyAction, currentStep, newGame } from '../src/game.js';
+import { applyAction, currentStep, newGame, nextAction } from '../src/game.js';
 
 /** Start roll: even → Micha places first, odd → Andy. */
 const MICHA_STARTS = 2;
@@ -116,6 +116,20 @@ describe('Runden', () => {
     expect(() => applyAction(game, { type: 'endRound' }, fixedDie())).toThrow();
     expect(() => applyAction(game, { type: 'michaPlaces' }, fixedDie())).toThrow();
     expect(() => applyAction(game, { type: 'andyPlaces' }, fixedDie(9))).toThrow();
+    expect(nextAction(game)).toBeNull();
+  });
+});
+
+describe('nächste Aktion', () => {
+  it('nennt je Schritt die Aktion, die weiterführt', () => {
+    let game = newGame({}, fixedDie(MICHA_STARTS));
+    expect(nextAction(game)).toBe('michaPlaces');
+
+    game = applyAction(game, { type: 'michaPlaces' }, fixedDie());
+    expect(nextAction(game)).toBe('andyPlaces');
+
+    game = playPlacements(game, constantDie(5)).game;
+    expect(nextAction(game)).toBe('endRound');
   });
 });
 
