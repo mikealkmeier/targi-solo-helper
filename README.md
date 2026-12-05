@@ -2,6 +2,8 @@
 
 Ein Spielbegleiter im Browser für das Brettspiel Targi: Rundenablauf, Punktezählung und Regelnachschlagen am echten Spielbrett.
 
+**App öffnen:** <https://mikealkmeier.github.io/targi-solo-helper/>
+
 Anforderungen: [`docs/spec.md`](docs/spec.md) · Begriffe: [`GLOSSARY.md`](GLOSSARY.md) · Entscheidungen: [`docs/adr/`](docs/adr/)
 
 ## Entwicklung
