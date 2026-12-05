@@ -10,14 +10,24 @@
 </head>
 <body>
   <main>
-    <h1>Targi Solo-Helfer</h1>
+    <header class="topbar">
+      <h1>Targi Solo-Helfer</h1>
+      <p id="round" class="round"></p>
+    </header>
 
-    <section class="placement" aria-live="polite">
-      <p id="placement-roll" class="roll" hidden></p>
-      <p id="placement-card" class="card">Tippe „Andy setzt“ für den Einsetzwurf.</p>
+    <section class="status" aria-live="polite">
+      <p id="step" class="step"></p>
+      <p id="start-player" class="start-player"></p>
     </section>
 
-    <button id="andy-places" type="button" class="primary">Andy setzt</button>
+    <section id="placement" class="placement" aria-live="polite">
+      <p id="placement-roll" class="roll" hidden></p>
+      <p id="placement-card" class="card"></p>
+    </section>
+
+    <p id="reminder" class="reminder" hidden>Andys Karten abwerfen</p>
+
+    <button id="next" type="button" class="primary"></button>
   </main>
 </body>
 </html>

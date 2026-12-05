@@ -10,6 +10,8 @@
 
 * { box-sizing: border-box; }
 
+[hidden] { display: none !important; }
+
 body {
   margin: 0;
   min-height: 100dvh;
@@ -28,6 +30,43 @@ main {
 h1 {
   margin: 0;
   font-size: 1.25rem;
+}
+
+.topbar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.round {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status { text-align: center; }
+
+.step {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.start-player {
+  margin: 0.25rem 0 0;
+  opacity: 0.75;
+}
+
+.reminder {
+  margin: 0;
+  padding: 1rem;
+  border: 2px solid var(--accent);
+  border-radius: 0.75rem;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 600;
 }
 
 .placement {

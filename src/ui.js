@@ -1,24 +1,48 @@
 // Oberfläche: renders the state and sends actions to the Spiellogik. No game logic here.
 
-import { applyAction, newGame } from './game.js';
+import { LAST_ROUND, applyAction, currentStep, newGame, nextAction } from './game.js';
 
 const rollD12 = () => Math.floor(Math.random() * 12) + 1;
 
+// Until #5 (storage, confirmed „Neue Partie“), reloading the page starts a new game.
 let state = newGame({}, rollD12);
 
-const rollEl = document.getElementById('placement-roll');
-const cardEl = document.getElementById('placement-card');
+const START_PLAYER_TEXT = { micha: 'Du beginnst diese Runde', andy: 'Andy beginnt diese Runde' };
+
+/** Per step: status text and the label of the button that sends the next action. */
+const STEPS = {
+  micha: { text: 'Du setzt', button: 'Gesetzt' },
+  andy: { text: 'Andy setzt', button: 'Andy setzt' },
+  roundEnd: { text: 'Alle Targi gesetzt', button: 'Runde beenden' },
+  gameOver: { text: 'Partie zu Ende', button: null },
+};
+
+const el = (id) => document.getElementById(id);
 
 function render() {
+  const step = currentStep(state);
+  const view = STEPS[step];
+  const over = step === 'gameOver';
+
+  el('round').textContent = `Runde ${state.round} / ${LAST_ROUND}`;
+  el('step').textContent = view.text;
+  el('start-player').hidden = over;
+  el('start-player').textContent = START_PLAYER_TEXT[state.startPlayer];
+  el('reminder').hidden = step !== 'roundEnd';
+  el('next').hidden = !view.button;
+  el('next').textContent = view.button ?? '';
+
+  el('placement').hidden = over;
   const last = state.andyPlacements.at(-1);
-  if (!last) return;
-  rollEl.hidden = false;
-  rollEl.textContent = String(last.roll);
-  cardEl.textContent = `Karte ${last.edgeCard.number}, ${last.edgeCard.name}`;
+  el('placement-roll').hidden = !last;
+  el('placement-roll').textContent = last ? String(last.roll) : '';
+  el('placement-card').textContent = last
+    ? `Karte ${last.edgeCard.number}, ${last.edgeCard.name}`
+    : 'Noch kein Einsetzwurf in dieser Runde.';
 }
 
-document.getElementById('andy-places').addEventListener('click', () => {
-  state = applyAction(state, { type: 'andyPlaces' }, rollD12);
+el('next').addEventListener('click', () => {
+  state = applyAction(state, { type: nextAction(state) }, rollD12);
   render();
 });
 
