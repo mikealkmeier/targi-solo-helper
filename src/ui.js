@@ -1,6 +1,6 @@
 // Oberfläche: renders the state and sends actions to the Spiellogik. No game logic here.
 
-import { LAST_ROUND, applyAction, currentStep, newGame, nextAction } from './game.js';
+import { LAST_ROUND, applyAction, boardPlan, currentStep, newGame, nextAction } from './game.js';
 
 const rollD12 = () => Math.floor(Math.random() * 12) + 1;
 
@@ -18,6 +18,29 @@ const STEPS = {
 };
 
 const el = (id) => document.getElementById(id);
+
+const ANDY_LABEL = { current: ', Andy setzt hier', earlier: ', Andy hat hier gesetzt' };
+
+/** Draws the Brettplan cells around the centre, exactly as the Spiellogik describes them. */
+function renderBoard() {
+  const board = el('board');
+  board.querySelectorAll('.board-cell').forEach((cell) => cell.remove());
+  for (const cell of boardPlan(state)) {
+    const div = document.createElement('div');
+    div.className = 'board-cell';
+    div.style.gridRow = String(cell.row + 1);
+    div.style.gridColumn = String(cell.col + 1);
+    div.textContent = String(cell.card);
+    div.toggleAttribute('data-corner', cell.corner);
+    div.toggleAttribute('data-robber', cell.robber);
+    if (cell.andyMark) div.dataset.andy = cell.andyMark;
+    div.setAttribute(
+      'aria-label',
+      `Karte ${cell.card}${ANDY_LABEL[cell.andyMark] ?? ''}${cell.robber ? ', Räuber' : ''}`,
+    );
+    board.append(div);
+  }
+}
 
 function render() {
   const step = currentStep(state);
@@ -39,6 +62,7 @@ function render() {
   el('placement-card').textContent = last
     ? `Karte ${last.edgeCard.number}, ${last.edgeCard.name}`
     : 'Noch kein Einsetzwurf in dieser Runde.';
+  renderBoard();
 }
 
 el('next').addEventListener('click', () => {

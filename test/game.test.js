@@ -1,9 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { applyAction, currentStep, newGame, nextAction } from '../src/game.js';
-
-/** Start roll: even → Micha places first, odd → Andy. */
-const MICHA_STARTS = 2;
-const ANDY_STARTS = 1;
+import { ANDY_STARTS, MICHA_STARTS, constantDie, fixedDie } from './helpers.js';
 
 const ACTION_FOR_STEP = { micha: 'michaPlaces', andy: 'andyPlaces' };
 
@@ -15,17 +12,6 @@ function playPlacements(game, die) {
     game = applyAction(game, { type: ACTION_FOR_STEP[currentStep(game)] }, die);
   }
   return { game, steps };
-}
-
-/** A die that always rolls the same number. */
-const constantDie = (roll) => () => roll;
-
-/** A die that returns the given rolls in order and fails loudly when exhausted. */
-function fixedDie(...rolls) {
-  return () => {
-    if (rolls.length === 0) throw new Error('fixedDie: no rolls left');
-    return rolls.shift();
-  };
 }
 
 describe('Startspieler', () => {

@@ -21,3 +21,30 @@ export function edgeCardForRoll(roll) {
   if (!Number.isInteger(roll) || !card) throw new RangeError(`Invalid W12 roll: ${roll}`);
   return { ...card };
 }
+
+/**
+ * Kartenring → Brettplan cell in a 5×5 grid (row, col from 0). Card 1 top left,
+ * clockwise; the corners 1, 5, 9 and 13 sit on the grid corners. Index = card − 1.
+ */
+const RING_CELLS = [
+  [0, 0], [0, 1], [0, 2], [0, 3],
+  [0, 4], [1, 4], [2, 4], [3, 4],
+  [4, 4], [4, 3], [4, 2], [4, 1],
+  [4, 0], [3, 0], [2, 0], [1, 0],
+];
+
+/** Number of cards in the Kartenring. */
+export const CARD_COUNT = RING_CELLS.length;
+
+/** The corners of the Kartenring; the other twelve are the Randkarten. */
+export const CORNER_CARDS = [1, 5, 9, 13];
+
+/** The Räuber stands on card r + 1 in round r. */
+export const robberCard = (round) => round + 1;
+
+export function ringCell(card) {
+  const cell = RING_CELLS[card - 1];
+  if (!Number.isInteger(card) || !cell) throw new RangeError(`Invalid card: ${card}`);
+  const [row, col] = cell;
+  return { row, col };
+}
