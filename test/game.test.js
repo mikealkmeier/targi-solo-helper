@@ -28,9 +28,9 @@ describe('Einsetzwurf', () => {
     [7, 10, 'Fata Morgana'],
     [8, 11, 'Silberschmied'],
     [9, 12, 'Pfeffer'],
-    [10, 13, 'Karawane'],
-    [11, 14, 'Stammeserweiterung'],
-    [12, 15, 'Salz'],
+    [10, 14, 'Karawane'],
+    [11, 15, 'Stammeserweiterung'],
+    [12, 16, 'Salz'],
   ])('Wurf %i → Karte %i, %s', (roll, number, name) => {
     const next = applyAction(newGame({}, fixedDie()), { type: 'andyPlaces' }, fixedDie(roll));
 
@@ -43,7 +43,14 @@ describe('Einsetzwurf', () => {
     game = applyAction(game, { type: 'andyPlaces' }, die);
     game = applyAction(game, { type: 'andyPlaces' }, die);
 
-    expect(game.andyPlacements.map((p) => p.edgeCard.number)).toEqual([2, 15]);
+    expect(game.andyPlacements.map((p) => p.edgeCard.number)).toEqual([2, 16]);
+  });
+
+  // Regression #10: rolls 10–12 pointed one card too low, roll 10 onto corner 13.
+  it.each([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])('Wurf %i landet nicht auf einer Ecke', (roll) => {
+    const next = applyAction(newGame({}, fixedDie()), { type: 'andyPlaces' }, fixedDie(roll));
+
+    expect([1, 5, 9, 13]).not.toContain(next.andyPlacements.at(-1).edgeCard.number);
   });
 
   it.each([0, 13, 2.5])('ein Würfel außerhalb 1–12 (%s) wird abgelehnt', (roll) => {
