@@ -50,7 +50,7 @@ h1 {
 
 .step {
   margin: 0;
-  font-size: 2rem;
+  font-size: 1.5rem;
   font-weight: 700;
 }
 
@@ -169,6 +169,12 @@ h1 {
   font-size: 4rem;
   font-weight: 700;
   line-height: 1;
+}
+
+.roll-nth {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 .card {

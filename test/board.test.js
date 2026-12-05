@@ -11,8 +11,8 @@ function advance(game, n, die = constantDie(1)) {
   return game;
 }
 
-/** A game at the start of the given round (6 placements + round end per round). */
-const gameInRound = (round) => advance(newGame({}, fixedDie(MICHA_STARTS)), 7 * (round - 1));
+/** A game at the start of the given round (3 taps „Gesetzt“ + round end per round). */
+const gameInRound = (round) => advance(newGame({}, fixedDie(MICHA_STARTS)), 4 * (round - 1));
 
 const cellOf = (plan, card) => plan.find((cell) => cell.card === card);
 const robberCards = (plan) => plan.filter((cell) => cell.robber).map((cell) => cell.card);
@@ -75,30 +75,31 @@ describe('Andys Einsetzwürfe auf dem Brettplan', () => {
   });
 
   it('der aktuelle Wurf ist „current“, die früheren der Runde „earlier“', () => {
-    // Micha starts: Micha, Andy (W12 1 → Karte 2), Micha, Andy (W12 7 → Karte 10)
-    const game = advance(gameInRound(1), 4, fixedDie(1, 7));
+    // Micha starts; each tap rolls for Andy: W12 1 → Karte 2, W12 7 → Karte 10
+    const game = advance(gameInRound(1), 2, fixedDie(1, 7));
 
     expect(andyMarks(boardPlan(game))).toEqual({ 2: 'earlier', 10: 'current' });
   });
 
   it('dieselbe Karte zweimal gewürfelt: die Zelle zeigt den aktuellen Wurf', () => {
-    const game = advance(gameInRound(1), 4, fixedDie(5, 5));
+    const game = advance(gameInRound(1), 2, fixedDie(5, 5));
 
     expect(andyMarks(boardPlan(game))).toEqual({ 7: 'current' });
   });
 
   it('würfelt Andy die Räuberkarte, zeigt die Zelle beide Markierungen', () => {
     // Runde 1: Räuber auf Karte 2, W12 1 → Karte 2
-    const game = advance(gameInRound(1), 2, fixedDie(1));
+    const game = advance(gameInRound(1), 1, fixedDie(1));
 
     expect(cellOf(boardPlan(game), 2)).toMatchObject({ andyMark: 'current', robber: true });
   });
 
   it('nach dem Rundenende sind die Würfe der Vorrunde nicht mehr markiert', () => {
-    const game = advance(gameInRound(1), 7, constantDie(9));
+    // Runde 1: W12 9 → Karte 12, dreimal; Andy beginnt Runde 2: W12 1 → Karte 2
+    const game = advance(gameInRound(1), 4, fixedDie(9, 9, 9, 1));
 
     expect(game.round).toBe(2);
-    expect(andyMarks(boardPlan(game))).toEqual({});
+    expect(andyMarks(boardPlan(game))).toEqual({ 2: 'current' });
   });
 });
 

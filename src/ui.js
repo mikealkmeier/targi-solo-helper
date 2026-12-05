@@ -1,6 +1,6 @@
 // Oberfläche: renders the state and sends actions to the Spiellogik. No game logic here.
 
-import { LAST_ROUND, applyAction, boardPlan, currentStep, newGame, nextAction } from './game.js';
+import { LAST_ROUND, andyRoll, applyAction, boardPlan, currentStep, newGame, nextAction } from './game.js';
 
 const rollD12 = () => Math.floor(Math.random() * 12) + 1;
 
@@ -9,13 +9,21 @@ let state = newGame({}, rollD12);
 
 const START_PLAYER_TEXT = { micha: 'Du beginnst diese Runde', andy: 'Andy beginnt diese Runde' };
 
-/** Per step: status text and the label of the button that sends the next action. */
+/**
+ * Per step: status text, the text when the last tap also rolled for Andy (his
+ * move is named first), and the label of the button that sends the next action.
+ */
 const STEPS = {
-  micha: { text: 'Du setzt', button: 'Gesetzt' },
-  andy: { text: 'Andy setzt', button: 'Andy setzt' },
-  roundEnd: { text: 'Alle Targi gesetzt', button: 'Runde beenden' },
+  micha: { text: 'Du setzt', afterAndy: (andy) => `${andy}, dann du`, button: 'Gesetzt' },
+  roundEnd: {
+    text: 'Alle Targi gesetzt',
+    afterAndy: (andy) => `${andy}. Alle Targi gesetzt`,
+    button: 'Runde beenden',
+  },
   gameOver: { text: 'Partie zu Ende', button: null },
 };
+
+const andyMoveText = ({ edgeCard }) => `Andy setzt auf Karte ${edgeCard.number} (${edgeCard.name})`;
 
 const el = (id) => document.getElementById(id);
 
@@ -46,9 +54,10 @@ function render() {
   const step = currentStep(state);
   const view = STEPS[step];
   const over = step === 'gameOver';
+  const andy = andyRoll(state);
 
   el('round').textContent = `Runde ${state.round} / ${LAST_ROUND}`;
-  el('step').textContent = view.text;
+  el('step').textContent = andy?.justRolled && view.afterAndy ? view.afterAndy(andyMoveText(andy)) : view.text;
   el('start-player').hidden = over;
   el('start-player').textContent = START_PLAYER_TEXT[state.startPlayer];
   el('reminder').hidden = step !== 'roundEnd';
@@ -56,11 +65,12 @@ function render() {
   el('next').textContent = view.button ?? '';
 
   el('placement').hidden = over;
-  const last = state.andyPlacements.at(-1);
-  el('placement-roll').hidden = !last;
-  el('placement-roll').textContent = last ? String(last.roll) : '';
-  el('placement-card').textContent = last
-    ? `Karte ${last.edgeCard.number}, ${last.edgeCard.name}`
+  el('placement-roll').hidden = !andy;
+  el('placement-roll').textContent = andy ? String(andy.roll) : '';
+  el('placement-nth').hidden = !andy;
+  el('placement-nth').textContent = andy ? `Andys ${andy.nth}. von ${andy.of}` : '';
+  el('placement-card').textContent = andy
+    ? `Karte ${andy.edgeCard.number}, ${andy.edgeCard.name}`
     : 'Noch kein Einsetzwurf in dieser Runde.';
   renderBoard();
 }
