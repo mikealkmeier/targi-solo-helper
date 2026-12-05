@@ -87,27 +87,30 @@ function andyPlacesIfHisTurn(state, die) {
   };
 }
 
-export function applyAction(state, action, die) {
+/** The state after the action itself, before Andy's Einsetzwurf it may trigger. */
+function actionResult(state, action) {
   switch (action.type) {
     case 'michaPlaces':
       expectNextAction(state, action.type);
-      return andyPlacesIfHisTurn({ ...state, michaPlaced: state.michaPlaced + 1 }, die);
+      return { ...state, michaPlaced: state.michaPlaced + 1 };
     case 'endRound':
       expectNextAction(state, action.type);
       if (state.round === LAST_ROUND) return { ...state, allRoundsPlayed: true };
-      return andyPlacesIfHisTurn(
-        {
-          ...state,
-          round: state.round + 1,
-          startPlayer: otherPlayer(state.startPlayer),
-          michaPlaced: 0,
-          andyPlacements: [],
-        },
-        die,
-      );
+      return {
+        ...state,
+        round: state.round + 1,
+        startPlayer: otherPlayer(state.startPlayer),
+        michaPlaced: 0,
+        andyPlacements: [],
+      };
     default:
       throw new Error(`Unknown action: ${action.type}`);
   }
+}
+
+/** The state after the action, including Andy's Einsetzwurf if the action makes it his turn. */
+export function applyAction(state, action, die) {
+  return andyPlacesIfHisTurn(actionResult(state, action), die);
 }
 
 /**

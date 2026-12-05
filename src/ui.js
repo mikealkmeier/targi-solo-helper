@@ -14,16 +14,16 @@ const START_PLAYER_TEXT = { micha: 'Du beginnst diese Runde', andy: 'Andy beginn
  * move is named first), and the label of the button that sends the next action.
  */
 const STEPS = {
-  micha: { text: 'Du setzt', afterAndy: (andy) => `${andy}, dann du`, button: 'Gesetzt' },
+  micha: { text: 'Du setzt', afterAndy: (andyText) => `${andyText}, dann du`, button: 'Gesetzt' },
   roundEnd: {
     text: 'Alle Targi gesetzt',
-    afterAndy: (andy) => `${andy}. Alle Targi gesetzt`,
+    afterAndy: (andyText) => `${andyText}. Alle Targi gesetzt`,
     button: 'Runde beenden',
   },
   gameOver: { text: 'Partie zu Ende', button: null },
 };
 
-const andyMoveText = ({ edgeCard }) => `Andy setzt auf Karte ${edgeCard.number} (${edgeCard.name})`;
+const andyPlacesText = ({ edgeCard }) => `Andy setzt auf Karte ${edgeCard.number} (${edgeCard.name})`;
 
 const el = (id) => document.getElementById(id);
 
@@ -57,7 +57,7 @@ function render() {
   const andy = andyRoll(state);
 
   el('round').textContent = `Runde ${state.round} / ${LAST_ROUND}`;
-  el('step').textContent = andy?.justRolled && view.afterAndy ? view.afterAndy(andyMoveText(andy)) : view.text;
+  el('step').textContent = andy?.justRolled && view.afterAndy ? view.afterAndy(andyPlacesText(andy)) : view.text;
   el('start-player').hidden = over;
   el('start-player').textContent = START_PLAYER_TEXT[state.startPlayer];
   el('reminder').hidden = step !== 'roundEnd';
