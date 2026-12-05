@@ -35,8 +35,9 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 10. Als Micha möchte ich die aktuelle Runde sehen, damit ich immer weiß, wo wir in der Partie stehen.
 11. Als Micha möchte ich sehen, wer gerade eine Targi-Figur setzt, abwechselnd ich und Andy mit je drei Figuren, damit ich die Reihenfolge nicht verliere.
 12. Als Micha möchte ich, dass in jeder Runde der Startspieler zuerst setzt, damit die Reihenfolge den Regeln folgt.
-13. Als Micha möchte ich mein eigenes Setzen mit einem Tipp bestätigen, damit die App zu Andys Zug weitergeht.
-14. Als Micha möchte ich, dass die App für Andy den Einsetzwurf macht und die Würfelzahl und die Randkarte (Nummer und Name) zeigt, damit ich seine Figur sofort aufs Brett stellen kann.
+13. Als Micha möchte ich mein eigenes Setzen mit einem Tipp bestätigen, damit die App mit demselben Tipp gleich Andys Zug ausführt, ohne dass ich ein zweites Mal tippe.
+14. Als Micha möchte ich, dass die App für Andy den Einsetzwurf von selbst macht, sobald Andy an der Reihe ist, und die Würfelzahl, die Randkarte (Nummer und Name) und den wievielten Wurf der Runde („Andys 2. von 3“) zeigt, damit ich seine Figur sofort aufs Brett stellen kann und auch eine wiederholte Würfelzahl als neuen Wurf erkenne.
+14a. Als Micha möchte ich, dass die Statuszeile nach Andys Wurf zuerst seinen Zug und dann meinen nennt (etwa „Andy setzt auf Karte 7 (Name), dann du“), damit ich am Brett die richtige Reihenfolge einhalte.
 15. Als Micha möchte ich nur die erwürfelte Randkarte sehen, damit ich Andys Figur selbst im Uhrzeigersinn weiterziehe, wenn die Karte belegt oder nicht erlaubt ist.
 15a. Als Micha möchte ich Andys Einsetzwürfe der laufenden Runde und den Räuber auf einem **Brettplan** sehen, damit ich auf einen Blick erkenne, wo Andys Figur hingehört und wo der Räuber steht.
 16. Als Micha möchte ich nach dem Setzen aller Figuren eine Erinnerung sehen, dass Andys Karten am Rundenende abgeworfen werden, damit ich diese Solo-Regel nicht vergesse.
@@ -75,11 +76,12 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 ### Module
 
 1. **Spiellogik (game)**, das tiefe Modul und die einzige Test-Seam. Es kennt weder DOM noch Speicher.
-   - Schnittstelle: eine Funktion, die aus Einstellungen (eingeschaltete Bereiche) und einem Würfel eine neue Partie erzeugt, und eine Funktion, die zu einem Zustand und einer Aktion den Folgezustand liefert. Dazu kommen lesende Abfragen auf den Zustand: welcher Schritt dran ist (Micha setzt, Andy setzt, Rundenende, Partie zu Ende) und welche Aktion weiterführt. Die Oberfläche fragt diese ab, statt den Ablauf selbst zu kennen.
+   - Schnittstelle: eine Funktion, die aus Einstellungen (eingeschaltete Bereiche) und einem Würfel eine neue Partie erzeugt, und eine Funktion, die zu einem Zustand und einer Aktion den Folgezustand liefert. Dazu kommen lesende Abfragen auf den Zustand: welcher Schritt dran ist (Micha setzt, Rundenende, Partie zu Ende) und welche Aktion weiterführt. Die Oberfläche fragt diese ab, statt den Ablauf selbst zu kennen.
    - Der Würfel wird hineingereicht, als Funktion, die eine Zahl von 1 bis 12 liefert. Im Browser ist er zufällig, in Tests liefert er feste Folgen.
-   - Aktionen, mindestens: Micha hat gesetzt, Andy setzt (löst den Einsetzwurf aus), Runde beenden, Zurück, Spielende (mit Grund: letzte Runde oder zwölfte Stammeskarte; mit Michas Siegpunkten und den abgehakten Aufgaben).
+   - Andy hat keinen eigenen Schritt und keine eigene Aktion: Sobald er an der Reihe ist, macht die Spiellogik seinen Einsetzwurf in derselben Aktion mit, also bei „Micha hat gesetzt“, bei „Runde beenden“, wenn Andy die nächste Runde beginnt, und beim Erzeugen der Partie, wenn Andy Runde 1 beginnt.
+   - Aktionen, mindestens: Micha hat gesetzt, Runde beenden, Zurück, Spielende (mit Grund: letzte Runde oder zwölfte Stammeskarte; mit Michas Siegpunkten und den abgehakten Aufgaben).
    - Der Zustand ist reine, JSON-serialisierbare Daten: Einstellungen, ausgewürfelte Aufgaben und Hindernis (je mit Würfelzahl und wirksamem Eintrag), Startspieler, aktuelle Runde, Position im Setzablauf, Andys Einsetzwürfe dieser Runde, Verlauf für Zurück, Ergebnis.
-   - **Zurück** stellt den vorherigen Zustand wieder her. Ein dabei zurückgenommener Würfelwurf wird aufbewahrt und beim erneuten Auslösen derselben Aktion wiederverwendet statt neu gewürfelt.
+   - **Zurück** stellt den Zustand vor der letzten Aktion wieder her, also vor Michas letztem Tipp, einschließlich eines Einsetzwurfs, den dieser Tipp für Andy ausgelöst hat. Ein dabei zurückgenommener Würfelwurf wird aufbewahrt und beim erneuten Auslösen derselben Aktion wiederverwendet statt neu gewürfelt.
 2. **Tabellen der Solo-Regel (rules data):** die Zuordnungen Würfelzahl → Bedeutung in eigenen kurzen Worten, Teil der Spiellogik. Siehe unten.
 3. **Speicher (storage):** dünner Adapter, der den ganzen Zustand nach jeder Aktion im lokalen Speicher des Browsers ablegt und beim Laden wiederherstellt. Keine eigene Logik.
 4. **Oberfläche (ui):** zeigt den Zustand an und schickt Aktionen an die Spiellogik. Bildschirme: Einstellungen, Übersicht vor Runde 1, Rundenablauf, Aufgaben-Ansicht (jederzeit erreichbar), Spielende mit Checkliste, Ergebnis. Für das Handy im Hochformat gestaltet, mit großen Tippflächen.
@@ -87,14 +89,14 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 ### Regeln der Partie
 
 - **Startspieler:** W12, gerade Zahl → Micha beginnt. Danach wechselt der Startspieler nach jeder Runde.
-- **Setzablauf je Runde:** Startspieler zuerst, dann abwechselnd, bis Micha und Andy je 3 Targi gesetzt haben. Danach führt Micha am Brett die Aktionen aus, und die App erinnert daran, dass Andys Karten abgeworfen werden.
+- **Setzablauf je Runde:** Startspieler zuerst, dann abwechselnd, bis Micha und Andy je 3 Targi gesetzt haben. Micha bestätigt nur sein eigenes Setzen; Andys Einsetzwürfe folgen ohne eigenen Tipp. Danach führt Micha am Brett die Aktionen aus, und die App erinnert daran, dass Andys Karten abgeworfen werden.
 - **Runden:** höchstens 15 Runden, in denen gesetzt wird. Nach Runde 15 ist die Partie zu Ende.
 - **Kartenring:** 16 Karten, im Uhrzeigersinn nummeriert. Die Ecken sind 1, 5, 9 und 13, die übrigen zwölf sind die Randkarten.
 - **Räuber:** steht in Runde r auf Karte r + 1, also in Runde 1 auf Karte 2 (Adliger) und in Runde 15 auf Karte 16. Die Spiellogik rechnet die Position aus der Runde aus, es gibt keine Eingabe. Auf den Ecken 5, 9 und 13 (Runden 4, 8, 12) ist am Brett ein Überfall fällig.
 
 ### Brettplan
 
-- 5×5-Raster: Der äußere Ring zeigt die 16 Karten, Karte 1 fest oben links, im Uhrzeigersinn. Die Ecken sind gedämpft. In der Mitte (3×3) stehen die Würfelzahl und „Karte n, Name“ des aktuellen Einsetzwurfs, vor dem ersten Wurf der Runde der Hinweistext.
+- 5×5-Raster: Der äußere Ring zeigt die 16 Karten, Karte 1 fest oben links, im Uhrzeigersinn. Die Ecken sind gedämpft. In der Mitte (3×3) stehen die Würfelzahl, „Karte n, Name“ und „Andys n. von 3“ des aktuellen Einsetzwurfs, vor dem ersten Wurf der Runde der Hinweistext.
 - In jeder Zelle steht nur die Kartennummer.
 - Andys Einsetzwürfe der laufenden Runde sind markiert: der aktuelle mit Akzentfarbe, fetter Nummer und dickem Rahmen, die früheren der Runde schwächer.
 - Der Räuber: Zelle in Tintenfarbe mit heller Nummer und kleinem „R“. Würfelt Andy die Räuberkarte, zeigt die Zelle beide Markierungen, ohne weiteren Text.

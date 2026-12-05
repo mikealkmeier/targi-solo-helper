@@ -3,8 +3,9 @@
 
 import { CARD_COUNT, CORNER_CARDS, edgeCardForRoll, ringCell, robberCard } from './rules.js';
 
+/** A new game; if Andy starts round 1, it already contains his first Einsetzwurf. */
 export function newGame(settings, die) {
-  return {
+  const game = {
     settings: { ...settings },
     startPlayer: die() % 2 === 0 ? 'micha' : 'andy',
     round: 1,
@@ -12,6 +13,7 @@ export function newGame(settings, die) {
     andyPlacements: [],
     allRoundsPlayed: false,
   };
+  return andyPlacesIfHisTurn(game, die);
 }
 
 const TARGI_PER_PLAYER = 3;
@@ -19,19 +21,33 @@ export const LAST_ROUND = 15;
 
 const otherPlayer = (player) => (player === 'micha' ? 'andy' : 'micha');
 
+/** Targi placed this round, by both players together. */
+const placedThisRound = (state) => state.michaPlaced + state.andyPlacements.length;
+
 /**
- * What happens next: 'micha' or 'andy' places a Targi, 'roundEnd' once both
- * have placed all Targi, or 'gameOver' after the last round has ended.
+ * Who places the n-th Targi of the round (0-based): the start player first,
+ * then alternating.
+ */
+const placerOf = (state, n) => (n % 2 === 0 ? state.startPlayer : otherPlayer(state.startPlayer));
+
+/** Whose turn it is to place, or null once both have placed all Targi. */
+function nextPlacer(state) {
+  const placed = placedThisRound(state);
+  return placed < 2 * TARGI_PER_PLAYER ? placerOf(state, placed) : null;
+}
+
+/**
+ * What happens next: 'micha' places a Targi, 'roundEnd' once both have placed
+ * all Targi, or 'gameOver' after the last round has ended. Andy has no step of
+ * his own: his Einsetzwurf happens within the action that makes it his turn.
  */
 export function currentStep(state) {
   if (state.allRoundsPlayed) return 'gameOver';
-  const placed = state.michaPlaced + state.andyPlacements.length;
-  if (placed === 2 * TARGI_PER_PLAYER) return 'roundEnd';
-  return placed % 2 === 0 ? state.startPlayer : otherPlayer(state.startPlayer);
+  return nextPlacer(state) ? 'micha' : 'roundEnd';
 }
 
 /** The one action that moves the game on from each step; none once the game is over. */
-const ACTION_FOR_STEP = { micha: 'michaPlaces', andy: 'andyPlaces', roundEnd: 'endRound' };
+const ACTION_FOR_STEP = { micha: 'michaPlaces', roundEnd: 'endRound' };
 
 /** The action type that moves the game on, or null after the last round. */
 export function nextAction(state) {
@@ -44,19 +60,39 @@ function expectNextAction(state, actionType) {
   }
 }
 
-export function applyAction(state, action, die) {
+/**
+ * Andy's latest Einsetzwurf of this round for display, or null before his first:
+ * roll, edge card, which of his rolls it is (nth of `of`), and whether the
+ * latest action rolled it (then Micha still has to put Andy's Targi on the board).
+ */
+export function andyRoll(state) {
+  const latest = state.andyPlacements.at(-1);
+  if (!latest) return null;
+  const placed = placedThisRound(state);
+  return {
+    ...latest,
+    nth: state.andyPlacements.length,
+    of: TARGI_PER_PLAYER,
+    justRolled: !state.allRoundsPlayed && placerOf(state, placed - 1) === 'andy',
+  };
+}
+
+/** Whenever it is Andy's turn, his Einsetzwurf happens at once. */
+function andyPlacesIfHisTurn(state, die) {
+  if (nextPlacer(state) !== 'andy') return state;
+  const roll = die();
+  return {
+    ...state,
+    andyPlacements: [...state.andyPlacements, { roll, edgeCard: edgeCardForRoll(roll) }],
+  };
+}
+
+/** The state after the action itself, before Andy's Einsetzwurf it may trigger. */
+function actionResult(state, action) {
   switch (action.type) {
     case 'michaPlaces':
       expectNextAction(state, action.type);
       return { ...state, michaPlaced: state.michaPlaced + 1 };
-    case 'andyPlaces': {
-      expectNextAction(state, action.type);
-      const roll = die();
-      return {
-        ...state,
-        andyPlacements: [...state.andyPlacements, { roll, edgeCard: edgeCardForRoll(roll) }],
-      };
-    }
     case 'endRound':
       expectNextAction(state, action.type);
       if (state.round === LAST_ROUND) return { ...state, allRoundsPlayed: true };
@@ -70,6 +106,11 @@ export function applyAction(state, action, die) {
     default:
       throw new Error(`Unknown action: ${action.type}`);
   }
+}
+
+/** The state after the action, including Andy's Einsetzwurf if the action makes it his turn. */
+export function applyAction(state, action, die) {
+  return andyPlacesIfHisTurn(actionResult(state, action), die);
 }
 
 /**
