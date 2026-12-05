@@ -23,7 +23,9 @@ const STEPS = {
   gameOver: { text: 'Partie zu Ende', button: null },
 };
 
-const andyPlacesText = ({ edgeCard }) => `Andy setzt auf Karte ${edgeCard.number} (${edgeCard.name})`;
+// The card itself shows on the Brettplan; the counter keeps the text changing
+// when Andy rolls the same card twice in a round.
+const andyPlacesText = ({ nth }) => `Andys ${nth}. Figur gesetzt`;
 
 const el = (id) => document.getElementById(id);
 
@@ -65,13 +67,7 @@ function render() {
   el('next').textContent = view.button ?? '';
 
   el('placement').hidden = over;
-  el('placement-roll').hidden = !andy;
-  el('placement-roll').textContent = andy ? String(andy.roll) : '';
-  el('placement-nth').hidden = !andy;
-  el('placement-nth').textContent = andy ? `Andys ${andy.nth}. von ${andy.of}` : '';
-  el('placement-card').textContent = andy
-    ? `Karte ${andy.edgeCard.number}, ${andy.edgeCard.name}`
-    : 'Noch kein Einsetzwurf in dieser Runde.';
+  el('placement-card').textContent = andy ? andy.edgeCard.name : '';
   renderBoard();
 }
 
