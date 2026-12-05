@@ -36,8 +36,8 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 11. Als Micha möchte ich sehen, wer gerade eine Targi-Figur setzt, abwechselnd ich und Andy mit je drei Figuren, damit ich die Reihenfolge nicht verliere.
 12. Als Micha möchte ich, dass in jeder Runde der Startspieler zuerst setzt, damit die Reihenfolge den Regeln folgt.
 13. Als Micha möchte ich mein eigenes Setzen mit einem Tipp bestätigen, damit die App mit demselben Tipp gleich Andys Zug ausführt, ohne dass ich ein zweites Mal tippe.
-14. Als Micha möchte ich, dass die App für Andy den Einsetzwurf von selbst macht, sobald Andy an der Reihe ist, und die Würfelzahl, die Randkarte (Nummer und Name) und den wievielten Wurf der Runde („Andys 2. von 3“) zeigt, damit ich seine Figur sofort aufs Brett stellen kann und auch eine wiederholte Würfelzahl als neuen Wurf erkenne.
-14a. Als Micha möchte ich, dass die Statuszeile nach Andys Wurf zuerst seinen Zug und dann meinen nennt (etwa „Andy setzt auf Karte 7 (Name), dann du“), damit ich am Brett die richtige Reihenfolge einhalte.
+14. Als Micha möchte ich, dass die App für Andy den Einsetzwurf von selbst macht, sobald Andy an der Reihe ist, und die Randkarte zeigt (Nummer als markierte Zelle im Brettplan, Name in der Brettmitte), damit ich seine Figur sofort aufs Brett stellen kann.
+14a. Als Micha möchte ich, dass die Statuszeile nach Andys Wurf zuerst seinen Zug mit Zähler und dann meinen nennt (etwa „Andys 2. Figur gesetzt, dann du“), damit ich am Brett die richtige Reihenfolge einhalte und auch einen wiederholten Wurf auf dieselbe Karte als neuen Wurf erkenne.
 15. Als Micha möchte ich nur die erwürfelte Randkarte sehen, damit ich Andys Figur selbst im Uhrzeigersinn weiterziehe, wenn die Karte belegt oder nicht erlaubt ist.
 15a. Als Micha möchte ich Andys Einsetzwürfe der laufenden Runde und den Räuber auf einem **Brettplan** sehen, damit ich auf einen Blick erkenne, wo Andys Figur hingehört und wo der Räuber steht.
 16. Als Micha möchte ich nach dem Setzen aller Figuren eine Erinnerung sehen, dass Andys Karten am Rundenende abgeworfen werden, damit ich diese Solo-Regel nicht vergesse.
@@ -73,6 +73,10 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 - **Auslieferung über GitHub Pages** aus dem Repo. Das Repo wird dafür öffentlich gestellt, aber erst nach ausdrücklicher Bestätigung durch Micha.
 - **Oberfläche auf Deutsch**, Bezeichner im Code auf Englisch.
 
+### Gestaltungsgrundsätze
+
+- **Keine doppelte Information:** Jede Information erscheint auf dem Bildschirm genau einmal. Was der Brettplan zeigt, wiederholt kein Text. Unsichtbare Beschriftungen für Screenreader zählen nicht als Anzeige.
+
 ### Module
 
 1. **Spiellogik (game)**, das tiefe Modul und die einzige Test-Seam. Es kennt weder DOM noch Speicher.
@@ -96,7 +100,7 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 
 ### Brettplan
 
-- 5×5-Raster: Der äußere Ring zeigt die 16 Karten, Karte 1 fest oben links, im Uhrzeigersinn. Die Ecken sind gedämpft. In der Mitte (3×3) stehen die Würfelzahl, „Karte n, Name“ und „Andys n. von 3“ des aktuellen Einsetzwurfs, vor dem ersten Wurf der Runde der Hinweistext.
+- 5×5-Raster: Der äußere Ring zeigt die 16 Karten, Karte 1 fest oben links, im Uhrzeigersinn. Die Ecken sind gedämpft. In der Mitte (3×3) steht groß nur der Name der Karte des aktuellen Einsetzwurfs. Vor dem ersten Wurf der Runde bleibt die Mitte leer.
 - In jeder Zelle steht nur die Kartennummer.
 - Andys Einsetzwürfe der laufenden Runde sind markiert: der aktuelle mit Akzentfarbe, fetter Nummer und dickem Rahmen, die früheren der Runde schwächer.
 - Der Räuber: Zelle in Tintenfarbe mit heller Nummer und kleinem „R“. Würfelt Andy die Räuberkarte, zeigt die Zelle beide Markierungen, ohne weiteren Text.

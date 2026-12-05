@@ -23,7 +23,9 @@ const STEPS = {
   gameOver: { text: 'Partie zu Ende', button: null },
 };
 
-const andyPlacesText = ({ edgeCard }) => `Andy setzt auf Karte ${edgeCard.number} (${edgeCard.name})`;
+// The card itself shows on the Brettplan; the counter keeps the text changing
+// when Andy rolls the same card twice in a round.
+const andyCountText = ({ nth }) => `Andys ${nth}. Figur gesetzt`;
 
 const el = (id) => document.getElementById(id);
 
@@ -57,7 +59,7 @@ function render() {
   const andy = andyRoll(state);
 
   el('round').textContent = `Runde ${state.round} / ${LAST_ROUND}`;
-  el('step').textContent = andy?.justRolled && view.afterAndy ? view.afterAndy(andyPlacesText(andy)) : view.text;
+  el('step').textContent = andy?.justRolled && view.afterAndy ? view.afterAndy(andyCountText(andy)) : view.text;
   el('start-player').hidden = over;
   el('start-player').textContent = START_PLAYER_TEXT[state.startPlayer];
   el('reminder').hidden = step !== 'roundEnd';
@@ -65,13 +67,7 @@ function render() {
   el('next').textContent = view.button ?? '';
 
   el('placement').hidden = over;
-  el('placement-roll').hidden = !andy;
-  el('placement-roll').textContent = andy ? String(andy.roll) : '';
-  el('placement-nth').hidden = !andy;
-  el('placement-nth').textContent = andy ? `Andys ${andy.nth}. von ${andy.of}` : '';
-  el('placement-card').textContent = andy
-    ? `Karte ${andy.edgeCard.number}, ${andy.edgeCard.name}`
-    : 'Noch kein Einsetzwurf in dieser Runde.';
+  el('card-name').textContent = andy ? andy.edgeCard.name : '';
   renderBoard();
 }
 
