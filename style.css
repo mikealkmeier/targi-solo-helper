@@ -75,19 +75,106 @@ h1 {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
   text-align: center;
+}
+
+/* Brettplan: 5×5 grid, the ring of 16 cards around a 3×3 centre. */
+.board {
+  /* Square, but small enough on short screens to keep the button in view. */
+  width: min(100%, 50dvh);
+  aspect-ratio: 1;
+  display: grid;
+  grid-template: repeat(5, 1fr) / repeat(5, 1fr);
+  gap: 0.25rem;
+}
+
+.board-center {
+  grid-area: 2 / 2 / 5 / 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+}
+
+.board-cell,
+.swatch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(43 26 16 / 0.35);
+  border-radius: 0.375rem;
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.board-cell[data-corner] { opacity: 0.45; border-style: dashed; }
+
+.board-cell[data-andy="earlier"] {
+  background: rgb(122 62 29 / 0.15);
+  border: 2px solid rgb(122 62 29 / 0.5);
+}
+
+.board-cell[data-andy="current"],
+.swatch[data-andy="current"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 4px solid var(--accent);
+  font-weight: 800;
+}
+
+.board-cell[data-robber],
+.swatch[data-robber] {
+  background: var(--ink);
+  color: var(--sand);
+}
+
+/* The small „R“ in the corner of the Räuber's cell. */
+.board-cell[data-robber]::after {
+  content: "R";
+  position: absolute;
+  top: 0.1rem;
+  right: 0.25rem;
+  font-size: 0.625rem;
+  font-weight: 700;
+}
+
+/* Andy rolled the Räuber's card: ink cell with Andy's thick accent frame. */
+.board-cell[data-robber][data-andy="current"] { border-color: var(--accent); outline: 2px solid var(--accent-ink); outline-offset: -6px; }
+.board-cell[data-robber][data-andy="earlier"] { border-color: var(--accent); }
+
+.legend {
+  margin: 0;
+  font-size: 0.875rem;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
+.swatch {
+  display: inline-flex;
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: -0.2em;
+  border-width: 1px;
+  border-radius: 0.2rem;
+  font-size: 0.75rem;
+  font-weight: 700;
 }
 
 .roll {
   margin: 0;
-  font-size: 5rem;
+  font-size: 4rem;
   font-weight: 700;
   line-height: 1;
 }
 
 .card {
   margin: 0.5rem 0 0;
-  font-size: 1.5rem;
+  font-size: 1rem;
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 
 button.primary {

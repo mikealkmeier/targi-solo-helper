@@ -20,9 +20,17 @@
       <p id="start-player" class="start-player"></p>
     </section>
 
-    <section id="placement" class="placement" aria-live="polite">
-      <p id="placement-roll" class="roll" hidden></p>
-      <p id="placement-card" class="card"></p>
+    <section id="placement" class="placement">
+      <div id="board" class="board">
+        <div class="board-center" aria-live="polite">
+          <p id="placement-roll" class="roll" hidden></p>
+          <p id="placement-card" class="card"></p>
+        </div>
+      </div>
+      <p class="legend">
+        <span class="swatch" data-andy="current" aria-hidden="true"></span> Andy setzt hier
+        · <span class="swatch" data-robber aria-hidden="true">R</span> Räuber
+      </p>
     </section>
 
     <p id="reminder" class="reminder" hidden>Andys Karten abwerfen</p>

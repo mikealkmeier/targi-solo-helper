@@ -21,3 +21,21 @@ export function edgeCardForRoll(roll) {
   if (!Number.isInteger(roll) || !card) throw new RangeError(`Invalid W12 roll: ${roll}`);
   return { ...card };
 }
+
+/**
+ * Kartenring → Brettplan cell in a 5×5 grid (row, col from 0). Card 1 top left,
+ * clockwise; the corners 1, 5, 9 and 13 sit on the grid corners. Index = card − 1.
+ */
+const RING_CELLS = [
+  [0, 0], [0, 1], [0, 2], [0, 3],
+  [0, 4], [1, 4], [2, 4], [3, 4],
+  [4, 4], [4, 3], [4, 2], [4, 1],
+  [4, 0], [3, 0], [2, 0], [1, 0],
+];
+
+export function ringCell(card) {
+  const cell = RING_CELLS[card - 1];
+  if (!Number.isInteger(card) || !cell) throw new RangeError(`Invalid card: ${card}`);
+  const [row, col] = cell;
+  return { row, col };
+}
