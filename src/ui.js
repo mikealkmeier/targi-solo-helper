@@ -33,10 +33,10 @@ function renderBoard() {
     div.textContent = String(cell.card);
     div.toggleAttribute('data-corner', cell.corner);
     div.toggleAttribute('data-robber', cell.robber);
-    if (cell.andy) div.dataset.andy = cell.andy;
+    if (cell.andyMark) div.dataset.andy = cell.andyMark;
     div.setAttribute(
       'aria-label',
-      `Karte ${cell.card}${ANDY_LABEL[cell.andy] ?? ''}${cell.robber ? ', Räuber' : ''}`,
+      `Karte ${cell.card}${ANDY_LABEL[cell.andyMark] ?? ''}${cell.robber ? ', Räuber' : ''}`,
     );
     board.append(div);
   }

@@ -33,6 +33,15 @@ const RING_CELLS = [
   [4, 0], [3, 0], [2, 0], [1, 0],
 ];
 
+/** Number of cards in the Kartenring. */
+export const CARD_COUNT = RING_CELLS.length;
+
+/** The corners of the Kartenring; the other twelve are the Randkarten. */
+export const CORNER_CARDS = [1, 5, 9, 13];
+
+/** The Räuber stands on card r + 1 in round r. */
+export const robberCard = (round) => round + 1;
+
 export function ringCell(card) {
   const cell = RING_CELLS[card - 1];
   if (!Number.isInteger(card) || !cell) throw new RangeError(`Invalid card: ${card}`);

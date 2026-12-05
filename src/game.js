@@ -1,7 +1,7 @@
 // Spiellogik: the only test seam. Knows neither DOM nor storage.
 // State is plain, JSON-serialisable data; the die is passed in as () => 1..12.
 
-import { edgeCardForRoll, ringCell } from './rules.js';
+import { CARD_COUNT, CORNER_CARDS, edgeCardForRoll, ringCell, robberCard } from './rules.js';
 
 export function newGame(settings, die) {
   return {
@@ -72,12 +72,6 @@ export function applyAction(state, action, die) {
   }
 }
 
-const CARD_COUNT = 16;
-const CORNER_CARDS = [1, 5, 9, 13];
-
-/** The Räuber stands on card r + 1 in round r. */
-const robberCard = (round) => round + 1;
-
 /**
  * The Brettplan: one entry per card of the Kartenring, with its grid cell,
  * Andy's mark from this round's Einsetzwürfe ('current' for the latest,
@@ -89,14 +83,14 @@ export function boardPlan(state) {
   const currentCard = andyCards.at(-1);
   return Array.from({ length: CARD_COUNT }, (_, i) => {
     const card = i + 1;
-    let andy = null;
-    if (card === currentCard) andy = 'current';
-    else if (andyCards.includes(card)) andy = 'earlier';
+    let andyMark = null;
+    if (card === currentCard) andyMark = 'current';
+    else if (andyCards.includes(card)) andyMark = 'earlier';
     return {
       card,
       ...ringCell(card),
       corner: CORNER_CARDS.includes(card),
-      andy,
+      andyMark,
       robber: card === robber,
     };
   });

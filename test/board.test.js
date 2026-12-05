@@ -1,22 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { applyAction, boardPlan, newGame, nextAction } from '../src/game.js';
 import { ringCell } from '../src/rules.js';
+import { MICHA_STARTS, constantDie, fixedDie } from './helpers.js';
 
 const ALL_CARDS = Array.from({ length: 16 }, (_, i) => i + 1);
-
-/** Start roll 2 (even) → Micha places first. */
-const MICHA_STARTS = 2;
-
-/** A die that always rolls the same number. */
-const constantDie = (roll) => () => roll;
-
-/** A die that returns the given rolls in order and fails loudly when exhausted. */
-function fixedDie(...rolls) {
-  return () => {
-    if (rolls.length === 0) throw new Error('fixedDie: no rolls left');
-    return rolls.shift();
-  };
-}
 
 /** Applies the next action n times. */
 function advance(game, n, die = constantDie(1)) {
@@ -30,7 +17,7 @@ const gameInRound = (round) => advance(newGame({}, fixedDie(MICHA_STARTS)), 7 * 
 const cellOf = (plan, card) => plan.find((cell) => cell.card === card);
 const robberCards = (plan) => plan.filter((cell) => cell.robber).map((cell) => cell.card);
 const andyMarks = (plan) =>
-  Object.fromEntries(plan.filter((cell) => cell.andy).map((cell) => [cell.card, cell.andy]));
+  Object.fromEntries(plan.filter((cell) => cell.andyMark).map((cell) => [cell.card, cell.andyMark]));
 
 describe('Räuber', () => {
   it.each([
@@ -104,7 +91,7 @@ describe('Andys Einsetzwürfe auf dem Brettplan', () => {
     // Runde 1: Räuber auf Karte 2, W12 1 → Karte 2
     const game = advance(gameInRound(1), 2, fixedDie(1));
 
-    expect(cellOf(boardPlan(game), 2)).toMatchObject({ andy: 'current', robber: true });
+    expect(cellOf(boardPlan(game), 2)).toMatchObject({ andyMark: 'current', robber: true });
   });
 
   it('nach dem Rundenende sind die Würfe der Vorrunde nicht mehr markiert', () => {

@@ -110,7 +110,8 @@ h1 {
   font-variant-numeric: tabular-nums;
 }
 
-.board-cell[data-corner] { opacity: 0.45; border-style: dashed; }
+/* Corners are muted, but not while the Räuber stands there (rounds 4, 8, 12). */
+.board-cell[data-corner]:not([data-robber]) { opacity: 0.45; border-style: dashed; }
 
 .board-cell[data-andy="earlier"] {
   background: rgb(122 62 29 / 0.15);
