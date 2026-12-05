@@ -11,9 +11,9 @@ const EDGE_CARDS = [
   { number: 10, name: 'Fata Morgana' },
   { number: 11, name: 'Silberschmied' },
   { number: 12, name: 'Pfeffer' },
-  { number: 13, name: 'Karawane' },
-  { number: 14, name: 'Stammeserweiterung' },
-  { number: 15, name: 'Salz' },
+  { number: 14, name: 'Karawane' },
+  { number: 15, name: 'Stammeserweiterung' },
+  { number: 16, name: 'Salz' },
 ];
 
 export function edgeCardForRoll(roll) {

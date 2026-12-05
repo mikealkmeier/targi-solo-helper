@@ -38,6 +38,7 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 13. Als Micha möchte ich mein eigenes Setzen mit einem Tipp bestätigen, damit die App zu Andys Zug weitergeht.
 14. Als Micha möchte ich, dass die App für Andy den Einsetzwurf macht und die Würfelzahl und die Randkarte (Nummer und Name) zeigt, damit ich seine Figur sofort aufs Brett stellen kann.
 15. Als Micha möchte ich nur die erwürfelte Randkarte sehen, damit ich Andys Figur selbst im Uhrzeigersinn weiterziehe, wenn die Karte belegt oder nicht erlaubt ist.
+15a. Als Micha möchte ich Andys Einsetzwürfe der laufenden Runde und den Räuber auf einem **Brettplan** sehen, damit ich auf einen Blick erkenne, wo Andys Figur hingehört und wo der Räuber steht.
 16. Als Micha möchte ich nach dem Setzen aller Figuren eine Erinnerung sehen, dass Andys Karten am Rundenende abgeworfen werden, damit ich diese Solo-Regel nicht vergesse.
 17. Als Micha möchte ich die Runde mit einem Tipp beenden, damit der Rundenzähler weiterzählt und der Startspieler wechselt.
 18. Als Micha möchte ich meine Aufgaben und mein Hindernis jederzeit wieder ansehen, damit ich meine Züge danach planen kann.
@@ -88,6 +89,17 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 - **Startspieler:** W12, gerade Zahl → Micha beginnt. Danach wechselt der Startspieler nach jeder Runde.
 - **Setzablauf je Runde:** Startspieler zuerst, dann abwechselnd, bis Micha und Andy je 3 Targi gesetzt haben. Danach führt Micha am Brett die Aktionen aus, und die App erinnert daran, dass Andys Karten abgeworfen werden.
 - **Runden:** höchstens 15 Runden, in denen gesetzt wird. Nach Runde 15 ist die Partie zu Ende.
+- **Kartenring:** 16 Karten, im Uhrzeigersinn nummeriert. Die Ecken sind 1, 5, 9 und 13, die übrigen zwölf sind die Randkarten.
+- **Räuber:** steht in Runde r auf Karte r + 1, also in Runde 1 auf Karte 2 (Adliger) und in Runde 15 auf Karte 16. Die Spiellogik rechnet die Position aus der Runde aus, es gibt keine Eingabe. Auf den Ecken 5, 9 und 13 (Runden 4, 8, 12) ist am Brett ein Überfall fällig.
+
+### Brettplan
+
+- 5×5-Raster: Der äußere Ring zeigt die 16 Karten, Karte 1 fest oben links, im Uhrzeigersinn. Die Ecken sind gedämpft. In der Mitte (3×3) stehen die Würfelzahl und „Karte n, Name“ des aktuellen Einsetzwurfs, vor dem ersten Wurf der Runde der Hinweistext.
+- In jeder Zelle steht nur die Kartennummer.
+- Andys Einsetzwürfe der laufenden Runde sind markiert: der aktuelle mit Akzentfarbe, fetter Nummer und dickem Rahmen, die früheren der Runde schwächer.
+- Der Räuber: Zelle in Tintenfarbe mit heller Nummer und kleinem „R“. Würfelt Andy die Räuberkarte, zeigt die Zelle beide Markierungen, ohne weiteren Text.
+- Eine einzeilige Legende unter dem Brettplan erklärt beide Markierungen.
+- Die Zuordnung Kartennummer → Zelle ist eine Tabelle der Spiellogik (`rules.js`) und wird getestet. Die Oberfläche zeichnet nur danach.
 - **Rundenbonus:** Beendet Micha die Partie mit der zwölften Stammeskarte in Runde r, gibt es 15 − r Siegpunkte. Bei Ende nach der letzten Runde gibt es keinen Bonus.
 - **Sieg:** Michas Siegpunkte plus Rundenbonus erreichen mindestens die Siegpunktaufgabe, und jede weitere Aufgabe ist abgehakt. Sonst Niederlage. Das Hindernis zählt nicht.
 - **Grundspiel-Regel:** Bei Ressourcen und Hindernis gilt eine gerade Würfelzahl als die nächstniedrigere ungerade. Bei allen anderen Bereichen gilt der Wurf, wie er fällt.
@@ -107,9 +119,9 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 | 7 | Karte 10, Fata Morgana |
 | 8 | Karte 11, Silberschmied |
 | 9 | Karte 12, Pfeffer |
-| 10 | Karte 13, Karawane |
-| 11 | Karte 14, Stammeserweiterung |
-| 12 | Karte 15, Salz |
+| 10 | Karte 14, Karawane |
+| 11 | Karte 15, Stammeserweiterung |
+| 12 | Karte 16, Salz |
 
 **Siegpunktaufgabe:** W12 1–10 → 30–39 Siegpunkte (Wurf + 29). W12 11 und 12 → 40 Siegpunkte.
 
@@ -128,11 +140,11 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 
 | W12 | Bedingung am Spielende |
 |---|---|
-| 1–2 | Räuber höchstens auf der letzten Überfallkarte (siehe Further Notes) |
+| 1–2 | Räuber höchstens auf der letzten Überfallkarte, Karte 13 (Ende spätestens in Runde 12) |
 | 3–4 | mindestens 10 Stammeskarten ausgelegt |
-| 5–6 | Räuber höchstens auf Karte 15 (Salz) |
+| 5–6 | Räuber höchstens auf Karte 16 (Salz) |
 | 7–8 | mindestens 11 Stammeskarten ausgelegt |
-| 9–10 | Räuber höchstens auf Karte 14 (Stammeserweiterung) |
+| 9–10 | Räuber höchstens auf Karte 15 (Stammeserweiterung) |
 | 11–12 | mindestens 12 Stammeskarten ausgelegt |
 
 **Reihen:**
@@ -166,6 +178,8 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
   - Startspieler bei gerader und ungerader Zahl
   - Setzreihenfolge für beide Startspieler, Wechsel des Startspielers nach jeder Runde
   - Ende nach Runde 15
+  - Räuberposition: Runde 1 → Karte 2, Runde 4 → Ecke 5, Runde 15 → Karte 16
+  - Brettplan-Tabelle: jede der 16 Karten hat eine eigene Ringzelle, Ecken an den Ecken, keine Karte in der Mitte
   - Rundenbonus bei Ende mit der zwölften Stammeskarte
   - Sieg und Niederlage, auch knapp an der Siegpunktgrenze
   - das Hindernis taucht nicht in der Checkliste auf
@@ -181,12 +195,13 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 - Die **Variante** der Solo-Regel mit Schwierigkeitsstufen, die nach einem Sieg steigen, und der Speicher über mehrere Partien
 - Scans oder Bilder von Spielmaterial
 - Regeln nachschlagen
-- Den Stand des Bretts verfolgen, also Belegung der Randkarten, Räuberposition und automatisches Weiterziehen im Uhrzeigersinn
+- Den Stand des Bretts verfolgen, also Belegung der Randkarten, den Räuber bewegen oder eingeben und automatisches Weiterziehen im Uhrzeigersinn. Die *Anzeige* des Räubers, aus der Runde abgeleitet, gehört dazu (Brettplan).
+- Eine Erinnerung an den Überfall (vorgemerkt als #9)
 - Ein vollständiger Punkterechner für Stammeskarten, Waren und Gold
 - Partien zu zweit
 
 ## Further Notes
 
-- **Offen, vor dem Ticket zur Tabelle prüfen:** Der Eintrag Räuber/Auslage 1–2 zeigt auf dem Beiblatt den Räuber „max.“ neben einer Überfallkarte mit durchgestrichenen Symbolen. Die Lesart „Räuber höchstens auf der letzten Überfallkarte“ ist eine Annahme. Micha prüft die genaue Bedeutung am Beiblatt.
+- Räuber/Auslage 1–2: Das Beiblatt zeigt den Räuber „max.“ neben einer Überfallkarte mit durchgestrichenen Symbolen. Gemeint ist die letzte Überfallkarte, Karte 13 (geklärt in der Grilling Session zu #8).
 - Die Solo-Regel liegt Micha als PDF vor, auf Deutsch und auf Englisch. Wo sich die Fassungen widersprechen, gilt die deutsche (Hindernis 3: zweiter Überfall).
-- Die Kartennummern der Randkarten stammen aus der Solo-Regel. Micha hat bestätigt, dass sie zu seinem Brett passen.
+- Die Kartennummern folgen dem Kartenring mit den Ecken 1, 5, 9 und 13. Eine frühere Fassung dieser Spec hatte für die Würfe 10–12 die Karten 13–15; richtig sind 14–16 (geklärt in der Grilling Session zu #8).
