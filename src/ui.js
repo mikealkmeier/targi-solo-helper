@@ -1,13 +1,18 @@
 // Oberfläche: renders the state and sends actions to the Spiellogik. No game logic here.
 
-import { LAST_ROUND, andyRoll, applyAction, boardPlan, currentStep, newGame, nextAction } from './game.js?v=202612052338';
+import { LAST_ROUND, andyRoll, applyAction, boardPlan, currentStep, newGame, nextAction, statusNote } from './game.js?v=202612052348';
 
 const rollD12 = () => Math.floor(Math.random() * 12) + 1;
 
 // Until #5 (storage, confirmed „Neue Partie“), reloading the page starts a new game.
 let state = newGame({}, rollD12);
 
-const START_PLAYER_TEXT = { micha: 'Du beginnst diese Runde', andy: 'Andy beginnt diese Runde' };
+/** Per note: the second line of the Statuszeile, and whether it is a highlighted reminder. */
+const STATUS_NOTES = {
+  michaStarts: { text: 'Du beginnst diese Runde', reminder: false },
+  andyStarts: { text: 'Andy beginnt diese Runde', reminder: false },
+  discardAndyCards: { text: 'Andys Karten abwerfen', reminder: true },
+};
 
 /**
  * Per step: status text, the text when the last tap also rolled for Andy (his
@@ -60,9 +65,9 @@ function render() {
 
   el('round').textContent = `Runde ${state.round} / ${LAST_ROUND}`;
   el('step').textContent = andy?.justRolled && view.afterAndy ? view.afterAndy(andyCountText(andy)) : view.text;
-  el('start-player').hidden = over;
-  el('start-player').textContent = START_PLAYER_TEXT[state.startPlayer];
-  el('reminder').hidden = step !== 'roundEnd';
+  const note = STATUS_NOTES[statusNote(state)];
+  el('status-note').textContent = note?.text ?? '';
+  el('status-note').toggleAttribute('data-reminder', Boolean(note?.reminder));
   el('next').hidden = !view.button;
   el('next').textContent = view.button ?? '';
 

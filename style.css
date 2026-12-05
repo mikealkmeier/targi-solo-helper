@@ -54,19 +54,20 @@ h1 {
   font-weight: 700;
 }
 
-.start-player {
+/* Fixed height, so Brettplan and button never move when the text changes or empties. */
+.status-note {
   margin: 0.25rem 0 0;
+  line-height: 1.5;
+  min-height: 1.5em;
+  white-space: nowrap;
   opacity: 0.75;
 }
 
-.reminder {
-  margin: 0;
-  padding: 1rem;
-  border: 2px solid var(--accent);
-  border-radius: 0.75rem;
-  text-align: center;
-  font-size: 1.25rem;
-  font-weight: 600;
+/* The reminder at round end: bold in the accent colour, no frame, not a button. */
+.status-note[data-reminder] {
+  opacity: 1;
+  color: var(--accent);
+  font-weight: 700;
 }
 
 .placement {
