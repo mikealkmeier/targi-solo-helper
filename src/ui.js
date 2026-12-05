@@ -1,6 +1,6 @@
 // Oberfläche: renders the state and sends actions to the Spiellogik. No game logic here.
 
-import { LAST_ROUND, andyRoll, applyAction, boardPlan, currentStep, newGame, nextAction } from './game.js';
+import { LAST_ROUND, andyRoll, applyAction, boardPlan, currentStep, newGame, nextAction } from './game.js?v=202612052338';
 
 const rollD12 = () => Math.floor(Math.random() * 12) + 1;
 
