@@ -1,0 +1,12 @@
+# Node / Werkzeuge
+node_modules/
+dist/
+coverage/
+
+# Lokale Einstellungen
+.env
+.claude/settings.local.json
+
+# System
+.DS_Store
+Thumbs.db
