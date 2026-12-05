@@ -40,6 +40,10 @@ Dieser Agent ist über `.mcp.json` am Iris-Postamt angemeldet (Absendername `Tar
 
 Tickets liegen als GitHub Issues in mikealkmeier/targi-solo-helper (gh CLI), die Spec in `docs/spec.md`. See `docs/agents/issue-tracker.md`.
 
+### Triage labels
+
+Die fünf Standard-Triage-Rollen, jeweils mit gleichnamigem Label. See `docs/agents/triage-labels.md`.
+
 ### Domain docs
 
 Single-context: `GLOSSARY.md` und `docs/adr/` im Repo-Root. See `docs/agents/domain.md`.
