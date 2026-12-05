@@ -14,9 +14,12 @@ Statische Seite ohne Build-Schritt. Voraussetzung: Node.js (für die Tests) und 
 npm install      # einmalig: Vitest
 npm test         # Testsuite der Spiellogik
 npm run serve    # Seite unter http://127.0.0.1:8080/
+npm run bump     # neue Versionsnummer an allen Dateiverweisen, vor jedem Merge auf main
 ```
 
 Die Seite braucht einen lokalen Server, weil Browser ES-Module nicht von `file://` laden.
+
+Jeder Verweis auf eine eigene Datei (`index.html`, Importe in `src/`) trägt dieselbe Versionsnummer `?v=…`. Sonst kombiniert der Browser nach einem Deploy neues HTML mit alten Skripten aus dem Cache, und die Seite bricht ab (#19). Wer Dateien ändert, ruft vor dem Merge `npm run bump` auf; ein Test prüft, dass alle Verweise dieselbe Nummer tragen.
 
 ## Aufbau
 
