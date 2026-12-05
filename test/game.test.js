@@ -45,6 +45,12 @@ describe('Einsetzwurf', () => {
 
     expect(game.andyPlacements.map((p) => p.edgeCard.number)).toEqual([2, 15]);
   });
+
+  it.each([0, 13, 2.5])('ein Würfel außerhalb 1–12 (%s) wird abgelehnt', (roll) => {
+    const game = newGame({}, fixedDie());
+
+    expect(() => applyAction(game, { type: 'andyPlaces' }, fixedDie(roll))).toThrow(RangeError);
+  });
 });
 
 describe('Zustand', () => {

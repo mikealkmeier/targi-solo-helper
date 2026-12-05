@@ -2,14 +2,7 @@
 
 import { applyAction, newGame } from './game.js';
 
-/** A fair W12 using the browser's crypto RNG. */
-function rollD12() {
-  const max = 2 ** 32 - (2 ** 32 % 12); // reject the biased tail
-  const buf = new Uint32Array(1);
-  do crypto.getRandomValues(buf);
-  while (buf[0] >= max);
-  return (buf[0] % 12) + 1;
-}
+const rollD12 = () => Math.floor(Math.random() * 12) + 1;
 
 let state = newGame({}, rollD12);
 
