@@ -166,7 +166,7 @@ h1 {
 }
 
 /* The name of Andy's current card, large; long names („Stammeserweiterung“) hyphenate. */
-.card {
+.card-name {
   margin: 0;
   max-width: 100%;
   font-size: 13cqi;
