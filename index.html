@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#7a3e1d">
   <title>Targi Solo-Helfer</title>
   <!-- ?v= on every local file: new HTML never runs old cached scripts (#19). Set it with npm run bump. -->
-  <link rel="stylesheet" href="style.css?v=202612052338">
-  <script type="module" src="src/ui.js?v=202612052338"></script>
+  <link rel="stylesheet" href="style.css?v=202612052346">
+  <script type="module" src="src/ui.js?v=202612052346"></script>
 </head>
 <body>
   <main>
@@ -18,7 +18,7 @@
 
     <section class="status" aria-live="polite">
       <p id="step" class="step"></p>
-      <p id="start-player" class="start-player"></p>
+      <p id="status-note" class="status-note"></p>
     </section>
 
     <section id="placement" class="placement">
@@ -32,8 +32,6 @@
         · <span class="swatch" data-robber aria-hidden="true">R</span> Räuber
       </p>
     </section>
-
-    <p id="reminder" class="reminder" hidden>Andys Karten abwerfen</p>
 
     <button id="next" type="button" class="primary"></button>
   </main>

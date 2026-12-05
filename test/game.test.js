@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { andyRoll, applyAction, currentStep, newGame, nextAction } from '../src/game.js';
+import { andyRoll, applyAction, currentStep, newGame, nextAction, statusNote } from '../src/game.js';
 import { ANDY_STARTS, MICHA_STARTS, constantDie, fixedDie } from './helpers.js';
 
 /** Taps „Gesetzt“ until the round's placements are done, recording what each tap changed. */
@@ -172,6 +172,46 @@ describe('Schritt und nächste Aktion', () => {
     }
 
     expect([...steps].sort()).toEqual(['micha', 'roundEnd']);
+  });
+});
+
+// Regression #15: the reminder sat in its own box above the button and pushed it off screen.
+describe('zweite Zeile der Statuszeile', () => {
+  it('am Rundenende erinnert sie, Andys Karten abzuwerfen', () => {
+    const { game } = playPlacements(newGame({}, fixedDie(MICHA_STARTS)), constantDie(4));
+
+    expect(statusNote(game)).toBe('discardAndyCards');
+  });
+
+  it.each([
+    ['Micha', MICHA_STARTS, 'michaStarts'],
+    ['Andy', ANDY_STARTS, 'andyStarts'],
+  ])('beim Setzen nennt sie den Startspieler: %s', (_, start, note) => {
+    let game = newGame({}, fixedDie(start, 4));
+    const notes = new Set([statusNote(game)]);
+    while (currentStep(game) === 'micha') {
+      game = applyAction(game, { type: 'michaPlaces' }, constantDie(4));
+      if (currentStep(game) === 'micha') notes.add(statusNote(game));
+    }
+
+    expect([...notes]).toEqual([note]);
+  });
+
+  it('nach dem Rundenende nennt sie wieder den Startspieler der neuen Runde', () => {
+    const { game } = playPlacements(newGame({}, fixedDie(MICHA_STARTS)), constantDie(4));
+
+    expect(statusNote(applyAction(game, { type: 'endRound' }, constantDie(4)))).toBe('andyStarts');
+  });
+
+  it('bei Spielende ist sie leer', () => {
+    const die = constantDie(9);
+    let game = newGame({}, fixedDie(MICHA_STARTS));
+    for (let i = 0; i < 15; i++) {
+      game = applyAction(playPlacements(game, die).game, { type: 'endRound' }, die);
+    }
+
+    expect(currentStep(game)).toBe('gameOver');
+    expect(statusNote(game)).toBeNull();
   });
 });
 

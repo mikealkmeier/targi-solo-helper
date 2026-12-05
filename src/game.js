@@ -1,7 +1,7 @@
 // Spiellogik: the only test seam. Knows neither DOM nor storage.
 // State is plain, JSON-serialisable data; the die is passed in as () => 1..12.
 
-import { CARD_COUNT, CORNER_CARDS, edgeCardForRoll, ringCell, robberCard } from './rules.js?v=202612052338';
+import { CARD_COUNT, CORNER_CARDS, edgeCardForRoll, ringCell, robberCard } from './rules.js?v=202612052346';
 
 /** A new game; if Andy starts round 1, it already contains his first Einsetzwurf. */
 export function newGame(settings, die) {
@@ -44,6 +44,18 @@ function nextPlacer(state) {
 export function currentStep(state) {
   if (state.allRoundsPlayed) return 'gameOver';
   return nextPlacer(state) ? 'micha' : 'roundEnd';
+}
+
+const START_NOTE = { micha: 'michaStarts', andy: 'andyStarts' };
+
+/**
+ * The second line of the Statuszeile: at round end the reminder to discard
+ * Andy's cards (solo rule), otherwise who starts the round; null once the game is over.
+ */
+export function statusNote(state) {
+  const step = currentStep(state);
+  if (step === 'gameOver') return null;
+  return step === 'roundEnd' ? 'discardAndyCards' : START_NOTE[state.startPlayer];
 }
 
 /** The one action that moves the game on from each step; none once the game is over. */
