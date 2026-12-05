@@ -1,3 +1,192 @@
 # Spec – targi-solo-helper
 
-_Noch leer. Wird nach der Grilling Session geschrieben._
+Begriffe wie in [`GLOSSARY.md`](../GLOSSARY.md). Quelle der Spielregeln ist die **Solo-Regel** des Autors (deutsche Fassung, Stand 2020). Die Tabellen unten geben ihre Würfelergebnisse in eigenen Worten wieder.
+
+## Problem Statement
+
+Micha spielt Targi allein am echten Brett nach der **Solo-Regel** gegen **Andy**. Dafür braucht er einen zwölfseitigen Würfel, fünf Markierungssteine und das Beiblatt der Solo-Regel. Vor der Partie würfelt er mehrere **Aufgaben** und ein **Hindernis** aus und sucht deren Bedeutung auf dem Beiblatt. Während der Partie würfelt er für jede Targi-Figur von Andy und schlägt nach, welche **Randkarte** zur Zahl gehört. Am Ende prüft er seine Aufgaben und rechnet den **Rundenbonus** aus. Das ist umständlich, lenkt vom Spiel ab und ist fehleranfällig: Welche Ausnahme gilt ohne Erweiterung? In welcher Runde sind wir? Wer ist Startspieler?
+
+## Solution
+
+Eine Webseite, die auf dem Handy neben dem Brett läuft und den Solo-Teil der Partie übernimmt:
+
+- Vor der Partie würfelt sie die Aufgaben, das Hindernis und den Startspieler aus und zeigt ihre Bedeutung in kurzen Worten.
+- Während der Partie führt sie durch jede Runde, macht für Andy den **Einsetzwurf** und zeigt die Randkarte an.
+- Am Ende prüft sie mit Micha die Aufgaben, rechnet den Rundenbonus dazu und meldet Sieg oder Niederlage.
+
+Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am Tisch.
+
+## User Stories
+
+### Partie vorbereiten
+
+1. Als Micha möchte ich mit einem Tipp eine neue Partie beginnen, damit ich ohne echten Würfel und ohne Markierungssteine starten kann.
+2. Als Micha möchte ich, dass die Siegpunktaufgabe immer Teil der Partie ist, damit ich nie versehentlich ohne die Pflicht-Siegbedingung spiele.
+3. Als Micha möchte ich die wählbaren Bereiche Ressourcen, Räuber/Auslage, Reihen und Hindernis einzeln ein- und ausschalten, damit ich die Schwierigkeit der Partie wähle.
+4. Als Micha möchte ich, dass die App je eingeschaltetem Bereich eine Aufgabe mit einem zwölfseitigen Würfel auswürfelt, damit das Ergebnis so zufällig ist wie mit einem echten Würfel.
+5. Als Micha möchte ich die Würfelzahl zusammen mit einer kurzen Beschreibung sehen, damit ich nichts auf dem Beiblatt nachschlagen muss.
+6. Als Micha möchte ich, dass die App bei Ressourcen und Hindernis die Grundspiel-Regel selbst anwendet (gerade Zahl → nächstniedrigerer Eintrag), damit ich nie eine Aufgabe oder ein Hindernis bekomme, das die Erweiterung braucht.
+7. Als Micha möchte ich, dass bei der Siegpunktaufgabe der Wurf gilt, wie er fällt, damit alle Werte von 30 bis 40 möglich sind.
+8. Als Micha möchte ich, dass die App den Startspieler auswürfelt (gerade Zahl → ich beginne), damit die erste Runde richtig beginnt.
+9. Als Micha möchte ich vor Runde 1 eine Übersicht aller Aufgaben, des Hindernisses und des Startspielers sehen, damit ich das Brett passend vorbereiten kann.
+
+### Runden spielen
+
+10. Als Micha möchte ich die aktuelle Runde sehen, damit ich immer weiß, wo wir in der Partie stehen.
+11. Als Micha möchte ich sehen, wer gerade eine Targi-Figur setzt, abwechselnd ich und Andy mit je drei Figuren, damit ich die Reihenfolge nicht verliere.
+12. Als Micha möchte ich, dass in jeder Runde der Startspieler zuerst setzt, damit die Reihenfolge den Regeln folgt.
+13. Als Micha möchte ich mein eigenes Setzen mit einem Tipp bestätigen, damit die App zu Andys Zug weitergeht.
+14. Als Micha möchte ich, dass die App für Andy den Einsetzwurf macht und die Würfelzahl und die Randkarte (Nummer und Name) zeigt, damit ich seine Figur sofort aufs Brett stellen kann.
+15. Als Micha möchte ich nur die erwürfelte Randkarte sehen, damit ich Andys Figur selbst im Uhrzeigersinn weiterziehe, wenn die Karte belegt oder nicht erlaubt ist.
+16. Als Micha möchte ich nach dem Setzen aller Figuren eine Erinnerung sehen, dass Andys Karten am Rundenende abgeworfen werden, damit ich diese Solo-Regel nicht vergesse.
+17. Als Micha möchte ich die Runde mit einem Tipp beenden, damit der Rundenzähler weiterzählt und der Startspieler wechselt.
+18. Als Micha möchte ich meine Aufgaben und mein Hindernis jederzeit wieder ansehen, damit ich meine Züge danach planen kann.
+19. Als Micha möchte ich den letzten Schritt mit einem Zurück-Knopf rückgängig machen, damit ein versehentlicher Tipp die Partie nicht verdirbt.
+20. Als Micha möchte ich, dass ein zurückgenommener Einsetzwurf beim erneuten Auslösen dasselbe Ergebnis liefert, damit Zurück nicht zum Neuwürfeln für Andy taugt.
+21. Als Micha möchte ich, dass die Partie ein Neuladen der Seite, eine Bildschirmsperre und einen App-Wechsel übersteht, damit ich auf dem Handy nie eine laufende Partie verliere.
+22. Als Micha möchte ich einen Knopf „Neue Partie“, der vorher nachfragt, damit ich eine laufende Partie nicht aus Versehen wegwerfe.
+
+### Spielende
+
+23. Als Micha möchte ich die Partie beenden, entweder weil die letzte Runde vorbei ist oder weil ich meine zwölfte Stammeskarte ausgelegt habe, damit die App weiß, ob es einen Rundenbonus gibt.
+24. Als Micha möchte ich, dass die App den Rundenbonus (15 minus aktuelle Runde) ausrechnet, wenn ich mit der zwölften Stammeskarte beende, damit ich die restlichen Runden nicht zählen muss.
+25. Als Micha möchte ich meine am Brett gezählten Siegpunkte eingeben, damit die App die Siegpunktaufgabe samt Rundenbonus prüfen kann.
+26. Als Micha möchte ich jede weitere Aufgabe als erfüllt oder nicht erfüllt abhaken, damit die App das Ergebnis bestimmen kann.
+27. Als Micha möchte ich, dass die App nur dann „Sieg“ zeigt, wenn jede Aufgabe erfüllt ist, und sonst „Niederlage“, damit das Ergebnis der Solo-Regel folgt.
+28. Als Micha möchte ich, dass das Hindernis nicht in der Checkliste am Ende auftaucht, damit ich nichts erfüllen soll, das nur eine Erschwernis ist.
+29. Als Micha möchte ich das Ergebnis zusammen mit meinen Aufgaben sehen, damit ich nachvollziehen kann, warum ich gewonnen oder verloren habe.
+
+### Nutzung
+
+30. Als Micha möchte ich die Seite auf dem Handy im Hochformat mit großen Tippflächen bedienen, damit das neben dem Brett gut geht.
+31. Als Micha möchte ich die Seite auch auf dem Laptop nutzen, damit ich das Gerät nehmen kann, das gerade da ist.
+32. Als Micha möchte ich die App über eine feste URL öffnen, damit ich keine Dateien aufs Handy kopieren muss.
+33. Als Micha möchte ich, dass die App keine Bilder und keine Regeltexte aus dem Spiel zeigt, damit das Projekt das Material des Verlags respektiert.
+
+## Implementation Decisions
+
+### Architektur
+
+- **Statische Webseite ohne Build-Schritt und ohne Framework:** eine HTML-Seite plus JavaScript-Module (ES modules) in reinem JavaScript. Kein TypeScript, kein Server-Backend.
+- **Auslieferung über GitHub Pages** aus dem Repo. Das Repo wird dafür öffentlich gestellt, aber erst nach ausdrücklicher Bestätigung durch Micha.
+- **Oberfläche auf Deutsch**, Bezeichner im Code auf Englisch.
+
+### Module
+
+1. **Spiellogik (game)**, das tiefe Modul und die einzige Test-Seam. Es kennt weder DOM noch Speicher.
+   - Schnittstelle: eine Funktion, die aus Einstellungen (eingeschaltete Bereiche) und einem Würfel eine neue Partie erzeugt, und eine Funktion, die zu einem Zustand und einer Aktion den Folgezustand liefert.
+   - Der Würfel wird hineingereicht, als Funktion, die eine Zahl von 1 bis 12 liefert. Im Browser ist er zufällig, in Tests liefert er feste Folgen.
+   - Aktionen, mindestens: Micha hat gesetzt, Andy setzt (löst den Einsetzwurf aus), Runde beenden, Zurück, Spielende (mit Grund: letzte Runde oder zwölfte Stammeskarte; mit Michas Siegpunkten und den abgehakten Aufgaben).
+   - Der Zustand ist reine, JSON-serialisierbare Daten: Einstellungen, ausgewürfelte Aufgaben und Hindernis (je mit Würfelzahl und wirksamem Eintrag), Startspieler, aktuelle Runde, Position im Setzablauf, Andys Einsetzwürfe dieser Runde, Verlauf für Zurück, Ergebnis.
+   - **Zurück** stellt den vorherigen Zustand wieder her. Ein dabei zurückgenommener Würfelwurf wird aufbewahrt und beim erneuten Auslösen derselben Aktion wiederverwendet statt neu gewürfelt.
+2. **Tabellen der Solo-Regel (rules data):** die Zuordnungen Würfelzahl → Bedeutung in eigenen kurzen Worten, Teil der Spiellogik. Siehe unten.
+3. **Speicher (storage):** dünner Adapter, der den ganzen Zustand nach jeder Aktion im lokalen Speicher des Browsers ablegt und beim Laden wiederherstellt. Keine eigene Logik.
+4. **Oberfläche (ui):** zeigt den Zustand an und schickt Aktionen an die Spiellogik. Bildschirme: Einstellungen, Übersicht vor Runde 1, Rundenablauf, Aufgaben-Ansicht (jederzeit erreichbar), Spielende mit Checkliste, Ergebnis. Für das Handy im Hochformat gestaltet, mit großen Tippflächen.
+
+### Regeln der Partie
+
+- **Startspieler:** W12, gerade Zahl → Micha beginnt. Danach wechselt der Startspieler nach jeder Runde.
+- **Setzablauf je Runde:** Startspieler zuerst, dann abwechselnd, bis Micha und Andy je 3 Targi gesetzt haben. Danach führt Micha am Brett die Aktionen aus, und die App erinnert daran, dass Andys Karten abgeworfen werden.
+- **Runden:** höchstens 15 Runden, in denen gesetzt wird. Nach Runde 15 ist die Partie zu Ende.
+- **Rundenbonus:** Beendet Micha die Partie mit der zwölften Stammeskarte in Runde r, gibt es 15 − r Siegpunkte. Bei Ende nach der letzten Runde gibt es keinen Bonus.
+- **Sieg:** Michas Siegpunkte plus Rundenbonus erreichen mindestens die Siegpunktaufgabe, und jede weitere Aufgabe ist abgehakt. Sonst Niederlage. Das Hindernis zählt nicht.
+- **Grundspiel-Regel:** Bei Ressourcen und Hindernis gilt eine gerade Würfelzahl als die nächstniedrigere ungerade. Bei allen anderen Bereichen gilt der Wurf, wie er fällt.
+
+### Tabellen (eigene Worte)
+
+**Einsetzwurf → Randkarte**
+
+| W12 | Randkarte |
+|---|---|
+| 1 | Karte 2, Adliger |
+| 2 | Karte 3, Datteln |
+| 3 | Karte 4, Salz |
+| 4 | Karte 6, Händler |
+| 5 | Karte 7, Pfeffer |
+| 6 | Karte 8, Datteln |
+| 7 | Karte 10, Fata Morgana |
+| 8 | Karte 11, Silberschmied |
+| 9 | Karte 12, Pfeffer |
+| 10 | Karte 13, Karawane |
+| 11 | Karte 14, Stammeserweiterung |
+| 12 | Karte 15, Salz |
+
+**Siegpunktaufgabe:** W12 1–10 → 30–39 Siegpunkte (Wurf + 29). W12 11 und 12 → 40 Siegpunkte.
+
+**Ressourcen** (gerade → nächstniedrigere ungerade):
+
+| W12 | Am Spielende besitzen |
+|---|---|
+| 1 (2) | 2 Datteln |
+| 3 (4) | 2 Salz |
+| 5 (6) | 2 Pfeffer |
+| 7 (8) | 1 Gold |
+| 9 (10) | 1 Gold und 1 beliebige Ware |
+| 11 (12) | 3 beliebige Waren |
+
+**Räuber/Auslage:**
+
+| W12 | Bedingung am Spielende |
+|---|---|
+| 1–2 | Räuber höchstens auf der letzten Überfallkarte (siehe Further Notes) |
+| 3–4 | mindestens 10 Stammeskarten ausgelegt |
+| 5–6 | Räuber höchstens auf Karte 15 (Salz) |
+| 7–8 | mindestens 11 Stammeskarten ausgelegt |
+| 9–10 | Räuber höchstens auf Karte 14 (Stammeserweiterung) |
+| 11–12 | mindestens 12 Stammeskarten ausgelegt |
+
+**Reihen:**
+
+| W12 | Bedingung am Spielende |
+|---|---|
+| 1–2 | mindestens 1 Reihe mit unterschiedlichen Karten |
+| 3–4 | mindestens 1 Reihe mit gleichen Karten |
+| 5–6 | mindestens 1 Reihe mit unterschiedlichen und 1 Reihe mit gleichen Karten |
+| 7–8 | mindestens 2 Reihen mit unterschiedlichen Karten |
+| 9–10 | mindestens 2 Reihen mit gleichen Karten |
+| 11–12 | 3 Reihen, alle mit unterschiedlichen oder alle mit gleichen Karten |
+
+**Hindernis** (gerade → nächstniedrigere ungerade):
+
+| W12 | Erschwernis während der Partie |
+|---|---|
+| 1 (2) | Start ohne die üblichen Startwaren, nur mit den 4 Siegpunkten |
+| 3 (4) | Den zweiten Überfall doppelt bezahlen (deutsche Fassung) |
+| 5 (6) | Keine eigene Targi-Figur gegenüber dem Räuber einsetzen |
+| 7 (8) | Die erste ausgelegte Stammeskarte verliert ihre Fähigkeit (umdrehen) |
+| 9 (10) | Bei jedem Überfall 1 Siegpunkt oder 1 Ware zusätzlich abgeben, jedes Mal frei wählbar |
+| 11 (12) | Am Spielende bringt jede Reihe mit Bonuspunkten 1 Punkt weniger |
+
+## Testing Decisions
+
+- **Gute Tests prüfen nur äußeres Verhalten an der Seam:** Einstellungen und Würfelfolge hinein, Aktionen anwenden, den sichtbaren Zustand prüfen (Aufgaben, wer setzt, Randkarte, Runde, Ergebnis). Keine Tests auf interne Hilfsfunktionen oder die Form des Verlaufs.
+- **Eine Seam:** Getestet wird nur das Spiellogik-Modul einschließlich seiner Tabellen, mit **Vitest** unter Node und einem festen Würfel.
+- **Pflichtfälle**, unter anderem:
+  - jede Würfelzahl jeder Tabelle, einschließlich der Grundspiel-Regel bei geraden Würfen
+  - Startspieler bei gerader und ungerader Zahl
+  - Setzreihenfolge für beide Startspieler, Wechsel des Startspielers nach jeder Runde
+  - Ende nach Runde 15
+  - Rundenbonus bei Ende mit der zwölften Stammeskarte
+  - Sieg und Niederlage, auch knapp an der Siegpunktgrenze
+  - das Hindernis taucht nicht in der Checkliste auf
+  - Zurück über einen Einsetzwurf liefert beim erneuten Auslösen dieselbe Zahl
+  - der Zustand übersteht eine JSON-Hin-und-Rück-Umwandlung unverändert
+- **Speicher und Oberfläche** bekommen keine eigenen Unit-Tests. Sie enthalten keine Logik und werden im Browser von Hand geprüft.
+- **Vorbild:** keins. Das Repo hat noch keine Tests. Die ersten Tests der Spiellogik setzen den Stil.
+- **Regressionstest nach jedem Bugfix**, wie in `CLAUDE.md`.
+
+## Out of Scope
+
+- Die Erweiterung (Wasser, Targia, Wanderdünen und ihre Sonderregeln für Andy)
+- Die **Variante** der Solo-Regel mit Schwierigkeitsstufen, die nach einem Sieg steigen, und der Speicher über mehrere Partien
+- Scans oder Bilder von Spielmaterial
+- Regeln nachschlagen
+- Den Stand des Bretts verfolgen, also Belegung der Randkarten, Räuberposition und automatisches Weiterziehen im Uhrzeigersinn
+- Ein vollständiger Punkterechner für Stammeskarten, Waren und Gold
+- Partien zu zweit
+
+## Further Notes
+
+- **Offen, vor dem Ticket zur Tabelle prüfen:** Der Eintrag Räuber/Auslage 1–2 zeigt auf dem Beiblatt den Räuber „max.“ neben einer Überfallkarte mit durchgestrichenen Symbolen. Die Lesart „Räuber höchstens auf der letzten Überfallkarte“ ist eine Annahme. Micha prüft die genaue Bedeutung am Beiblatt.
+- Die Solo-Regel liegt Micha als PDF vor, auf Deutsch und auf Englisch. Wo sich die Fassungen widersprechen, gilt die deutsche (Hindernis 3: zweiter Überfall).
+- Die Kartennummern der Randkarten stammen aus der Solo-Regel. Micha hat bestätigt, dass sie zu seinem Brett passen.
