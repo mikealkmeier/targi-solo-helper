@@ -5,13 +5,7 @@ import { ANDY_STARTS, MICHA_STARTS, constantDie, fixedDie } from './helpers.js';
 const robberCardsOn = (plan) => plan.filter((cell) => cell.robber).map((cell) => cell.card);
 const andyCardsOn = (plan) => plan.filter((cell) => cell.andyMark).map((cell) => cell.card);
 
-/** Taps „Gesetzt“ until the round's placements are done. */
-function playPlacements(game, die) {
-  while (currentStep(game) === 'micha') game = applyAction(game, { type: 'michaPlaces' }, die);
-  return game;
-}
-
-/** Plays and ends rounds (paying any Überfall on the way) until `round` is reached, at its first step. */
+/** Plays on (paying any Überfall on the way) until all Targi of `round` are placed, at its round end. */
 function playUntilRoundEnd(game, round, die = constantDie(9)) {
   while (!(game.round === round && currentStep(game) === 'roundEnd')) {
     game = applyAction(game, { type: nextAction(game) }, die);
@@ -19,71 +13,69 @@ function playUntilRoundEnd(game, round, die = constantDie(9)) {
   return game;
 }
 
-/** Start roll for the start player of the given round: the start player alternates. */
-const startRollFor = (startsRound, round) => {
-  const startsRoundOne = round % 2 === 1 ? startsRound : startsRound === 'micha' ? 'andy' : 'micha';
-  return startsRoundOne === 'micha' ? MICHA_STARTS : ANDY_STARTS;
-};
+/**
+ * The start roll for a game in which `starter` starts the given round. The start
+ * player alternates, so in even rounds the other player starts round 1.
+ */
+function startRollFor(starter, round) {
+  const startsOddRounds = round % 2 === 1;
+  return (starter === 'micha') === startsOddRounds ? MICHA_STARTS : ANDY_STARTS;
+}
+
+/** A new game in which `starter` starts the given round; Andy rolls 9 if he starts round 1. */
+const gameWithStarter = (starter, round) => newGame({}, fixedDie(startRollFor(starter, round), 9));
+
+const BOTH_STARTERS = [
+  ['Micha', 'micha'],
+  ['Andy', 'andy'],
+];
 
 describe('Überfall', () => {
-  it.each([
-    ['Micha', 'micha'],
-    ['Andy', 'andy'],
-  ])('%s beginnt Runde 4: nach „Runde beenden“ in Runde 3 kommt der Überfall, ohne Einsetzwurf', (_, starter) => {
-    let game = newGame({}, fixedDie(startRollFor(starter, 4), 9));
-    game = playUntilRoundEnd(game, 3);
-
-    // fixedDie() has no rolls: ending the round must not roll for Andy.
-    game = applyAction(game, { type: 'endRound' }, fixedDie());
-
-    expect(game.round).toBe(4);
-    expect(game.startPlayer).toBe(starter);
-    expect(currentStep(game)).toBe('raid');
-    expect(nextAction(game)).toBe('raidPaid');
-    expect(game.andyPlacements).toEqual([]);
-  });
-
-  it.each([
+  // Round, corner of its Überfall, the Räuber's card once it is paid.
+  const RAIDS = [
     [4, 5, 6],
     [7, 9, 10],
     [10, 13, 14],
-  ])('Runde %i: der Brettplan zeigt den Räuber beim Überfall auf Ecke %i, danach auf Karte %i', (round, corner, card) => {
-    let game = playUntilRoundEnd(newGame({}, fixedDie(MICHA_STARTS)), round - 1);
-    game = applyAction(game, { type: 'endRound' }, constantDie(9));
+  ];
+  const RAIDS_BY_STARTER = RAIDS.flatMap((raid) => BOTH_STARTERS.map((starter) => [...raid, ...starter]));
 
-    expect(currentStep(game)).toBe('raid');
-    expect(robberCardsOn(boardPlan(game))).toEqual([corner]);
-    expect(andyCardsOn(boardPlan(game))).toEqual([]);
+  it.each(RAIDS_BY_STARTER)(
+    'Runde %i: nach „Runde beenden“ kommt der Überfall mit dem Räuber auf Ecke %i, ohne Einsetzwurf (%s beginnt)',
+    (round, corner, _card, _name, starter) => {
+      const game = playUntilRoundEnd(gameWithStarter(starter, round), round - 1);
 
-    game = applyAction(game, { type: 'raidPaid' }, constantDie(9));
+      // fixedDie() has no rolls: ending the round must not roll for Andy.
+      const raid = applyAction(game, { type: 'endRound' }, fixedDie());
 
-    expect(currentStep(game)).toBe('micha');
-    expect(robberCardsOn(boardPlan(game))).toEqual([card]);
-  });
+      expect(raid.round).toBe(round);
+      expect(raid.startPlayer).toBe(starter);
+      expect(currentStep(raid)).toBe('raid');
+      expect(nextAction(raid)).toBe('raidPaid');
+      expect(raid.andyPlacements).toEqual([]);
+      expect(robberCardsOn(boardPlan(raid))).toEqual([corner]);
+      expect(andyCardsOn(boardPlan(raid))).toEqual([]);
+    },
+  );
 
-  it('beginnt Andy die Runde, ist sein erster Einsetzwurf erst mit „Überfall bezahlt“ gewürfelt', () => {
-    let game = newGame({}, fixedDie(startRollFor('andy', 7), 9));
-    game = applyAction(playUntilRoundEnd(game, 6), { type: 'endRound' }, fixedDie());
+  it.each(RAIDS_BY_STARTER)(
+    'Runde %i: nach „Überfall bezahlt“ zieht der Räuber von Ecke %i auf Karte %i, die Runde beginnt (%s beginnt)',
+    (round, _corner, card, _name, starter) => {
+      let game = playUntilRoundEnd(gameWithStarter(starter, round), round - 1);
+      game = applyAction(game, { type: 'endRound' }, fixedDie());
 
-    // W12 5 → Karte 7; the Räuber stands on card 10 in round 7, so Andy need not move past him.
-    game = applyAction(game, { type: 'raidPaid' }, fixedDie(5));
+      // W12 5 → Karte 7, never the Räuber's card in rounds 4, 7 and 10. fixedDie fails if Micha's round rolls.
+      game = applyAction(game, { type: 'raidPaid' }, starter === 'andy' ? fixedDie(5) : fixedDie());
 
-    expect(game.andyPlacements).toEqual([{ roll: 5, edgeCard: { number: 7, name: 'Pfeffer' } }]);
-    expect(currentStep(game)).toBe('micha');
-  });
+      expect(currentStep(game)).toBe('micha');
+      expect(robberCardsOn(boardPlan(game))).toEqual([card]);
+      expect(game.andyPlacements).toEqual(
+        starter === 'andy' ? [{ roll: 5, edgeCard: { number: 7, name: 'Pfeffer' } }] : [],
+      );
+    },
+  );
 
-  it('beginnt Micha die Runde, wird mit „Überfall bezahlt“ nicht gewürfelt', () => {
-    let game = newGame({}, fixedDie(startRollFor('micha', 10), 9));
-    game = applyAction(playUntilRoundEnd(game, 9), { type: 'endRound' }, fixedDie());
-
-    game = applyAction(game, { type: 'raidPaid' }, fixedDie());
-
-    expect(game.andyPlacements).toEqual([]);
-    expect(currentStep(game)).toBe('micha');
-  });
-
-  it('nur zu Beginn der Runden 4, 7 und 10 und nach Runde 12 kommt ein Überfall', () => {
-    let game = newGame({}, fixedDie(MICHA_STARTS));
+  it.each(BOTH_STARTERS)('nur zu Beginn der Runden 4, 7 und 10 und nach Runde 12 kommt ein Überfall (%s beginnt Runde 1)', (_, starter) => {
+    let game = gameWithStarter(starter, 1);
     const raidsAfterRound = [];
     for (let round = 1; round <= 12; round++) {
       game = applyAction(playUntilRoundEnd(game, round), { type: 'endRound' }, constantDie(9));
@@ -97,11 +89,8 @@ describe('Überfall', () => {
     expect(currentStep(game)).toBe('gameOver');
   });
 
-  it.each([
-    ['Micha', MICHA_STARTS],
-    ['Andy', ANDY_STARTS],
-  ])('%s beginnt Runde 1: nach Runde 12 kommt der letzte Überfall mit dem Räuber auf Karte 1, dann Spielende', (_, start) => {
-    let game = playUntilRoundEnd(newGame({}, fixedDie(start, 9)), 12);
+  it.each(BOTH_STARTERS)('%s beginnt Runde 1: nach Runde 12 kommt der letzte Überfall mit dem Räuber auf Karte 1, dann Spielende', (_, starter) => {
+    let game = playUntilRoundEnd(gameWithStarter(starter, 1), 12);
     game = applyAction(game, { type: 'endRound' }, fixedDie());
 
     expect(currentStep(game)).toBe('finalRaid');
@@ -132,8 +121,8 @@ describe('Statuszeile und Rundenanzeige beim Überfall', () => {
     ['Micha', 'micha', 13, 'michaStarts'],
     ['Andy', 'andy', 13, 'andyStarts'],
   ])('%s beginnt Runde %i: die zweite Zeile nennt den Startspieler', (_, starter, round, note) => {
-    let game = newGame({}, fixedDie(startRollFor(starter, round), 9));
-    game = applyAction(playUntilRoundEnd(game, round - 1), { type: 'endRound' }, fixedDie());
+    let game = playUntilRoundEnd(gameWithStarter(starter, round), round - 1);
+    game = applyAction(game, { type: 'endRound' }, fixedDie());
 
     expect(nextAction(game)).toBe('raidPaid');
     expect(statusNote(game)).toBe(note);

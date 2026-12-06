@@ -10,7 +10,7 @@ import {
   nextAction,
   shownRound,
   statusNote,
-} from './game.js?v=202612060950';
+} from './game.js?v=202612060951';
 
 const rollD12 = () => Math.floor(Math.random() * 12) + 1;
 

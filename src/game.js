@@ -9,7 +9,7 @@ import {
   raidCorner,
   ringCell,
   robberCard,
-} from './rules.js?v=202612060950';
+} from './rules.js?v=202612060951';
 
 /** A new game; if Andy starts round 1, it already contains his first Einsetzwurf. */
 export function newGame(settings, die) {
@@ -52,16 +52,19 @@ function nextPlacer(state) {
  * the action that makes it his turn.
  */
 export function currentStep(state) {
-  if (state.raidDue) return state.round > LAST_ROUND ? 'finalRaid' : 'raid';
-  if (state.round > LAST_ROUND) return 'gameOver';
+  if (state.raidDue) return pastLastRound(state) ? 'finalRaid' : 'raid';
+  if (pastLastRound(state)) return 'gameOver';
   return nextPlacer(state) ? 'micha' : 'roundEnd';
 }
 
 /**
- * The round for the Rundenanzeige, or null from the fourth Überfall on: it falls at
- * the start of round 13, in which no one places any more (the UI shows „Spielende“).
+ * Whether the game has reached the start of round 13: only the fourth Überfall
+ * falls there, no one places any more.
  */
-export const shownRound = (state) => (state.round > LAST_ROUND ? null : state.round);
+const pastLastRound = (state) => state.round > LAST_ROUND;
+
+/** The round for the Rundenanzeige, or null from the fourth Überfall on (the UI shows „Spielende“). */
+export const shownRound = (state) => (pastLastRound(state) ? null : state.round);
 
 const START_NOTE = { micha: 'michaStarts', andy: 'andyStarts' };
 
@@ -160,11 +163,11 @@ export function applyAction(state, action, die) {
 /**
  * The Brettplan: one entry per card of the Kartenring, with its grid cell,
  * Andy's mark from this round's Einsetzwürfe ('current' for the latest,
- * 'earlier' for the others, null if none) and whether the Räuber stands there.
+ * 'earlier' for the others, null if none) and whether the Räuber stands there:
+ * on the corner during an Überfall and after the fourth, which ends the game.
  */
 export function boardPlan(state) {
-  // During an Überfall and after the fourth, which ends the game, the Räuber stands on the corner.
-  const onCorner = state.raidDue || state.round > LAST_ROUND;
+  const onCorner = state.raidDue || pastLastRound(state);
   const robber = onCorner ? raidCorner(state.round) : robberCard(state.round);
   const andyCards = state.andyPlacements.map((placement) => placement.edgeCard.number);
   const currentCard = andyCards.at(-1);
