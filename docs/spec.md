@@ -193,7 +193,7 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
   - der Zustand übersteht eine JSON-Hin-und-Rück-Umwandlung unverändert
 - **Speicher und Oberfläche** bekommen keine eigenen Unit-Tests. Sie enthalten keine Logik und werden im Browser von Hand geprüft.
 - **Vorbild:** keins. Das Repo hat noch keine Tests. Die ersten Tests der Spiellogik setzen den Stil.
-- **Regressionstest nach jedem Bugfix**, wie in `CLAUDE.md`.
+- **Regressionstest nach jedem Bugfix**, wie in `CLAUDE.md`. Für Fehler der Oberfläche ist ein Regressionstest erlaubt, solange es keinen Browsertest gibt (#23), z.B. eine Prüfung der Stilregel oder der Dateiverweise.
 
 ## Out of Scope
 
