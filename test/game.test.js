@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { andyRoll, applyAction, currentStep, newGame, nextAction, statusNote } from '../src/game.js';
 import { edgeCardForRoll } from '../src/rules.js';
-import { ANDY_STARTS, MICHA_STARTS, constantDie, fixedDie } from './helpers.js';
+import { ANDY_STARTS, MICHA_STARTS, constantDie, fixedDie, startedGame } from './helpers.js';
 
 /** Taps „Gesetzt“ until the round's placements are done, recording what each tap changed. */
 function playPlacements(game, die) {
@@ -26,7 +26,7 @@ function finishRound(game, die) {
 /** Micha starts; all 12 rounds are played and ended, the fourth Überfall is paid. */
 function playToGameOver() {
   const die = constantDie(9);
-  let game = newGame({}, fixedDie(MICHA_STARTS));
+  let game = startedGame(MICHA_STARTS);
   for (let i = 0; i < 12; i++) game = finishRound(game, die);
   return game;
 }
@@ -36,36 +36,36 @@ const MICHA_ONLY = { micha: 1, andy: 0 };
 
 describe('Startspieler', () => {
   it.each([2, 4, 6, 8, 10, 12])('gerader Wurf %i → Micha beginnt', (roll) => {
-    expect(newGame({}, fixedDie(roll)).startPlayer).toBe('micha');
+    expect(newGame({}, fixedDie(roll, 6)).startPlayer).toBe('micha');
   });
 
   it.each([1, 3, 5, 7, 9, 11])('ungerader Wurf %i → Andy beginnt', (roll) => {
-    expect(newGame({}, fixedDie(roll, 4)).startPlayer).toBe('andy');
+    expect(newGame({}, fixedDie(roll, 6)).startPlayer).toBe('andy');
   });
 });
 
 describe('Setzablauf', () => {
   it('Micha beginnt: ein Tipp setzt Michas Targi und würfelt gleich für Andy', () => {
-    const game = applyAction(newGame({}, fixedDie(MICHA_STARTS)), { type: 'michaPlaces' }, fixedDie(5));
+    const game = applyAction(startedGame(MICHA_STARTS), { type: 'michaPlaces' }, fixedDie(5));
 
     expect(game.michaPlaced).toBe(1);
     expect(game.andyPlacements).toEqual([{ roll: 5, edgeCard: { number: 7, name: 'Pfeffer' } }]);
     expect(currentStep(game)).toBe('micha');
   });
 
-  it('Micha beginnt: die neue Partie enthält noch keinen Einsetzwurf', () => {
-    expect(newGame({}, fixedDie(MICHA_STARTS)).andyPlacements).toEqual([]);
+  it('Micha beginnt: Runde 1 beginnt ohne Einsetzwurf', () => {
+    expect(startedGame(MICHA_STARTS).andyPlacements).toEqual([]);
   });
 
-  it('Andy beginnt: die neue Partie enthält schon seinen ersten Einsetzwurf', () => {
-    const game = newGame({}, fixedDie(ANDY_STARTS, 2));
+  it('Andy beginnt: Runde 1 beginnt mit seinem ersten Einsetzwurf', () => {
+    const game = startedGame(ANDY_STARTS, 2);
 
     expect(game.andyPlacements).toEqual([{ roll: 2, edgeCard: { number: 3, name: 'Datteln' } }]);
     expect(currentStep(game)).toBe('micha');
   });
 
   it('Micha beginnt: drei Tipps, jeder mit Andys Wurf, dann Rundenende', () => {
-    const { game, taps } = playPlacements(newGame({}, fixedDie(MICHA_STARTS)), fixedDie(2, 6, 11));
+    const { game, taps } = playPlacements(startedGame(MICHA_STARTS), fixedDie(2, 6, 11));
 
     expect(taps).toEqual([MICHA_THEN_ANDY, MICHA_THEN_ANDY, MICHA_THEN_ANDY]);
     expect(game.andyPlacements.map((p) => p.edgeCard.number)).toEqual([3, 8, 15]);
@@ -74,7 +74,7 @@ describe('Setzablauf', () => {
 
   it('Andy beginnt: Michas dritter Tipp führt ohne weiteren Wurf zum Rundenende', () => {
     // fixedDie fails when exhausted: a fourth roll would throw.
-    const { game, taps } = playPlacements(newGame({}, fixedDie(ANDY_STARTS, 2)), fixedDie(6, 11));
+    const { game, taps } = playPlacements(startedGame(ANDY_STARTS, 2), fixedDie(6, 11));
 
     expect(taps).toEqual([MICHA_THEN_ANDY, MICHA_THEN_ANDY, MICHA_ONLY]);
     expect(game.andyPlacements.map((p) => p.edgeCard.number)).toEqual([3, 8, 15]);
@@ -82,7 +82,7 @@ describe('Setzablauf', () => {
   });
 
   it('Andy hat keine eigene Aktion mehr', () => {
-    const game = newGame({}, fixedDie(MICHA_STARTS));
+    const game = startedGame(MICHA_STARTS);
 
     expect(() => applyAction(game, { type: 'andyPlaces' }, fixedDie(3))).toThrow();
     const afterTap = applyAction(game, { type: 'michaPlaces' }, fixedDie(3));
@@ -90,7 +90,7 @@ describe('Setzablauf', () => {
   });
 
   it('nach je 3 Targi kann niemand mehr setzen', () => {
-    const { game } = playPlacements(newGame({}, fixedDie(MICHA_STARTS)), constantDie(4));
+    const { game } = playPlacements(startedGame(MICHA_STARTS), constantDie(4));
 
     expect(() => applyAction(game, { type: 'michaPlaces' }, fixedDie())).toThrow();
     expect(() => applyAction(game, { type: 'andyPlaces' }, fixedDie(4))).toThrow();
@@ -99,11 +99,11 @@ describe('Setzablauf', () => {
 
 describe('Runden', () => {
   it('die Partie beginnt in Runde 1', () => {
-    expect(newGame({}, fixedDie(MICHA_STARTS)).round).toBe(1);
+    expect(startedGame(MICHA_STARTS).round).toBe(1);
   });
 
   it('Runde beenden zählt weiter, wechselt den Startspieler und Andy würfelt gleich seinen ersten Wurf', () => {
-    const { game } = playPlacements(newGame({}, fixedDie(MICHA_STARTS)), constantDie(4));
+    const { game } = playPlacements(startedGame(MICHA_STARTS), constantDie(4));
     const next = applyAction(game, { type: 'endRound' }, fixedDie(12));
 
     expect(next.round).toBe(2);
@@ -114,7 +114,7 @@ describe('Runden', () => {
   });
 
   it('beginnt Micha die neue Runde, wird beim Rundenwechsel nicht gewürfelt', () => {
-    const { game } = playPlacements(newGame({}, fixedDie(ANDY_STARTS, 4)), constantDie(4));
+    const { game } = playPlacements(startedGame(ANDY_STARTS, 4), constantDie(4));
     const next = applyAction(game, { type: 'endRound' }, fixedDie());
 
     expect(next.startPlayer).toBe('micha');
@@ -124,7 +124,7 @@ describe('Runden', () => {
 
   it('der Startspieler wechselt nach jeder Runde', () => {
     const die = constantDie(7);
-    let game = newGame({}, fixedDie(ANDY_STARTS, 7));
+    let game = startedGame(ANDY_STARTS, 7);
     const startPlayers = [];
     for (let i = 0; i < 4; i++) {
       startPlayers.push(game.startPlayer);
@@ -136,7 +136,7 @@ describe('Runden', () => {
   });
 
   it('die Runde lässt sich erst nach je 3 Targi beenden', () => {
-    const game = newGame({}, fixedDie(MICHA_STARTS));
+    const game = startedGame(MICHA_STARTS);
 
     expect(() => applyAction(game, { type: 'endRound' }, fixedDie())).toThrow();
   });
@@ -144,7 +144,7 @@ describe('Runden', () => {
   // Regression #27: the game ran 15 rounds although the fourth Überfall ends it before round 13.
   it('nach Runde 12 und dem vierten Überfall ist die Partie zu Ende, keine Runde mit Einsetzen beginnt', () => {
     const die = constantDie(9);
-    let game = newGame({}, fixedDie(MICHA_STARTS));
+    let game = startedGame(MICHA_STARTS);
     for (let i = 0; i < 11; i++) game = finishRound(game, die);
     expect(game.round).toBe(12);
     expect(currentStep(game)).toBe('micha');
@@ -168,7 +168,7 @@ describe('Runden', () => {
 
 describe('Schritt und nächste Aktion', () => {
   it('nennt je Schritt die Aktion, die weiterführt', () => {
-    let game = newGame({}, fixedDie(MICHA_STARTS));
+    let game = startedGame(MICHA_STARTS);
     expect(nextAction(game)).toBe('michaPlaces');
 
     game = applyAction(game, { type: 'michaPlaces' }, fixedDie(5));
@@ -183,7 +183,7 @@ describe('Schritt und nächste Aktion', () => {
     ['Andy', ANDY_STARTS],
   ])('%s beginnt: über zwei Runden ist nie Andys Schritt dran', (_, start) => {
     const die = constantDie(3);
-    let game = newGame({}, fixedDie(start, 3));
+    let game = startedGame(start, 3);
     const steps = new Set([currentStep(game)]);
     for (let i = 0; i < 2 * 4; i++) {
       game = applyAction(game, { type: nextAction(game) }, die);
@@ -197,7 +197,7 @@ describe('Schritt und nächste Aktion', () => {
 // Regression #15: the reminder sat in its own box above the button and pushed it off screen.
 describe('zweite Zeile der Statuszeile', () => {
   it('am Rundenende erinnert sie, Andys Karten abzuwerfen', () => {
-    const { game } = playPlacements(newGame({}, fixedDie(MICHA_STARTS)), constantDie(4));
+    const { game } = playPlacements(startedGame(MICHA_STARTS), constantDie(4));
 
     expect(statusNote(game)).toBe('discardAndyCards');
   });
@@ -206,7 +206,7 @@ describe('zweite Zeile der Statuszeile', () => {
     ['Micha', MICHA_STARTS, 'michaStarts'],
     ['Andy', ANDY_STARTS, 'andyStarts'],
   ])('beim Setzen nennt sie den Startspieler: %s', (_, start, note) => {
-    let game = newGame({}, fixedDie(start, 4));
+    let game = startedGame(start, 4);
     const notes = new Set([statusNote(game)]);
     while (currentStep(game) === 'micha') {
       game = applyAction(game, { type: 'michaPlaces' }, constantDie(4));
@@ -217,7 +217,7 @@ describe('zweite Zeile der Statuszeile', () => {
   });
 
   it('nach dem Rundenende nennt sie wieder den Startspieler der neuen Runde', () => {
-    const { game } = playPlacements(newGame({}, fixedDie(MICHA_STARTS)), constantDie(4));
+    const { game } = playPlacements(startedGame(MICHA_STARTS), constantDie(4));
 
     expect(statusNote(applyAction(game, { type: 'endRound' }, constantDie(4)))).toBe('andyStarts');
   });
@@ -232,11 +232,11 @@ describe('zweite Zeile der Statuszeile', () => {
 
 describe('Andys Wurf in der Anzeige', () => {
   it('vor Andys erstem Wurf der Runde gibt es keinen', () => {
-    expect(andyRoll(newGame({}, fixedDie(MICHA_STARTS)))).toBeNull();
+    expect(andyRoll(startedGame(MICHA_STARTS))).toBeNull();
   });
 
   it('nach Michas Tipp: Andys Wurf, der wievielte von 3, frisch gewürfelt', () => {
-    let game = newGame({}, fixedDie(MICHA_STARTS));
+    let game = startedGame(MICHA_STARTS);
     game = applyAction(game, { type: 'michaPlaces' }, fixedDie(5));
     game = applyAction(game, { type: 'michaPlaces' }, fixedDie(5));
 
@@ -250,18 +250,18 @@ describe('Andys Wurf in der Anzeige', () => {
   });
 
   it('Andy beginnt: der erste Wurf der Partie ist frisch', () => {
-    expect(andyRoll(newGame({}, fixedDie(ANDY_STARTS, 7)))).toMatchObject({ nth: 1, justRolled: true });
+    expect(andyRoll(startedGame(ANDY_STARTS, 7))).toMatchObject({ nth: 1, justRolled: true });
   });
 
   it('Micha beginnt: Michas dritter Tipp bringt Andys dritten Wurf, frisch zum Rundenende', () => {
-    const { game } = playPlacements(newGame({}, fixedDie(MICHA_STARTS)), fixedDie(1, 2, 3));
+    const { game } = playPlacements(startedGame(MICHA_STARTS), fixedDie(1, 2, 3));
 
     expect(currentStep(game)).toBe('roundEnd');
     expect(andyRoll(game)).toMatchObject({ roll: 3, nth: 3, justRolled: true });
   });
 
   it('Andy beginnt: zum Rundenende ist Andys dritter Wurf nicht mehr frisch', () => {
-    const { game } = playPlacements(newGame({}, fixedDie(ANDY_STARTS, 1)), fixedDie(2, 3));
+    const { game } = playPlacements(startedGame(ANDY_STARTS, 1), fixedDie(2, 3));
 
     expect(currentStep(game)).toBe('roundEnd');
     expect(andyRoll(game)).toMatchObject({ roll: 3, nth: 3, justRolled: false });
@@ -277,7 +277,7 @@ describe('Andys Wurf in der Anzeige', () => {
 
 /** Micha starts and taps once: Andy rolls the given number. */
 const afterFirstTap = (roll) =>
-  applyAction(newGame({}, fixedDie(MICHA_STARTS)), { type: 'michaPlaces' }, fixedDie(roll));
+  applyAction(startedGame(MICHA_STARTS), { type: 'michaPlaces' }, fixedDie(roll));
 
 describe('Einsetzwurf', () => {
   it('Wurf 5 zeigt Karte 7, Pfeffer', () => {
@@ -304,7 +304,7 @@ describe('Einsetzwurf', () => {
   });
 
   it('mehrere Einsetzwürfe werden der Reihe nach festgehalten', () => {
-    let game = newGame({}, fixedDie(ANDY_STARTS, 2));
+    let game = startedGame(ANDY_STARTS, 2);
     game = applyAction(game, { type: 'michaPlaces' }, fixedDie(12));
 
     expect(game.andyPlacements.map((p) => p.edgeCard.number)).toEqual([3, 16]);
@@ -328,7 +328,7 @@ describe('Zustand', () => {
   });
 
   it('ändert den Ausgangszustand nicht', () => {
-    const game = newGame({}, fixedDie(MICHA_STARTS));
+    const game = startedGame(MICHA_STARTS);
     const snapshot = structuredClone(game);
     applyAction(game, { type: 'michaPlaces' }, fixedDie(3));
 

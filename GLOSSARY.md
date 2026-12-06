@@ -50,6 +50,10 @@ _Avoid_: Hürde, Aufgabe
 Die vereinfachte Darstellung des Kartenrings in der App: 16 Felder, Karte 1 oben links, im Uhrzeigersinn, Ecken 1, 5, 9 und 13. Markiert sind **Andys** **Einsetzwürfe** der laufenden Runde und der **Räuber**.
 _Avoid_: Raster, Grid, Karte
 
+**Übersicht**:
+Der erste Schritt einer neuen Partie, vor Runde 1: zeigt die **Aufgaben** und den Startspieler, damit Micha das Brett vorbereitet. Erst ihr Tipp startet Runde 1.
+_Avoid_: Startbildschirm, Setup
+
 **Statuszeile**:
 Die zwei Zeilen oben unter der Rundenanzeige: die erste sagt, welcher Schritt dran ist, die zweite, wer die Runde beginnt, am Rundenende stattdessen die Erinnerung, **Andys** Karten abzuwerfen. Keine der beiden Zeilen verändert ihre Höhe, damit **Brettplan** und Weiter-Button nicht springen: die erste ist immer zwei Textzeilen hoch, die zweite eine.
 _Avoid_: Statusleiste, Header, Hinweisbox
