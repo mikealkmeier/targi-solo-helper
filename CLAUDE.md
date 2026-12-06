@@ -19,8 +19,8 @@ Eine Webseite (HTML/JS), die neben dem Spielbrett im Browser läuft, auch am Han
 ## Vorgehen (Real Engineering Loop nach Matt Pocock)
 
 1. Grilling Session: Anforderungen klären, bis alles eindeutig ist
-2. Spec (`docs/spec.md`), dann Tickets. Ändert ein Ticket eine Spielregel, listet es alle Spec-Stellen und Tabellen auf, die auf der alten Regel aufbauen, auch solche, die nur ihren Sinn verlieren (Beispiel: Räuber/Auslage 5–6 bei #27)
-3. Eine Claude-Sitzung pro Ticket, jede in einem eigenen Git-Worktree auf ihrem Ticket-Branch. Das Hauptverzeichnis bleibt auf `main`, so können Sitzungen parallel laufen, ohne sich Branch oder Dateien zu teilen (Beispiel: #9 und #29). Anlegen vom Hauptverzeichnis aus: `git worktree add --no-track -b <branch> .claude/worktrees/<name> origin/main`; `--no-track`, sonst hängt der Branch an `origin/main` und `git pull` holt `main` herein (#21)
+2. Spec (`docs/spec.md`), dann Tickets. Ändert ein Ticket eine Spielregel, listet es alle Spec-Stellen und Tabellen auf, die auf der alten Regel aufbauen, auch solche, die nur ihren Sinn verlieren (Beispiel: Räuber/Auslage 5–6 bei #27). Texte aus der Oberfläche zitiert ein Ticket wörtlich aus dem Code (#43: „Runde 12 / 12“, nicht „Runde 12“)
+3. Eine Claude-Sitzung pro Ticket, jede in einem frischen Git-Worktree auf ihrem Ticket-Branch; die Sitzung startet in diesem Worktree (#43). Das Hauptverzeichnis bleibt auf `main`, so können Sitzungen parallel laufen, ohne sich Branch oder Dateien zu teilen (Beispiel: #9 und #29). Anlegen vom Hauptverzeichnis aus: `git worktree add --no-track -b <branch> .claude/worktrees/<name> origin/main`; `--no-track`, sonst hängt der Branch an `origin/main` und `git pull` holt `main` herein (#21)
 4. Code Review
 5. Commit / PR
 6. Rückblick: was am Ablauf verbessern?
