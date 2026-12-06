@@ -19,7 +19,7 @@ Eine Webseite (HTML/JS), die neben dem Spielbrett im Browser läuft, auch am Han
 ## Vorgehen (Real Engineering Loop nach Matt Pocock)
 
 1. Grilling Session: Anforderungen klären, bis alles eindeutig ist
-2. Spec (`docs/spec.md`), dann Tickets
+2. Spec (`docs/spec.md`), dann Tickets. Ändert ein Ticket eine Spielregel, listet es alle Spec-Stellen und Tabellen auf, die auf der alten Regel aufbauen, auch solche, die nur ihren Sinn verlieren (Beispiel: Räuber/Auslage 5–6 bei #27)
 3. Eine Claude-Sitzung pro Ticket
 4. Code Review
 5. Commit / PR
