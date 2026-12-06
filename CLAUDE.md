@@ -20,7 +20,7 @@ Eine Webseite (HTML/JS), die neben dem Spielbrett im Browser läuft, auch am Han
 
 1. Grilling Session: Anforderungen klären, bis alles eindeutig ist
 2. Spec (`docs/spec.md`), dann Tickets. Ändert ein Ticket eine Spielregel, listet es alle Spec-Stellen und Tabellen auf, die auf der alten Regel aufbauen, auch solche, die nur ihren Sinn verlieren (Beispiel: Räuber/Auslage 5–6 bei #27)
-3. Eine Claude-Sitzung pro Ticket, jede in einem eigenen Git-Worktree auf ihrem Ticket-Branch. Das Hauptverzeichnis bleibt auf `main`, so können Sitzungen parallel laufen, ohne sich Branch oder Dateien zu teilen (Beispiel: #9 und #29)
+3. Eine Claude-Sitzung pro Ticket, jede in einem eigenen Git-Worktree auf ihrem Ticket-Branch. Das Hauptverzeichnis bleibt auf `main`, so können Sitzungen parallel laufen, ohne sich Branch oder Dateien zu teilen (Beispiel: #9 und #29). Anlegen vom Hauptverzeichnis aus: `git worktree add --no-track -b <branch> .claude/worktrees/<name> origin/main`; `--no-track`, sonst hängt der Branch an `origin/main` und `git pull` holt `main` herein (#21)
 4. Code Review
 5. Commit / PR
 6. Rückblick: was am Ablauf verbessern?
@@ -29,6 +29,7 @@ Eine Webseite (HTML/JS), die neben dem Spielbrett im Browser läuft, auch am Han
 
 - Tests zu jeder Funktion; nach jedem Bugfix ein Regressionstest
 - Commits nur auf Michas Anweisung
+- PRs mergt Micha; der Agent meldet den PR als bereit
 - Eine Aktion heißt in der Spec wie ihr Knopf in der Oberfläche, z.B. „Überfall bezahlt“, „Runde 1 starten“ (#33: Spec „Partie starten“, Knopf „Runde 1 starten“)
 
 ## Postamt
