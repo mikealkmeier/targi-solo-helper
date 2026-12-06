@@ -33,6 +33,15 @@ export function nextEdgeCardAfterRoll(roll) {
 }
 
 /**
+ * Siegpunktaufgabe (W12) → minimum Siegpunkte at game end. The roll counts as it
+ * falls: 1–10 → 30–39 (roll + 29), 11 and 12 → 40.
+ */
+export function victoryPointsForRoll(roll) {
+  if (!Number.isInteger(roll) || roll < 1 || roll > 12) throw new RangeError(`Invalid W12 roll: ${roll}`);
+  return Math.min(roll + 29, 40);
+}
+
+/**
  * Kartenring → Brettplan cell in a 5×5 grid (row, col from 0). Card 1 top left,
  * clockwise; the corners 1, 5, 9 and 13 sit on the grid corners. Index = card − 1.
  */

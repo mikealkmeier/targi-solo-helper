@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { applyAction, boardPlan, currentStep, newGame, nextAction, shownRound, statusNote } from '../src/game.js';
-import { ANDY_STARTS, MICHA_STARTS, constantDie, fixedDie } from './helpers.js';
+import { applyAction, boardPlan, currentStep, nextAction, shownRound, statusNote } from '../src/game.js';
+import { ANDY_STARTS, MICHA_STARTS, constantDie, fixedDie, startedGame } from './helpers.js';
 
 const robberCardsOn = (plan) => plan.filter((cell) => cell.robber).map((cell) => cell.card);
 const andyCardsOn = (plan) => plan.filter((cell) => cell.andyMark).map((cell) => cell.card);
@@ -22,8 +22,8 @@ function startRollFor(starter, round) {
   return (starter === 'micha') === startsOddRounds ? MICHA_STARTS : ANDY_STARTS;
 }
 
-/** A new game in which `starter` starts the given round; Andy rolls 9 if he starts round 1. */
-const gameWithStarter = (starter, round) => newGame({}, fixedDie(startRollFor(starter, round), 9));
+/** A started game in which `starter` starts the given round; Andy rolls 9 if he starts round 1. */
+const gameWithStarter = (starter, round) => startedGame(startRollFor(starter, round), 9);
 
 const BOTH_STARTERS = [
   ['Micha', 'micha'],
@@ -105,7 +105,7 @@ describe('Überfall', () => {
   });
 
   it('der Zustand im Überfall übersteht eine JSON-Hin-und-Rück-Umwandlung', () => {
-    let game = playUntilRoundEnd(newGame({}, fixedDie(MICHA_STARTS)), 3);
+    let game = playUntilRoundEnd(startedGame(MICHA_STARTS), 3);
     game = applyAction(game, { type: 'endRound' }, constantDie(9));
     const copy = JSON.parse(JSON.stringify(game));
 
@@ -129,14 +129,14 @@ describe('Statuszeile und Rundenanzeige beim Überfall', () => {
   });
 
   it('beim Überfall in Runde 4 zeigt die Rundenanzeige Runde 4', () => {
-    let game = playUntilRoundEnd(newGame({}, fixedDie(MICHA_STARTS)), 3);
+    let game = playUntilRoundEnd(startedGame(MICHA_STARTS), 3);
     game = applyAction(game, { type: 'endRound' }, constantDie(9));
 
     expect(shownRound(game)).toBe(4);
   });
 
   it('beim letzten Überfall und danach zeigt die Rundenanzeige keine Runde mehr (Spielende)', () => {
-    let game = playUntilRoundEnd(newGame({}, fixedDie(MICHA_STARTS)), 12);
+    let game = playUntilRoundEnd(startedGame(MICHA_STARTS), 12);
     expect(shownRound(game)).toBe(12);
 
     game = applyAction(game, { type: 'endRound' }, constantDie(9));

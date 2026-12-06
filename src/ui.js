@@ -10,7 +10,8 @@ import {
   nextAction,
   shownRound,
   statusNote,
-} from './game.js?v=202612060951';
+  tasks,
+} from './game.js?v=202612061021';
 
 const rollD12 = () => Math.floor(Math.random() * 12) + 1;
 
@@ -29,6 +30,7 @@ const STATUS_NOTES = {
  * move is named first), and the label of the button that sends the next action.
  */
 const STEPS = {
+  overview: { text: 'Deine Aufgaben', button: 'Runde 1 starten' },
   raid: { text: 'Überfall!', button: 'Überfall bezahlt' },
   finalRaid: { text: 'Letzter Überfall!', button: 'Überfall bezahlt' },
   micha: { text: 'Du setzt', afterAndy: (andyText) => `${andyText}, dann du`, button: 'Gesetzt' },
@@ -45,6 +47,30 @@ const STEPS = {
 const andyCountText = ({ nth }) => `Andys ${nth}. Figur gesetzt`;
 
 const el = (id) => document.getElementById(id);
+
+/** Per area of an Aufgabe: its name and what it asks for, in our own words. */
+const TASK_VIEWS = {
+  victoryPoints: { name: 'Siegpunktaufgabe', text: (task) => `mindestens ${task.points} Siegpunkte am Spielende` },
+};
+
+/** Fills a list with the game's Aufgaben: name, meaning and the roll it came from. */
+function renderTasks(list) {
+  list.replaceChildren(
+    ...tasks(state).map((task) => {
+      const view = TASK_VIEWS[task.area];
+      const item = document.createElement('li');
+      const name = document.createElement('strong');
+      name.textContent = view.name;
+      const text = document.createElement('span');
+      text.textContent = view.text(task);
+      const roll = document.createElement('span');
+      roll.className = 'task-roll';
+      roll.textContent = `Wurf ${task.roll}`;
+      item.append(name, text, roll);
+      return item;
+    }),
+  );
+}
 
 const ANDY_LABEL = { current: ', Andy setzt hier', earlier: ', Andy hat hier gesetzt' };
 
@@ -73,6 +99,7 @@ function render() {
   const step = currentStep(state);
   const view = STEPS[step];
   const over = step === 'gameOver';
+  const overview = step === 'overview';
   const andy = andyRoll(state);
 
   const round = shownRound(state);
@@ -84,7 +111,11 @@ function render() {
   el('next').hidden = !view.button;
   el('next').textContent = view.button ?? '';
 
-  el('placement').hidden = over;
+  // In the Übersicht the Aufgaben show in place of the Brettplan, so the button to show them is not needed.
+  el('overview').hidden = !overview;
+  if (overview) renderTasks(el('overview-tasks'));
+  el('show-tasks').hidden = overview;
+  el('placement').hidden = over || overview;
   el('card-name').textContent = andy ? andy.edgeCard.name : '';
   renderBoard();
 }
@@ -92,6 +123,11 @@ function render() {
 el('next').addEventListener('click', () => {
   state = applyAction(state, { type: nextAction(state) }, rollD12);
   render();
+});
+
+el('show-tasks').addEventListener('click', () => {
+  renderTasks(el('dialog-tasks'));
+  el('tasks-dialog').showModal();
 });
 
 render();

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { applyAction, boardPlan, currentStep, newGame, nextAction } from '../src/game.js';
+import { applyAction, boardPlan, currentStep, nextAction } from '../src/game.js';
 import { CORNER_CARDS, ringCell, robberCard } from '../src/rules.js';
-import { MICHA_STARTS, constantDie, fixedDie } from './helpers.js';
+import { MICHA_STARTS, constantDie, fixedDie, startedGame } from './helpers.js';
 
 const ALL_CARDS = Array.from({ length: 16 }, (_, i) => i + 1);
 
@@ -13,7 +13,7 @@ function advance(game, n, die = constantDie(1)) {
 
 /** A game at the given round's first placement, after its Überfall if one is due. */
 function gameInRound(round) {
-  let game = newGame({}, fixedDie(MICHA_STARTS));
+  let game = startedGame(MICHA_STARTS);
   while (!(game.round === round && currentStep(game) === 'micha')) game = advance(game, 1);
   return game;
 }

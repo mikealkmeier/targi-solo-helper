@@ -81,10 +81,10 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 ### Module
 
 1. **Spiellogik (game)**, das tiefe Modul und die einzige Test-Seam. Es kennt weder DOM noch Speicher.
-   - Schnittstelle: eine Funktion, die aus Einstellungen (eingeschaltete Bereiche) und einem Würfel eine neue Partie erzeugt, und eine Funktion, die zu einem Zustand und einer Aktion den Folgezustand liefert. Dazu kommen lesende Abfragen auf den Zustand: welcher Schritt dran ist (Überfall, letzter Überfall, Micha setzt, Rundenende, Partie zu Ende), welche Runde die Rundenanzeige zeigt und welche Aktion weiterführt. Die Oberfläche fragt diese ab, statt den Ablauf selbst zu kennen.
+   - Schnittstelle: eine Funktion, die aus Einstellungen (eingeschaltete Bereiche) und einem Würfel eine neue Partie erzeugt, und eine Funktion, die zu einem Zustand und einer Aktion den Folgezustand liefert. Dazu kommen lesende Abfragen auf den Zustand: welcher Schritt dran ist (Übersicht, Überfall, letzter Überfall, Micha setzt, Rundenende, Partie zu Ende), welche Runde die Rundenanzeige zeigt, welche Aktion weiterführt und welche Aufgaben die Partie hat. Die Oberfläche fragt diese ab, statt den Ablauf selbst zu kennen.
    - Der Würfel wird hineingereicht, als Funktion, die eine Zahl von 1 bis 12 liefert. Im Browser ist er zufällig, in Tests liefert er feste Folgen.
-   - Andy hat keinen eigenen Schritt und keine eigene Aktion: Sobald er an der Reihe ist, macht die Spiellogik seinen Einsetzwurf in derselben Aktion mit, also bei „Micha hat gesetzt“, bei „Runde beenden“, wenn Andy die nächste Runde beginnt und sie ohne Überfall beginnt, bei „Überfall bezahlt“, wenn Andy die Runde beginnt, und beim Erzeugen der Partie, wenn Andy Runde 1 beginnt.
-   - Aktionen, mindestens: Micha hat gesetzt, Runde beenden, Überfall bezahlt, Zurück, Spielende (mit Grund: letzte Runde oder zwölfte Stammeskarte; mit Michas Siegpunkten und den abgehakten Aufgaben).
+   - Andy hat keinen eigenen Schritt und keine eigene Aktion: Sobald er an der Reihe ist, macht die Spiellogik seinen Einsetzwurf in derselben Aktion mit, also bei „Micha hat gesetzt“, bei „Runde beenden“, wenn Andy die nächste Runde beginnt und sie ohne Überfall beginnt, bei „Überfall bezahlt“, wenn Andy die Runde beginnt, und bei „Partie starten“ in der Übersicht, wenn Andy Runde 1 beginnt.
+   - Aktionen, mindestens: Partie starten, Micha hat gesetzt, Runde beenden, Überfall bezahlt, Zurück, Spielende (mit Grund: letzte Runde oder zwölfte Stammeskarte; mit Michas Siegpunkten und den abgehakten Aufgaben).
    - Der Zustand ist reine, JSON-serialisierbare Daten: Einstellungen, ausgewürfelte Aufgaben und Hindernis (je mit Würfelzahl und wirksamem Eintrag), Startspieler, aktuelle Runde, ob der Überfall zu Rundenbeginn noch zu bezahlen ist, Position im Setzablauf, Andys Einsetzwürfe dieser Runde, Verlauf für Zurück, Ergebnis.
    - **Zurück** stellt den Zustand vor der letzten Aktion wieder her, also vor Michas letztem Tipp, einschließlich eines Einsetzwurfs, den dieser Tipp für Andy ausgelöst hat. Ein dabei zurückgenommener Würfelwurf wird aufbewahrt und beim erneuten Auslösen derselben Aktion wiederverwendet statt neu gewürfelt.
 2. **Tabellen der Solo-Regel (rules data):** die Zuordnungen Würfelzahl → Bedeutung in eigenen kurzen Worten, Teil der Spiellogik. Siehe unten.
@@ -94,6 +94,8 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 ### Regeln der Partie
 
 - **Startspieler:** W12, gerade Zahl → Micha beginnt. Danach wechselt der Startspieler nach jeder Runde.
+- **Übersicht vor Runde 1:** Die neue Partie beginnt mit einem eigenen Schritt. Zeile 1 der Statuszeile lautet „Deine Aufgaben“, Zeile 2 nennt den Startspieler. An der Stelle des Brettplans stehen die Aufgaben, je mit Bereich, Bedeutung in eigenen Worten und Würfelzahl. Der Knopf heißt „Runde 1 starten“. Erst dieser Tipp startet das Einsetzen; beginnt Andy, wird sein erster Einsetzwurf erst mit diesem Tipp gewürfelt.
+- **Aufgaben-Ansicht:** In jedem anderen Schritt blendet der Knopf „Aufgaben“ unter dem Weiter-Knopf dieselbe Liste ein; „Schließen“ blendet sie aus. Beides ändert den Zustand der Partie nicht.
 - **Setzablauf je Runde:** Startspieler zuerst, dann abwechselnd, bis Micha und Andy je 3 Targi gesetzt haben. Micha bestätigt nur sein eigenes Setzen; Andys Einsetzwürfe folgen ohne eigenen Tipp. Danach führt Micha am Brett die Aktionen aus, und die App erinnert daran, dass Andys Karten abgeworfen werden.
 - **Runden:** höchstens 12 Runden, in denen gesetzt wird. Nach Runde 12 folgt nur noch der vierte Überfall zu Beginn von Runde 13, denn der Räuber erreicht Ecke 1. Er beendet die Partie.
 - **Überfall im Rundenablauf:** Zu Beginn der Runden 4, 7 und 10 kommt vor dem Einsetzen ein eigener Schritt. Zeile 1 der Statuszeile lautet „Überfall!“, Zeile 2 nennt den Startspieler, denn gezahlt wird ab dem Startspieler. Der Knopf heißt „Überfall bezahlt“. Erst dieser Tipp startet das Einsetzen; beginnt Andy die Runde, wird sein erster Einsetzwurf erst mit diesem Tipp gewürfelt, nicht schon mit „Runde beenden“. Nach „Runde beenden“ in Runde 12 kommt derselbe Schritt mit „Letzter Überfall!“, die Rundenanzeige zeigt „Spielende“ statt einer Rundenzahl, und nach „Überfall bezahlt“ ist die Partie zu Ende. Was beim Überfall abzugeben ist, zeigt die App nicht.
@@ -192,6 +194,8 @@ Steht der Räuber auf der erwürfelten Karte, setzt Andy auf die nächste Randka
 - **Pflichtfälle**, unter anderem:
   - jede Würfelzahl jeder Tabelle, einschließlich der Grundspiel-Regel bei geraden Würfen
   - Startspieler bei gerader und ungerader Zahl
+  - Übersicht als erster Schritt; Andys erster Einsetzwurf erst nach „Partie starten“, bei beiden Startspielern
+  - die Aufgaben sind in jedem Schritt abrufbar, ohne den Zustand zu ändern
   - Setzreihenfolge für beide Startspieler, Wechsel des Startspielers nach jeder Runde
   - Ende nach Runde 12 und dem vierten Überfall
   - Überfall-Schritt genau zu Beginn der Runden 4, 7, 10 und nach Runde 12, mit dem Räuber auf der Ecke, bei beiden Startspielern; Andys erster Einsetzwurf erst nach „Überfall bezahlt“

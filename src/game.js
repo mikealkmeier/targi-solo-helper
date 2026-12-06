@@ -9,20 +9,32 @@ import {
   raidCorner,
   ringCell,
   robberCard,
-} from './rules.js?v=202612060951';
+  victoryPointsForRoll,
+} from './rules.js?v=202612061021';
 
-/** A new game; if Andy starts round 1, it already contains his first Einsetzwurf. */
+/**
+ * A new game: the start player first, then the Aufgaben (for now only the
+ * Siegpunktaufgabe, which is always part of the game). It opens with the
+ * Übersicht; nobody places, and Andy does not roll, before „startGame“.
+ */
 export function newGame(settings, die) {
+  const startPlayer = die() % 2 === 0 ? 'micha' : 'andy';
+  const victoryRoll = die();
   const game = {
     settings: { ...settings },
-    startPlayer: die() % 2 === 0 ? 'micha' : 'andy',
+    startPlayer,
+    tasks: [{ area: 'victoryPoints', roll: victoryRoll, points: victoryPointsForRoll(victoryRoll) }],
+    overviewDue: true,
     round: 1,
     raidDue: false,
     michaPlaced: 0,
     andyPlacements: [],
   };
-  return andyPlacesIfHisTurn(game, die);
+  return game;
 }
+
+/** The game's Aufgaben in fixed order, each with its roll and effective entry. Reading them changes nothing. */
+export const tasks = (state) => state.tasks;
 
 const TARGI_PER_PLAYER = 3;
 export const LAST_ROUND = 12;
@@ -45,13 +57,15 @@ function nextPlacer(state) {
 }
 
 /**
- * What happens next: 'raid' at the start of a round whose Überfall is still to
+ * What happens next: 'overview' before round 1 (Aufgaben and start player),
+ * 'raid' at the start of a round whose Überfall is still to
  * be paid ('finalRaid' for the fourth, which ends the game), 'micha' places a
  * Targi, 'roundEnd' once both have placed all Targi, or 'gameOver' after the
  * fourth Überfall. Andy has no step of his own: his Einsetzwurf happens within
  * the action that makes it his turn.
  */
 export function currentStep(state) {
+  if (state.overviewDue) return 'overview';
   if (state.raidDue) return pastLastRound(state) ? 'finalRaid' : 'raid';
   if (pastLastRound(state)) return 'gameOver';
   return nextPlacer(state) ? 'micha' : 'roundEnd';
@@ -80,7 +94,13 @@ export function statusNote(state) {
 }
 
 /** The one action that moves the game on from each step; none once the game is over. */
-const ACTION_FOR_STEP = { raid: 'raidPaid', finalRaid: 'raidPaid', micha: 'michaPlaces', roundEnd: 'endRound' };
+const ACTION_FOR_STEP = {
+  overview: 'startGame',
+  raid: 'raidPaid',
+  finalRaid: 'raidPaid',
+  micha: 'michaPlaces',
+  roundEnd: 'endRound',
+};
 
 /** The action type that moves the game on, or null once the game is over. */
 export function nextAction(state) {
@@ -119,7 +139,7 @@ function andyEdgeCard(roll, round) {
   return rolled.number === robberCard(round) ? nextEdgeCardAfterRoll(roll) : rolled;
 }
 
-/** Whenever it is Andy's turn to place, his Einsetzwurf happens at once; never during an Überfall. */
+/** Whenever it is Andy's turn to place, his Einsetzwurf happens at once; never in the Übersicht or during an Überfall. */
 function andyPlacesIfHisTurn(state, die) {
   if (currentStep(state) !== 'micha' || nextPlacer(state) !== 'andy') return state;
   const roll = die();
@@ -147,6 +167,9 @@ function actionResult(state, action) {
         andyPlacements: [],
       };
     }
+    case 'startGame':
+      expectNextAction(state, action.type);
+      return { ...state, overviewDue: false };
     case 'raidPaid':
       expectNextAction(state, action.type);
       return { ...state, raidDue: false };

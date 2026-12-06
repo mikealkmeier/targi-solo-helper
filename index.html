@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#7a3e1d">
   <title>Targi Solo-Helfer</title>
   <!-- ?v= on every local file: new HTML never runs old cached scripts (#19). Set it with npm run bump. -->
-  <link rel="stylesheet" href="style.css?v=202612060951">
-  <script type="module" src="src/ui.js?v=202612060951"></script>
+  <link rel="stylesheet" href="style.css?v=202612061021">
+  <script type="module" src="src/ui.js?v=202612061021"></script>
 </head>
 <body>
   <main>
@@ -19,6 +19,11 @@
     <section class="status" aria-live="polite">
       <p id="step" class="step"></p>
       <p id="status-note" class="status-note"></p>
+    </section>
+
+    <!-- The Übersicht before round 1: the Aufgaben take the Brettplan's place. -->
+    <section id="overview" class="overview" aria-label="Aufgaben">
+      <ul id="overview-tasks" class="tasks"></ul>
     </section>
 
     <section id="placement" class="placement">
@@ -34,6 +39,16 @@
     </section>
 
     <button id="next" type="button" class="primary"></button>
+    <button id="show-tasks" type="button" class="secondary">Aufgaben</button>
+
+    <!-- Shows the Aufgaben at any time; opening and closing never touch the game. -->
+    <dialog id="tasks-dialog" class="tasks-dialog" aria-labelledby="tasks-dialog-title">
+      <h2 id="tasks-dialog-title">Aufgaben</h2>
+      <ul id="dialog-tasks" class="tasks"></ul>
+      <form method="dialog">
+        <button type="submit" class="primary">Schließen</button>
+      </form>
+    </dialog>
   </main>
 </body>
 </html>
