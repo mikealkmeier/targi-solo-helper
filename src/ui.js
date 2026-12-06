@@ -11,7 +11,11 @@ import {
   shownRound,
   statusNote,
   tasks,
-} from './game.js?v=202612061931';
+} from './game.js?v=202612062010';
+import { showTitleImage } from './title-image.js?v=202612062010';
+
+// First of all, so that an error further down can never leave the app covered.
+showTitleImage(document.getElementById('title-image'));
 
 const rollD12 = () => Math.floor(Math.random() * 12) + 1;
 

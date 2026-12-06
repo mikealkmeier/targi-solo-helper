@@ -64,7 +64,8 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 30. Als Micha möchte ich die Seite auf dem Handy im Hochformat mit großen Tippflächen bedienen, damit das neben dem Brett gut geht.
 31. Als Micha möchte ich die Seite auch auf dem Laptop nutzen, damit ich das Gerät nehmen kann, das gerade da ist.
 32. Als Micha möchte ich die App über eine feste URL öffnen, damit ich keine Dateien aufs Handy kopieren muss.
-33. Als Micha möchte ich, dass die App keine Bilder und keine Regeltexte aus dem Spiel zeigt, damit das Projekt das Material des Verlags respektiert.
+33. Als Micha möchte ich, dass die App keine Texte aus dem Spiel zeigt (Kartentexte, Regelheft im Wortlaut), damit das Projekt das Material des Verlags respektiert. Bilder aus dem Spiel sind erlaubt, jedes mit seiner Quelle (ADR 0001).
+34. Als Micha möchte ich beim Öffnen der Seite kurz das Schachtelcover sehen, damit ich das Spiel sofort wiedererkenne.
 
 ## Implementation Decisions
 
@@ -89,11 +90,12 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
    - **Zurück** stellt den Zustand vor der letzten Aktion wieder her, also vor Michas letztem Tipp, einschließlich eines Einsetzwurfs, den dieser Tipp für Andy ausgelöst hat. Ein dabei zurückgenommener Würfelwurf wird aufbewahrt und beim erneuten Auslösen derselben Aktion wiederverwendet statt neu gewürfelt.
 2. **Tabellen der Solo-Regel (rules data):** die Zuordnungen Würfelzahl → Bedeutung in eigenen kurzen Worten, Teil der Spiellogik. Siehe unten.
 3. **Speicher (storage):** dünner Adapter, der den ganzen Zustand nach jeder Aktion im lokalen Speicher des Browsers ablegt und beim Laden wiederherstellt. Keine eigene Logik.
-4. **Oberfläche (ui):** zeigt den Zustand an und schickt Aktionen an die Spiellogik. Bildschirme: Einstellungen, Übersicht vor Runde 1, Rundenablauf, Aufgaben-Ansicht (jederzeit erreichbar), Spielende mit Checkliste, Ergebnis. Für das Handy im Hochformat gestaltet, mit großen Tippflächen.
+4. **Oberfläche (ui):** zeigt den Zustand an und schickt Aktionen an die Spiellogik. Bildschirme: Titelbild, Einstellungen, Übersicht vor Runde 1, Rundenablauf, Aufgaben-Ansicht (jederzeit erreichbar), Spielende mit Checkliste, Ergebnis. Für das Handy im Hochformat gestaltet, mit großen Tippflächen.
 
 ### Regeln der Partie
 
 - **Startspieler:** W12, gerade Zahl → Micha beginnt. Danach wechselt der Startspieler nach jeder Runde.
+- **Titelbild:** Bei jedem Öffnen und Neuladen der Seite bedeckt das Schachtelcover die ganze App, auf der Themenfarbe, ganz und unbeschnitten. Es verschwindet nach 2 Sekunden oder beim ersten Tipp. Der Tipp bewirkt sonst nichts, trifft also auch nicht „Runde 1 starten“ darunter, und das Titelbild ändert den Zustand der Partie nicht.
 - **Übersicht vor Runde 1:** Die neue Partie beginnt mit einem eigenen Schritt. Die Rundenanzeige zeigt schon Runde 1, Zeile 1 der Statuszeile lautet „Deine Aufgaben“, Zeile 2 nennt den Startspieler von Runde 1. An der Stelle des Brettplans stehen die Aufgaben, je mit Bereich, Bedeutung in eigenen Worten und Würfelzahl. Der Knopf heißt „Runde 1 starten“. Erst dieser Tipp startet das Einsetzen; beginnt Andy, wird sein erster Einsetzwurf erst mit diesem Tipp gewürfelt.
 - **Aufgaben-Ansicht:** In jedem anderen Schritt blendet der Knopf „Aufgaben“ dieselbe Liste ein; „Schließen“ blendet sie aus. Beides ändert den Zustand der Partie nicht. Der Knopf steht in der Kopfleiste zwischen dem Titel „Targi“ und der Rundenanzeige, weit weg vom Weiter-Knopf, und ist kleiner als dieser. In der Übersicht ist er ausgeblendet; Titel und Rundenanzeige bleiben dabei an ihrem Platz.
 - **Setzablauf je Runde:** Startspieler zuerst, dann abwechselnd, bis Micha und Andy je 3 Targi gesetzt haben. Micha bestätigt nur sein eigenes Setzen; Andys Einsetzwürfe folgen ohne eigenen Tipp. Danach führt Micha am Brett die Aktionen aus, und die App erinnert daran, dass Andys Karten abgeworfen werden.
@@ -207,7 +209,7 @@ Steht der Räuber auf der erwürfelten Karte, setzt Andy auf die nächste Randka
   - das Hindernis taucht nicht in der Checkliste auf
   - Zurück über einen Einsetzwurf liefert beim erneuten Auslösen dieselbe Zahl
   - der Zustand übersteht eine JSON-Hin-und-Rück-Umwandlung unverändert
-- **Speicher und Oberfläche** bekommen keine eigenen Unit-Tests. Sie enthalten keine Logik und werden im Browser von Hand geprüft.
+- **Speicher und Oberfläche** bekommen keine eigenen Unit-Tests. Sie enthalten keine Logik und werden im Browser von Hand geprüft. Ausnahme ist das Titelbild: sein Verschwinden nach 2 Sekunden oder per Tipp ist mit einem von Hand gesteuerten Timer getestet, und ein Test prüft, dass jedes Bild in `assets/` unter 200 KB liegt und in `assets/QUELLEN.md` eine Quelle hat.
 - **Vorbild:** keins. Das Repo hat noch keine Tests. Die ersten Tests der Spiellogik setzen den Stil.
 - **Regressionstest nach jedem Bugfix**, wie in `CLAUDE.md`. Für Fehler der Oberfläche ist ein Regressionstest erlaubt, solange es keinen Browsertest gibt (#23), z.B. eine Prüfung der Stilregel oder der Dateiverweise.
 
@@ -215,7 +217,6 @@ Steht der Räuber auf der erwürfelten Karte, setzt Andy auf die nächste Randka
 
 - Die Erweiterung (Wasser, Targia, Wanderdünen und ihre Sonderregeln für Andy)
 - Die **Variante** der Solo-Regel mit Schwierigkeitsstufen, die nach einem Sieg steigen, und der Speicher über mehrere Partien
-- Scans oder Bilder von Spielmaterial
 - Regeln nachschlagen
 - Den Stand des Bretts verfolgen, also Belegung der Randkarten, den Räuber bewegen oder eingeben und automatisches Weiterziehen im Uhrzeigersinn, außer Andys Ausweichen von der Räuberkarte (#29). Die *Anzeige* des Räubers, aus der Runde abgeleitet, gehört dazu (Brettplan).
 - Ein vollständiger Punkterechner für Stammeskarten, Waren und Gold
