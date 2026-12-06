@@ -1,7 +1,7 @@
 // Spiellogik: the only test seam. Knows neither DOM nor storage.
 // State is plain, JSON-serialisable data; the die is passed in as () => 1..12.
 
-import { CARD_COUNT, CORNER_CARDS, edgeCardForRoll, ringCell, robberCard } from './rules.js?v=202612052348';
+import { CARD_COUNT, CORNER_CARDS, edgeCardForRoll, ringCell, robberCard } from './rules.js?v=202612060913';
 
 /** A new game; if Andy starts round 1, it already contains his first Einsetzwurf. */
 export function newGame(settings, die) {

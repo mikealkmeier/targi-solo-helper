@@ -48,10 +48,17 @@ h1 {
 
 .status { text-align: center; }
 
+/* Always two text lines high, one-line texts centred, so Brettplan and button
+   never move when a step text wraps on a narrow phone (#25). */
 .step {
   margin: 0;
   font-size: 1.5rem;
   font-weight: 700;
+  line-height: 2rem;
+  height: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Fixed height, so Brettplan and button never move when the text changes or empties. */
