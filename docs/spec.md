@@ -156,7 +156,7 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 | 3–4 | mindestens 10 Stammeskarten ausgelegt |
 | 5–6 | Räuber höchstens auf Karte 16 (Salz) |
 | 7–8 | mindestens 11 Stammeskarten ausgelegt |
-| 9–10 | Räuber höchstens auf Karte 15 (Stammeserweiterung) |
+| 9–10 | Räuber höchstens auf Karte 15 (Stammeserweiterung): Er steht dort in Runde 11, also Ende spätestens in Runde 11 |
 | 11–12 | mindestens 12 Stammeskarten ausgelegt |
 
 **Reihen:**

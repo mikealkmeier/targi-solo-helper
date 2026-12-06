@@ -15,7 +15,7 @@ function advance(game, n, die = constantDie(1)) {
 const gameInRound = (round) => advance(newGame({}, fixedDie(MICHA_STARTS)), 4 * (round - 1));
 
 const cellOf = (plan, card) => plan.find((cell) => cell.card === card);
-const robberCards = (plan) => plan.filter((cell) => cell.robber).map((cell) => cell.card);
+const markedRobberCards = (plan) => plan.filter((cell) => cell.robber).map((cell) => cell.card);
 const andyMarks = (plan) =>
   Object.fromEntries(plan.filter((cell) => cell.andyMark).map((cell) => [cell.card, cell.andyMark]));
 
@@ -41,7 +41,7 @@ describe('Räuber', () => {
     const game = gameInRound(round);
 
     expect(game.round).toBe(round);
-    expect(robberCards(boardPlan(game))).toEqual([card]);
+    expect(markedRobberCards(boardPlan(game))).toEqual([card]);
   });
 });
 
