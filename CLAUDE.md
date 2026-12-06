@@ -14,7 +14,8 @@ Eine Webseite (HTML/JS), die neben dem Spielbrett im Browser läuft, auch am Han
 ## Feste Rahmenbedingungen
 
 - Läuft im Browser ohne Server-Backend
-- Keine Inhalte aus dem Spiel übernehmen (Kartentexte, Grafiken, Regelheft im Wortlaut). Der Helfer verweist auf das eigene Spielmaterial
+- Keine Texte aus dem Spiel übernehmen (Kartentexte, Regelheft im Wortlaut). Der Helfer benennt Dinge in eigenen Worten und verweist auf das eigene Spielmaterial
+- Bilder aus dem Spiel (Schachtelcover, Kartenbilder, eigene Scans) sind erlaubt: verkleinert in `assets/`, jedes mit Quelle in `assets/QUELLEN.md` (ADR 0001)
 
 ## Vorgehen (Real Engineering Loop nach Matt Pocock)
 

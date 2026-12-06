@@ -30,4 +30,6 @@ Der Workflow `.github/workflows/test.yml` führt `npm test` bei jedem PR und jed
 - `src/game.js`: Spiellogik, die einzige Test-Seam. Kennt weder DOM noch Speicher. Der Würfel wird hineingereicht.
 - `src/rules.js`: Tabellen der Solo-Regel in eigenen Worten
 - `src/ui.js`, `index.html`, `style.css`: Oberfläche
+- `src/titelbild.js`: das Titelbild beim Öffnen der Seite; verschwindet nach 2 Sekunden oder per Tipp
+- `assets/`: Bilder aus dem Spiel, verkleinert unter 200 KB, jedes mit Quelle in `assets/QUELLEN.md` (ADR 0001)
 - `test/`: Vitest-Tests der Spiellogik

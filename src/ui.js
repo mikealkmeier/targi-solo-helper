@@ -11,7 +11,8 @@ import {
   shownRound,
   statusNote,
   tasks,
-} from './game.js?v=202612061931';
+} from './game.js?v=202612062008';
+import { showTitelbild } from './titelbild.js?v=202612062008';
 
 const rollD12 = () => Math.floor(Math.random() * 12) + 1;
 
@@ -131,3 +132,4 @@ el('show-tasks').addEventListener('click', () => {
 });
 
 render();
+showTitelbild(el('titelbild'));
