@@ -22,7 +22,7 @@ const ANY_VICTORY_ROLL = 6;
 
 /**
  * A new game past the Übersicht, at round 1's first placement: the start roll,
- * then the rolls for the tap that starts round 1 (Andy's first Einsetzwurf if he starts).
+ * then Andy's rolls for the tap that starts round 1 (his first Einsetzwurf if he starts).
  */
-export const startedGame = (startRoll, ...startRolls) =>
-  applyAction(newGame({}, fixedDie(startRoll, ANY_VICTORY_ROLL)), { type: 'startGame' }, fixedDie(...startRolls));
+export const startedGame = (startRoll, ...andyRolls) =>
+  applyAction(newGame({}, fixedDie(startRoll, ANY_VICTORY_ROLL)), { type: 'startGame' }, fixedDie(...andyRolls));

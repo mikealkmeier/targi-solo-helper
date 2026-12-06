@@ -23,6 +23,10 @@ describe('Siegpunktaufgabe', () => {
   ])('Wurf %i → mindestens %i Siegpunkte', (roll, points) => {
     expect(tasks(gameWithVictoryRoll(roll))).toEqual([{ area: 'victoryPoints', roll, points }]);
   });
+
+  it.each([0, 13, 2.5])('ein Würfel außerhalb 1–12 (%s) wird abgelehnt', (roll) => {
+    expect(() => gameWithVictoryRoll(roll)).toThrow(RangeError);
+  });
 });
 
 describe('Übersicht vor Runde 1', () => {

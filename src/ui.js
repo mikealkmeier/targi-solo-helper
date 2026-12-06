@@ -11,7 +11,7 @@ import {
   shownRound,
   statusNote,
   tasks,
-} from './game.js?v=202612061021';
+} from './game.js?v=202612061022';
 
 const rollD12 = () => Math.floor(Math.random() * 12) + 1;
 
@@ -53,10 +53,10 @@ const TASK_VIEWS = {
   victoryPoints: { name: 'Siegpunktaufgabe', text: (task) => `mindestens ${task.points} Siegpunkte am Spielende` },
 };
 
-/** Fills a list with the game's Aufgaben: name, meaning and the roll it came from. */
-function renderTasks(list) {
+/** Fills a list with Aufgaben: name, meaning and the roll it came from. */
+function renderTasks(list, gameTasks) {
   list.replaceChildren(
-    ...tasks(state).map((task) => {
+    ...gameTasks.map((task) => {
       const view = TASK_VIEWS[task.area];
       const item = document.createElement('li');
       const name = document.createElement('strong');
@@ -113,7 +113,7 @@ function render() {
 
   // In the Übersicht the Aufgaben show in place of the Brettplan, so the button to show them is not needed.
   el('overview').hidden = !overview;
-  if (overview) renderTasks(el('overview-tasks'));
+  if (overview) renderTasks(el('overview-tasks'), tasks(state));
   el('show-tasks').hidden = overview;
   el('placement').hidden = over || overview;
   el('card-name').textContent = andy ? andy.edgeCard.name : '';
@@ -126,7 +126,7 @@ el('next').addEventListener('click', () => {
 });
 
 el('show-tasks').addEventListener('click', () => {
-  renderTasks(el('dialog-tasks'));
+  renderTasks(el('dialog-tasks'), tasks(state));
   el('tasks-dialog').showModal();
 });
 
