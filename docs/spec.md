@@ -42,6 +42,7 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 15a. Als Micha möchte ich Andys Einsetzwürfe der laufenden Runde und den Räuber auf einem **Brettplan** sehen, damit ich auf einen Blick erkenne, wo Andys Figur hingehört und wo der Räuber steht.
 16. Als Micha möchte ich nach dem Setzen aller Figuren eine Erinnerung sehen, dass Andys Karten am Rundenende abgeworfen werden, damit ich diese Solo-Regel nicht vergesse.
 17. Als Micha möchte ich die Runde mit einem Tipp beenden, damit der Rundenzähler weiterzählt und der Startspieler wechselt.
+17a. Als Micha möchte ich zu Beginn einer Runde mit Überfall daran erinnert werden, bevor eingesetzt wird, und den Überfall mit einem Tipp als bezahlt bestätigen, damit ich ihn am Brett nicht vergesse.
 18. Als Micha möchte ich meine Aufgaben und mein Hindernis jederzeit wieder ansehen, damit ich meine Züge danach planen kann.
 19. Als Micha möchte ich den letzten Schritt mit einem Zurück-Knopf rückgängig machen, damit ein versehentlicher Tipp die Partie nicht verdirbt.
 20. Als Micha möchte ich, dass ein zurückgenommener Einsetzwurf beim erneuten Auslösen dasselbe Ergebnis liefert, damit Zurück nicht zum Neuwürfeln für Andy taugt.
@@ -80,11 +81,11 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 ### Module
 
 1. **Spiellogik (game)**, das tiefe Modul und die einzige Test-Seam. Es kennt weder DOM noch Speicher.
-   - Schnittstelle: eine Funktion, die aus Einstellungen (eingeschaltete Bereiche) und einem Würfel eine neue Partie erzeugt, und eine Funktion, die zu einem Zustand und einer Aktion den Folgezustand liefert. Dazu kommen lesende Abfragen auf den Zustand: welcher Schritt dran ist (Micha setzt, Rundenende, Partie zu Ende) und welche Aktion weiterführt. Die Oberfläche fragt diese ab, statt den Ablauf selbst zu kennen.
+   - Schnittstelle: eine Funktion, die aus Einstellungen (eingeschaltete Bereiche) und einem Würfel eine neue Partie erzeugt, und eine Funktion, die zu einem Zustand und einer Aktion den Folgezustand liefert. Dazu kommen lesende Abfragen auf den Zustand: welcher Schritt dran ist (Überfall, letzter Überfall, Micha setzt, Rundenende, Partie zu Ende), welche Runde die Rundenanzeige zeigt und welche Aktion weiterführt. Die Oberfläche fragt diese ab, statt den Ablauf selbst zu kennen.
    - Der Würfel wird hineingereicht, als Funktion, die eine Zahl von 1 bis 12 liefert. Im Browser ist er zufällig, in Tests liefert er feste Folgen.
-   - Andy hat keinen eigenen Schritt und keine eigene Aktion: Sobald er an der Reihe ist, macht die Spiellogik seinen Einsetzwurf in derselben Aktion mit, also bei „Micha hat gesetzt“, bei „Runde beenden“, wenn Andy die nächste Runde beginnt, und beim Erzeugen der Partie, wenn Andy Runde 1 beginnt.
-   - Aktionen, mindestens: Micha hat gesetzt, Runde beenden, Zurück, Spielende (mit Grund: letzte Runde oder zwölfte Stammeskarte; mit Michas Siegpunkten und den abgehakten Aufgaben).
-   - Der Zustand ist reine, JSON-serialisierbare Daten: Einstellungen, ausgewürfelte Aufgaben und Hindernis (je mit Würfelzahl und wirksamem Eintrag), Startspieler, aktuelle Runde, Position im Setzablauf, Andys Einsetzwürfe dieser Runde, Verlauf für Zurück, Ergebnis.
+   - Andy hat keinen eigenen Schritt und keine eigene Aktion: Sobald er an der Reihe ist, macht die Spiellogik seinen Einsetzwurf in derselben Aktion mit, also bei „Micha hat gesetzt“, bei „Runde beenden“, wenn Andy die nächste Runde beginnt und sie ohne Überfall beginnt, bei „Überfall bezahlt“, wenn Andy die Runde beginnt, und beim Erzeugen der Partie, wenn Andy Runde 1 beginnt.
+   - Aktionen, mindestens: Micha hat gesetzt, Runde beenden, Überfall bezahlt, Zurück, Spielende (mit Grund: letzte Runde oder zwölfte Stammeskarte; mit Michas Siegpunkten und den abgehakten Aufgaben).
+   - Der Zustand ist reine, JSON-serialisierbare Daten: Einstellungen, ausgewürfelte Aufgaben und Hindernis (je mit Würfelzahl und wirksamem Eintrag), Startspieler, aktuelle Runde, ob der Überfall zu Rundenbeginn noch zu bezahlen ist, Position im Setzablauf, Andys Einsetzwürfe dieser Runde, Verlauf für Zurück, Ergebnis.
    - **Zurück** stellt den Zustand vor der letzten Aktion wieder her, also vor Michas letztem Tipp, einschließlich eines Einsetzwurfs, den dieser Tipp für Andy ausgelöst hat. Ein dabei zurückgenommener Würfelwurf wird aufbewahrt und beim erneuten Auslösen derselben Aktion wiederverwendet statt neu gewürfelt.
 2. **Tabellen der Solo-Regel (rules data):** die Zuordnungen Würfelzahl → Bedeutung in eigenen kurzen Worten, Teil der Spiellogik. Siehe unten.
 3. **Speicher (storage):** dünner Adapter, der den ganzen Zustand nach jeder Aktion im lokalen Speicher des Browsers ablegt und beim Laden wiederherstellt. Keine eigene Logik.
@@ -94,7 +95,8 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 
 - **Startspieler:** W12, gerade Zahl → Micha beginnt. Danach wechselt der Startspieler nach jeder Runde.
 - **Setzablauf je Runde:** Startspieler zuerst, dann abwechselnd, bis Micha und Andy je 3 Targi gesetzt haben. Micha bestätigt nur sein eigenes Setzen; Andys Einsetzwürfe folgen ohne eigenen Tipp. Danach führt Micha am Brett die Aktionen aus, und die App erinnert daran, dass Andys Karten abgeworfen werden.
-- **Runden:** höchstens 12 Runden, in denen gesetzt wird. Nach Runde 12 ist die Partie zu Ende, denn zu Beginn von Runde 13 erreicht der Räuber Ecke 1, und dieser vierte Überfall beendet die Partie.
+- **Runden:** höchstens 12 Runden, in denen gesetzt wird. Nach Runde 12 folgt nur noch der vierte Überfall zu Beginn von Runde 13, denn der Räuber erreicht Ecke 1. Er beendet die Partie.
+- **Überfall im Rundenablauf:** Zu Beginn der Runden 4, 7 und 10 kommt vor dem Einsetzen ein eigener Schritt. Zeile 1 der Statuszeile lautet „Überfall!“, Zeile 2 nennt den Startspieler, denn gezahlt wird ab dem Startspieler. Der Knopf heißt „Überfall bezahlt“. Erst dieser Tipp startet das Einsetzen; beginnt Andy die Runde, wird sein erster Einsetzwurf erst mit diesem Tipp gewürfelt, nicht schon mit „Runde beenden“. Nach „Runde beenden“ in Runde 12 kommt derselbe Schritt mit „Letzter Überfall!“, die Rundenanzeige zeigt „Spielende“ statt einer Rundenzahl, und nach „Überfall bezahlt“ ist die Partie zu Ende. Was beim Überfall abzugeben ist, zeigt die App nicht.
 - **Kartenring:** 16 Karten, im Uhrzeigersinn nummeriert. Die Ecken sind 1, 5, 9 und 13, die übrigen zwölf sind die Randkarten.
 - **Räuber:** zieht zu Beginn jeder Runde eine Karte im Uhrzeigersinn weiter und steht in Runde 1 auf Karte 2 (Adliger). Erreicht er eine Ecke, ist am Brett ein Überfall fällig, danach zieht er sofort auf die nächste Randkarte weiter; während des Einsetzens steht er nie auf einer Ecke. In Runde r steht er also auf Karte r + 1 + ⌊(r − 1)/3⌋:
 
@@ -109,7 +111,7 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 - 5×5-Raster: Der äußere Ring zeigt die 16 Karten, Karte 1 fest oben links, im Uhrzeigersinn. Die Ecken sind gedämpft. In der Mitte (3×3) steht groß nur der Name der Karte des aktuellen Einsetzwurfs. Vor dem ersten Wurf der Runde bleibt die Mitte leer.
 - In jeder Zelle steht nur die Kartennummer.
 - Andys Einsetzwürfe der laufenden Runde sind markiert: der aktuelle mit Akzentfarbe, fetter Nummer und dickem Rahmen, die früheren der Runde schwächer.
-- Der Räuber: Zelle in Tintenfarbe mit heller Nummer und kleinem „R“. Würfelt Andy die Räuberkarte, zeigt die Zelle beide Markierungen, ohne weiteren Text.
+- Der Räuber: Zelle in Tintenfarbe mit heller Nummer und kleinem „R“. Würfelt Andy die Räuberkarte, zeigt die Zelle beide Markierungen, ohne weiteren Text. Im Überfall-Schritt steht der Räuber auf der Ecke des Überfalls (5, 9, 13 bzw. 1), Einsetzwürfe sind dann keine markiert.
 - Eine einzeilige Legende unter dem Brettplan erklärt beide Markierungen.
 - Die Zuordnung Kartennummer → Zelle ist eine Tabelle der Spiellogik (`rules.js`) und wird getestet. Die Oberfläche zeichnet nur danach.
 - **Rundenbonus:** Beendet Micha die Partie mit der zwölften Stammeskarte in Runde r, gibt es 12 − r Siegpunkte. Bei Ende nach der letzten Runde gibt es keinen Bonus.
@@ -189,7 +191,8 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
   - jede Würfelzahl jeder Tabelle, einschließlich der Grundspiel-Regel bei geraden Würfen
   - Startspieler bei gerader und ungerader Zahl
   - Setzreihenfolge für beide Startspieler, Wechsel des Startspielers nach jeder Runde
-  - Ende nach Runde 12
+  - Ende nach Runde 12 und dem vierten Überfall
+  - Überfall-Schritt genau zu Beginn der Runden 4, 7, 10 und nach Runde 12, mit dem Räuber auf der Ecke, bei beiden Startspielern; Andys erster Einsetzwurf erst nach „Überfall bezahlt“
   - Räuberposition: jede Runde 1–12 nach der Tabelle oben, insbesondere Runde 4 → Karte 6; in keiner Runde auf einer Ecke
   - Brettplan-Tabelle: jede der 16 Karten hat eine eigene Ringzelle, Ecken an den Ecken, keine Karte in der Mitte
   - Rundenbonus bei Ende mit der zwölften Stammeskarte
@@ -208,7 +211,6 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 - Scans oder Bilder von Spielmaterial
 - Regeln nachschlagen
 - Den Stand des Bretts verfolgen, also Belegung der Randkarten, den Räuber bewegen oder eingeben und automatisches Weiterziehen im Uhrzeigersinn. Die *Anzeige* des Räubers, aus der Runde abgeleitet, gehört dazu (Brettplan).
-- Eine Erinnerung an den Überfall (vorgemerkt als #9)
 - Ein vollständiger Punkterechner für Stammeskarten, Waren und Gold
 - Partien zu zweit
 

@@ -16,13 +16,17 @@ function playPlacements(game, die) {
   return { game, taps };
 }
 
-/** Micha starts; all 12 rounds are played and ended. */
+/** Ends the round after all placements and pays the Überfall if one is due. */
+function finishRound(game, die) {
+  game = applyAction(playPlacements(game, die).game, { type: 'endRound' }, die);
+  return nextAction(game) === 'raidPaid' ? applyAction(game, { type: 'raidPaid' }, die) : game;
+}
+
+/** Micha starts; all 12 rounds are played and ended, the fourth Überfall is paid. */
 function playToGameOver() {
   const die = constantDie(9);
   let game = newGame({}, fixedDie(MICHA_STARTS));
-  for (let i = 0; i < 12; i++) {
-    game = applyAction(playPlacements(game, die).game, { type: 'endRound' }, die);
-  }
+  for (let i = 0; i < 12; i++) game = finishRound(game, die);
   return game;
 }
 
@@ -123,7 +127,7 @@ describe('Runden', () => {
     const startPlayers = [];
     for (let i = 0; i < 4; i++) {
       startPlayers.push(game.startPlayer);
-      game = applyAction(playPlacements(game, die).game, { type: 'endRound' }, die);
+      game = finishRound(game, die);
     }
 
     expect(startPlayers).toEqual(['andy', 'micha', 'andy', 'micha']);
@@ -137,20 +141,23 @@ describe('Runden', () => {
   });
 
   // Regression #27: the game ran 15 rounds although the fourth Überfall ends it before round 13.
-  it('nach Runde 12 ist die Partie zu Ende und keine neue Runde beginnt', () => {
+  it('nach Runde 12 und dem vierten Überfall ist die Partie zu Ende, keine Runde mit Einsetzen beginnt', () => {
     const die = constantDie(9);
     let game = newGame({}, fixedDie(MICHA_STARTS));
-    for (let i = 0; i < 11; i++) {
-      game = applyAction(playPlacements(game, die).game, { type: 'endRound' }, die);
-    }
+    for (let i = 0; i < 11; i++) game = finishRound(game, die);
     expect(game.round).toBe(12);
     expect(currentStep(game)).toBe('micha');
 
-    // fixedDie() has no rolls: ending the last round must not roll for Andy.
+    // fixedDie() has no rolls: neither ending the last round nor the last Überfall may roll for Andy.
     game = applyAction(playPlacements(game, die).game, { type: 'endRound' }, fixedDie());
+    expect(currentStep(game)).toBe('finalRaid');
+    expect(() => applyAction(game, { type: 'michaPlaces' }, fixedDie())).toThrow();
+
+    game = applyAction(game, { type: 'raidPaid' }, fixedDie());
 
     expect(currentStep(game)).toBe('gameOver');
-    expect(game.round).toBe(12);
+    expect(game.andyPlacements).toEqual([]);
+    expect(() => applyAction(game, { type: 'raidPaid' }, fixedDie())).toThrow();
     expect(() => applyAction(game, { type: 'endRound' }, fixedDie())).toThrow();
     expect(() => applyAction(game, { type: 'michaPlaces' }, fixedDie())).toThrow();
     expect(() => applyAction(game, { type: 'andyPlaces' }, fixedDie(9))).toThrow();

@@ -1,7 +1,7 @@
 // Spiellogik: the only test seam. Knows neither DOM nor storage.
 // State is plain, JSON-serialisable data; the die is passed in as () => 1..12.
 
-import { CARD_COUNT, CORNER_CARDS, edgeCardForRoll, ringCell, robberCard } from './rules.js?v=202612060921';
+import { CARD_COUNT, CORNER_CARDS, edgeCardForRoll, raidCorner, ringCell, robberCard } from './rules.js?v=202612060948';
 
 /** A new game; if Andy starts round 1, it already contains his first Einsetzwurf. */
 export function newGame(settings, die) {
@@ -9,9 +9,9 @@ export function newGame(settings, die) {
     settings: { ...settings },
     startPlayer: die() % 2 === 0 ? 'micha' : 'andy',
     round: 1,
+    raidDue: false,
     michaPlaced: 0,
     andyPlacements: [],
-    allRoundsPlayed: false,
   };
   return andyPlacesIfHisTurn(game, die);
 }
@@ -37,20 +37,30 @@ function nextPlacer(state) {
 }
 
 /**
- * What happens next: 'micha' places a Targi, 'roundEnd' once both have placed
- * all Targi, or 'gameOver' after the last round has ended. Andy has no step of
- * his own: his Einsetzwurf happens within the action that makes it his turn.
+ * What happens next: 'raid' at the start of a round whose Überfall is still to
+ * be paid ('finalRaid' for the fourth, which ends the game), 'micha' places a
+ * Targi, 'roundEnd' once both have placed all Targi, or 'gameOver' after the
+ * fourth Überfall. Andy has no step of his own: his Einsetzwurf happens within
+ * the action that makes it his turn.
  */
 export function currentStep(state) {
-  if (state.allRoundsPlayed) return 'gameOver';
+  if (state.raidDue) return state.round > LAST_ROUND ? 'finalRaid' : 'raid';
+  if (state.round > LAST_ROUND) return 'gameOver';
   return nextPlacer(state) ? 'micha' : 'roundEnd';
 }
+
+/**
+ * The round for the Rundenanzeige, or null from the fourth Überfall on: it falls at
+ * the start of round 13, in which no one places any more (the UI shows „Spielende“).
+ */
+export const shownRound = (state) => (state.round > LAST_ROUND ? null : state.round);
 
 const START_NOTE = { micha: 'michaStarts', andy: 'andyStarts' };
 
 /**
  * The second line of the Statuszeile: at round end the reminder to discard
- * Andy's cards (solo rule), otherwise who starts the round; null once the game is over.
+ * Andy's cards (solo rule), otherwise who starts the round, also during an
+ * Überfall, since paying begins with the start player; null once the game is over.
  */
 export function statusNote(state) {
   const step = currentStep(state);
@@ -59,9 +69,9 @@ export function statusNote(state) {
 }
 
 /** The one action that moves the game on from each step; none once the game is over. */
-const ACTION_FOR_STEP = { micha: 'michaPlaces', roundEnd: 'endRound' };
+const ACTION_FOR_STEP = { raid: 'raidPaid', finalRaid: 'raidPaid', micha: 'michaPlaces', roundEnd: 'endRound' };
 
-/** The action type that moves the game on, or null after the last round. */
+/** The action type that moves the game on, or null once the game is over. */
 export function nextAction(state) {
   return ACTION_FOR_STEP[currentStep(state)] ?? null;
 }
@@ -85,13 +95,13 @@ export function andyRoll(state) {
     ...latest,
     nth: state.andyPlacements.length,
     of: TARGI_PER_PLAYER,
-    justRolled: !state.allRoundsPlayed && placerOf(state, placed - 1) === 'andy',
+    justRolled: placerOf(state, placed - 1) === 'andy',
   };
 }
 
-/** Whenever it is Andy's turn, his Einsetzwurf happens at once. */
+/** Whenever it is Andy's turn to place, his Einsetzwurf happens at once; never during an Überfall. */
 function andyPlacesIfHisTurn(state, die) {
-  if (nextPlacer(state) !== 'andy') return state;
+  if (currentStep(state) !== 'micha' || nextPlacer(state) !== 'andy') return state;
   const roll = die();
   return {
     ...state,
@@ -105,16 +115,21 @@ function actionResult(state, action) {
     case 'michaPlaces':
       expectNextAction(state, action.type);
       return { ...state, michaPlaced: state.michaPlaced + 1 };
-    case 'endRound':
+    case 'endRound': {
       expectNextAction(state, action.type);
-      if (state.round === LAST_ROUND) return { ...state, allRoundsPlayed: true };
+      const round = state.round + 1;
       return {
         ...state,
-        round: state.round + 1,
+        round,
+        raidDue: raidCorner(round) !== null,
         startPlayer: otherPlayer(state.startPlayer),
         michaPlaced: 0,
         andyPlacements: [],
       };
+    }
+    case 'raidPaid':
+      expectNextAction(state, action.type);
+      return { ...state, raidDue: false };
     default:
       throw new Error(`Unknown action: ${action.type}`);
   }
@@ -131,7 +146,9 @@ export function applyAction(state, action, die) {
  * 'earlier' for the others, null if none) and whether the Räuber stands there.
  */
 export function boardPlan(state) {
-  const robber = robberCard(state.round);
+  // During an Überfall and after the fourth, which ends the game, the Räuber stands on the corner.
+  const onCorner = state.raidDue || state.round > LAST_ROUND;
+  const robber = onCorner ? raidCorner(state.round) : robberCard(state.round);
   const andyCards = state.andyPlacements.map((placement) => placement.edgeCard.number);
   const currentCard = andyCards.at(-1);
   return Array.from({ length: CARD_COUNT }, (_, i) => {
