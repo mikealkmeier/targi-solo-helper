@@ -7,14 +7,12 @@ import { describe, expect, it } from 'vitest';
 
 const css = readFileSync(new URL('../style.css', import.meta.url), 'utf8');
 
-/** Declarations of the rule whose selector is exactly `selector`, as a property map. */
-function rule(selector) {
-  const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const match = css.match(new RegExp(`(?:^|\\})\\s*${escaped}\\s*\\{([^}]*)\\}`, 'm'));
+/** Declarations of the `.step` rule as a property map. */
+function stepRule() {
+  const match = css.match(/^\.step\s*\{([^}]*)\}/m);
   if (!match) return undefined;
   return Object.fromEntries(
     match[1]
-      .replace(/\/\*[\s\S]*?\*\//g, '')
       .split(';')
       .map((decl) => decl.split(':').map((part) => part.trim()))
       .filter(([prop, value]) => prop && value),
@@ -24,8 +22,8 @@ function rule(selector) {
 /** A length in rem as a number, or NaN for any other unit. */
 const rem = (value) => (/^[\d.]+rem$/.test(value ?? '') ? parseFloat(value) : NaN);
 
-describe('Statuszeile, erste Zeile (Schritttext)', () => {
-  const step = rule('.step');
+describe('Statuszeile, erste Zeile', () => {
+  const step = stepRule();
 
   it('hat eine Stilregel', () => {
     expect(step).toBeDefined();
