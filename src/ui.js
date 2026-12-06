@@ -11,7 +11,7 @@ import {
   shownRound,
   statusNote,
   tasks,
-} from './game.js?v=202612061310';
+} from './game.js?v=202612061931';
 
 const rollD12 = () => Math.floor(Math.random() * 12) + 1;
 

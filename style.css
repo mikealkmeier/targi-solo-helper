@@ -19,9 +19,12 @@ body {
   min-height: 100dvh;
 }
 
+/* Exactly as high as the window, not min-height: only then is the flexed Brettplan
+   area definite and its 100cqh the real remaining height (#49). Below the
+   Brettplan's floor the content overflows and the page scrolls. */
 main {
   max-width: 32rem;
-  min-height: 100dvh;
+  height: 100dvh;
   margin: 0 auto;
   padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom));
   display: flex;
@@ -88,21 +91,33 @@ h1 {
   font-weight: 700;
 }
 
+/* The Brettplan area takes the height the other elements leave and measures it as a
+   size container, so the Brettplan can fill it (#49). Never smaller than the
+   Brettplan's floor plus the legend: below that the page scrolls instead of the
+   Brettplan covering the buttons. */
 .placement {
+  --board-min: 10rem;
+  --legend-line: 1.25rem;
+  --placement-gap: 0.5rem;
   flex: 1;
+  min-height: calc(var(--board-min) + var(--placement-gap) + var(--legend-line));
+  container-type: size;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: var(--placement-gap);
   text-align: center;
 }
 
 /* Brettplan: 5×5 grid, the ring of 16 cards around a 3×3 centre. */
 .board {
-  /* Square, but small enough on short screens to keep the button in view. */
-  width: min(100%, 50dvh);
+  /* Square, as wide as the column at most, as high as the Brettplan area leaves
+     beside the legend, never below the floor (#49). */
+  width: max(var(--board-min), min(100cqw, 100cqh - var(--placement-gap) - var(--legend-line)));
   aspect-ratio: 1;
+  /* Without it, aspect-ratio lets the content make the Brettplan taller than wide at the floor. */
+  min-height: 0;
   display: grid;
   grid-template: repeat(5, 1fr) / repeat(5, 1fr);
   gap: 0.25rem;
@@ -162,9 +177,11 @@ h1 {
   font-weight: 700;
 }
 
+/* Fixed line height: the Brettplan's size subtracts it (#49). */
 .legend {
   margin: 0;
   font-size: 0.875rem;
+  line-height: var(--legend-line);
   opacity: 0.85;
   white-space: nowrap;
 }

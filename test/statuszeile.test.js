@@ -2,28 +2,14 @@
 // line of the Statuszeile grew and the Brettplan jumped. The step text now always
 // takes exactly two text lines, whether it needs one or two.
 // A real browser check follows with #23; until then this pins the style rule.
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-
-const css = readFileSync(new URL('../style.css', import.meta.url), 'utf8');
-
-/** Declarations of the `.step` rule as a property map. */
-function stepRule() {
-  const match = css.match(/^\.step\s*\{([^}]*)\}/m);
-  if (!match) return undefined;
-  return Object.fromEntries(
-    match[1]
-      .split(';')
-      .map((decl) => decl.split(':').map((part) => part.trim()))
-      .filter(([prop, value]) => prop && value),
-  );
-}
+import { rule } from './style-rules.js';
 
 /** A length in rem as a number, or NaN for any other unit. */
 const rem = (value) => (/^[\d.]+rem$/.test(value ?? '') ? parseFloat(value) : NaN);
 
 describe('Statuszeile, erste Zeile', () => {
-  const step = stepRule();
+  const step = rule('.step');
 
   it('hat eine Stilregel', () => {
     expect(step).toBeDefined();
