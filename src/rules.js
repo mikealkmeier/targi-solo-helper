@@ -23,6 +23,16 @@ export function edgeCardForRoll(roll) {
 }
 
 /**
+ * The next Randkarte clockwise after the one this roll points to. The table runs
+ * clockwise over the Randkarten only, so that is the next roll's card, skipping
+ * the corners; after roll 12 (card 16) comes roll 1 (card 2).
+ */
+export function nextEdgeCardAfterRoll(roll) {
+  edgeCardForRoll(roll); // rejects an invalid roll, which the wrap-around would hide
+  return edgeCardForRoll((roll % EDGE_CARDS.length) + 1);
+}
+
+/**
  * Kartenring → Brettplan cell in a 5×5 grid (row, col from 0). Card 1 top left,
  * clockwise; the corners 1, 5, 9 and 13 sit on the grid corners. Index = card − 1.
  */

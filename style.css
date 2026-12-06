@@ -151,10 +151,6 @@ h1 {
   font-weight: 700;
 }
 
-/* Andy rolled the Räuber's card: ink cell with Andy's thick accent frame. */
-.board-cell[data-robber][data-andy="current"] { border-color: var(--accent); outline: 2px solid var(--accent-ink); outline-offset: -6px; }
-.board-cell[data-robber][data-andy="earlier"] { border-color: var(--accent); }
-
 .legend {
   margin: 0;
   font-size: 0.875rem;

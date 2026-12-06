@@ -30,7 +30,7 @@ Ein Siegpunkt je Runde, die noch zu spielen gewesen wäre, wenn Micha die Partie
 ### Würfeln
 
 **Einsetzwurf**:
-Der Wurf mit dem zwölfseitigen Würfel, der bestimmt, auf welche **Randkarte** **Andy** eine Targi-Figur setzt.
+Der Wurf mit dem zwölfseitigen Würfel, der bestimmt, auf welche **Randkarte** **Andy** eine Targi-Figur setzt. Steht dort der **Räuber**, setzt Andy auf die nächste Randkarte im Uhrzeigersinn.
 _Avoid_: Bewegung, Zugwurf
 
 **Aufgabe**:

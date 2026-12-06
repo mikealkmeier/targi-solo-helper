@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { andyRoll, applyAction, currentStep, newGame, nextAction, statusNote } from '../src/game.js';
+import { edgeCardForRoll } from '../src/rules.js';
 import { ANDY_STARTS, MICHA_STARTS, constantDie, fixedDie } from './helpers.js';
 
 /** Taps „Gesetzt“ until the round's placements are done, recording what each tap changed. */
@@ -53,26 +54,26 @@ describe('Setzablauf', () => {
   });
 
   it('Andy beginnt: die neue Partie enthält schon seinen ersten Einsetzwurf', () => {
-    const game = newGame({}, fixedDie(ANDY_STARTS, 1));
+    const game = newGame({}, fixedDie(ANDY_STARTS, 2));
 
-    expect(game.andyPlacements).toEqual([{ roll: 1, edgeCard: { number: 2, name: 'Adliger' } }]);
+    expect(game.andyPlacements).toEqual([{ roll: 2, edgeCard: { number: 3, name: 'Datteln' } }]);
     expect(currentStep(game)).toBe('micha');
   });
 
   it('Micha beginnt: drei Tipps, jeder mit Andys Wurf, dann Rundenende', () => {
-    const { game, taps } = playPlacements(newGame({}, fixedDie(MICHA_STARTS)), fixedDie(1, 6, 11));
+    const { game, taps } = playPlacements(newGame({}, fixedDie(MICHA_STARTS)), fixedDie(2, 6, 11));
 
     expect(taps).toEqual([MICHA_THEN_ANDY, MICHA_THEN_ANDY, MICHA_THEN_ANDY]);
-    expect(game.andyPlacements.map((p) => p.edgeCard.number)).toEqual([2, 8, 15]);
+    expect(game.andyPlacements.map((p) => p.edgeCard.number)).toEqual([3, 8, 15]);
     expect(currentStep(game)).toBe('roundEnd');
   });
 
   it('Andy beginnt: Michas dritter Tipp führt ohne weiteren Wurf zum Rundenende', () => {
     // fixedDie fails when exhausted: a fourth roll would throw.
-    const { game, taps } = playPlacements(newGame({}, fixedDie(ANDY_STARTS, 1)), fixedDie(6, 11));
+    const { game, taps } = playPlacements(newGame({}, fixedDie(ANDY_STARTS, 2)), fixedDie(6, 11));
 
     expect(taps).toEqual([MICHA_THEN_ANDY, MICHA_THEN_ANDY, MICHA_ONLY]);
-    expect(game.andyPlacements.map((p) => p.edgeCard.number)).toEqual([2, 8, 15]);
+    expect(game.andyPlacements.map((p) => p.edgeCard.number)).toEqual([3, 8, 15]);
     expect(currentStep(game)).toBe('roundEnd');
   });
 
@@ -276,7 +277,8 @@ describe('Einsetzwurf', () => {
     expect(afterFirstTap(5).andyPlacements).toEqual([{ roll: 5, edgeCard: { number: 7, name: 'Pfeffer' } }]);
   });
 
-  // Table from docs/spec.md, "Einsetzwurf → Randkarte".
+  // Table from docs/spec.md, "Einsetzwurf → Randkarte". The table alone: on the
+  // Räuber's card Andy moves on (#29, see board.test.js).
   it.each([
     [1, 2, 'Adliger'],
     [2, 3, 'Datteln'],
@@ -291,14 +293,14 @@ describe('Einsetzwurf', () => {
     [11, 15, 'Stammeserweiterung'],
     [12, 16, 'Salz'],
   ])('Wurf %i → Karte %i, %s', (roll, number, name) => {
-    expect(afterFirstTap(roll).andyPlacements.at(-1)).toEqual({ roll, edgeCard: { number, name } });
+    expect(edgeCardForRoll(roll)).toEqual({ number, name });
   });
 
   it('mehrere Einsetzwürfe werden der Reihe nach festgehalten', () => {
-    let game = newGame({}, fixedDie(ANDY_STARTS, 1));
+    let game = newGame({}, fixedDie(ANDY_STARTS, 2));
     game = applyAction(game, { type: 'michaPlaces' }, fixedDie(12));
 
-    expect(game.andyPlacements.map((p) => p.edgeCard.number)).toEqual([2, 16]);
+    expect(game.andyPlacements.map((p) => p.edgeCard.number)).toEqual([3, 16]);
   });
 
   // Regression #10: rolls 10–12 pointed one card too low, roll 10 onto corner 13.
