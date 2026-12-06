@@ -4,7 +4,7 @@
 
 - **Name:** Targi (vorläufig)
 - **Rolle:** Spielbegleiter für das Brettspiel Targi: hilft beim Spiel am echten Brett mit Rundenablauf, Punktezählung und Regelnachschlagen
-- **Nutzer:** Micha (nicht Michael). Sprache: Deutsch, Code und Bezeichner Englisch
+- **Nutzer:** Micha (nicht Michael). Sprache: Deutsch, Code und Bezeichner Englisch. Begriffe aus `GLOSSARY.md` übersetzt der Code (Kopfleiste → `topbar`, Titelbild → `title-image`); deutsch bleiben nur Kommentare, Texte der Oberfläche und Testnamen (#52: erst das Review fand `showTitelbild`)
 - **Agentenübersicht:** gepflegt von Clio im Obsidian-Vault unter `Ressourcen/Claude/Claude-Agents.md`
 
 ## Ziel
@@ -20,7 +20,7 @@ Eine Webseite (HTML/JS), die neben dem Spielbrett im Browser läuft, auch am Han
 ## Vorgehen (Real Engineering Loop nach Matt Pocock)
 
 1. Grilling Session: Anforderungen klären, bis alles eindeutig ist
-2. Spec (`docs/spec.md`), dann Tickets. Ändert ein Ticket eine Spielregel, listet es alle Spec-Stellen und Tabellen auf, die auf der alten Regel aufbauen, auch solche, die nur ihren Sinn verlieren (Beispiel: Räuber/Auslage 5–6 bei #27). Texte aus der Oberfläche zitiert ein Ticket wörtlich aus dem Code (#43: „Runde 12 / 12“, nicht „Runde 12“)
+2. Spec (`docs/spec.md`), dann Tickets. Ändert ein Ticket eine Spielregel oder eine andere Festlegung von Spec und CLAUDE.md, listet es alle Stellen und Tabellen auf, die auf der alten Regel aufbauen, auch solche, die nur ihren Sinn verlieren (Beispiel: Räuber/Auslage 5–6 bei #27), und auch Regeln zum Testen (#52 verlangte Tests der Oberfläche, die Spec schloss sie aus). Was die Triage in `GLOSSARY.md` oder `docs/adr/` festhält, schreibt sie gleich in einen eigenen Worktree mit PR, nie ins Hauptverzeichnis (#52 brauchte dafür nachträglich PR #53 und ein Aufräumen). Texte aus der Oberfläche zitiert ein Ticket wörtlich aus dem Code (#43: „Runde 12 / 12“, nicht „Runde 12“)
 3. Eine Claude-Sitzung pro Ticket, jede in einem frischen Git-Worktree auf ihrem Ticket-Branch; die Sitzung startet in diesem Worktree (#43). Das Hauptverzeichnis bleibt auf `main`, so können Sitzungen parallel laufen, ohne sich Branch oder Dateien zu teilen (Beispiel: #9 und #29). Anlegen vom Hauptverzeichnis aus: `git worktree add --no-track -b <branch> .claude/worktrees/<name> origin/main`; `--no-track`, sonst hängt der Branch an `origin/main` und `git pull` holt `main` herein (#21). Vorher im Hauptverzeichnis `git pull`: Eine Sitzung, die dort startet, liest sonst eine veraltete CLAUDE.md und kennt diese Regel nicht (#49 begann vom lokalen `main` von vor #43 und bekam Konflikte)
 4. Code Review
 5. Commit / PR
