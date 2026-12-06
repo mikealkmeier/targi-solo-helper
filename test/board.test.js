@@ -92,10 +92,10 @@ describe('Andys Einsetzwürfe auf dem Brettplan', () => {
   });
 
   it('der aktuelle Wurf ist „current“, die früheren der Runde „earlier“', () => {
-    // Micha starts; each tap rolls for Andy: W12 1 → Karte 2, W12 7 → Karte 10
-    const game = advance(gameInRound(1), 2, fixedDie(1, 7));
+    // Micha starts; each tap rolls for Andy: W12 2 → Karte 3, W12 7 → Karte 10
+    const game = advance(gameInRound(1), 2, fixedDie(2, 7));
 
-    expect(andyMarks(boardPlan(game))).toEqual({ 2: 'earlier', 10: 'current' });
+    expect(andyMarks(boardPlan(game))).toEqual({ 3: 'earlier', 10: 'current' });
   });
 
   it('dieselbe Karte zweimal gewürfelt: die Zelle zeigt den aktuellen Wurf', () => {
@@ -104,11 +104,57 @@ describe('Andys Einsetzwürfe auf dem Brettplan', () => {
     expect(andyMarks(boardPlan(game))).toEqual({ 7: 'current' });
   });
 
-  it('würfelt Andy die Räuberkarte, zeigt die Zelle beide Markierungen', () => {
-    // Runde 1: Räuber auf Karte 2, W12 1 → Karte 2
+  // Regression #29: Andy placed on the Räuber's card, and the cell showed both marks.
+  it('würfelt Andy die Räuberkarte, setzt er auf die nächste Randkarte', () => {
+    // Runde 1: Räuber auf Karte 2, W12 1 → Karte 2 → ausweichen auf Karte 3
     const game = advance(gameInRound(1), 1, fixedDie(1));
+    const plan = boardPlan(game);
 
-    expect(cellOf(boardPlan(game), 2)).toMatchObject({ andyMark: 'current', robber: true });
+    expect(game.andyPlacements).toEqual([{ roll: 1, edgeCard: { number: 3, name: 'Datteln' } }]);
+    expect(andyMarks(plan)).toEqual({ 3: 'current' });
+    expect(cellOf(plan, 2)).toMatchObject({ andyMark: null, robber: true });
+  });
+
+  // Round, Räuber's card = rolled card, roll, the next Randkarte clockwise.
+  it.each([
+    [3, 4, 3, 6, 'Händler'],
+    [6, 8, 6, 10, 'Fata Morgana'],
+    [9, 12, 9, 14, 'Karawane'],
+    [12, 16, 12, 2, 'Adliger'],
+  ])('Runde %i, Räuber auf Karte %i: W12 %i → Karte %i, %s, über die Ecke hinweg', (round, robber, roll, number, name) => {
+    const game = advance(gameInRound(round), 1, fixedDie(roll));
+
+    expect(robberCard(round)).toBe(robber);
+    expect(game.andyPlacements.at(-1)).toEqual({ roll, edgeCard: { number, name } });
+  });
+
+  // Runde 1, Räuber auf Karte 2: W12 2–12 zeigen ihre Karte aus der Spec-Tabelle.
+  it.each([
+    [2, 3],
+    [3, 4],
+    [4, 6],
+    [5, 7],
+    [6, 8],
+    [7, 10],
+    [8, 11],
+    [9, 12],
+    [10, 14],
+    [11, 15],
+    [12, 16],
+  ])('Würfe auf andere Karten bleiben, wie sie sind: W12 %i → Karte %i', (roll, number) => {
+    const game = advance(gameInRound(1), 1, fixedDie(roll));
+
+    expect(game.andyPlacements.at(-1).edgeCard.number).toBe(number);
+  });
+
+  it('die Zelle des Räubers trägt in keiner Runde Andys Markierung', () => {
+    for (let round = 1; round <= 12; round++) {
+      for (let roll = 1; roll <= 12; roll++) {
+        const game = advance(gameInRound(round), 1, fixedDie(roll));
+        const robberCell = boardPlan(game).find((cell) => cell.robber);
+        expect(robberCell.andyMark, `Runde ${round}, W12 ${roll}`).toBeNull();
+      }
+    }
   });
 
   it('nach dem Rundenende sind die Würfe der Vorrunde nicht mehr markiert', () => {

@@ -65,9 +65,10 @@ describe('Überfall', () => {
     let game = newGame({}, fixedDie(startRollFor('andy', 7), 9));
     game = applyAction(playUntilRoundEnd(game, 6), { type: 'endRound' }, fixedDie());
 
-    game = applyAction(game, { type: 'raidPaid' }, fixedDie(7));
+    // W12 5 → Karte 7; the Räuber stands on card 10 in round 7, so Andy need not move past him.
+    game = applyAction(game, { type: 'raidPaid' }, fixedDie(5));
 
-    expect(game.andyPlacements).toEqual([{ roll: 7, edgeCard: { number: 10, name: 'Fata Morgana' } }]);
+    expect(game.andyPlacements).toEqual([{ roll: 5, edgeCard: { number: 7, name: 'Pfeffer' } }]);
     expect(currentStep(game)).toBe('micha');
   });
 

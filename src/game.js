@@ -1,7 +1,15 @@
 // Spiellogik: the only test seam. Knows neither DOM nor storage.
 // State is plain, JSON-serialisable data; the die is passed in as () => 1..12.
 
-import { CARD_COUNT, CORNER_CARDS, edgeCardForRoll, raidCorner, ringCell, robberCard } from './rules.js?v=202612060948';
+import {
+  CARD_COUNT,
+  CORNER_CARDS,
+  edgeCardForRoll,
+  nextEdgeCardAfterRoll,
+  raidCorner,
+  ringCell,
+  robberCard,
+} from './rules.js?v=202612060950';
 
 /** A new game; if Andy starts round 1, it already contains his first Einsetzwurf. */
 export function newGame(settings, die) {
@@ -99,13 +107,22 @@ export function andyRoll(state) {
   };
 }
 
+/**
+ * The Randkarte Andy actually places on: the rolled one, or, if the Räuber stands
+ * there, the next Randkarte clockwise (solo rule).
+ */
+function andyEdgeCard(roll, round) {
+  const rolled = edgeCardForRoll(roll);
+  return rolled.number === robberCard(round) ? nextEdgeCardAfterRoll(roll) : rolled;
+}
+
 /** Whenever it is Andy's turn to place, his Einsetzwurf happens at once; never during an Überfall. */
 function andyPlacesIfHisTurn(state, die) {
   if (currentStep(state) !== 'micha' || nextPlacer(state) !== 'andy') return state;
   const roll = die();
   return {
     ...state,
-    andyPlacements: [...state.andyPlacements, { roll, edgeCard: edgeCardForRoll(roll) }],
+    andyPlacements: [...state.andyPlacements, { roll, edgeCard: andyEdgeCard(roll, state.round) }],
   };
 }
 
