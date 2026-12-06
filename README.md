@@ -19,7 +19,11 @@ npm run bump     # neue Versionsnummer an allen Dateiverweisen, vor jedem Merge 
 
 Die Seite braucht einen lokalen Server, weil Browser ES-Module nicht von `file://` laden.
 
+Das Layout prüfen die Tests nicht. Für die Kopfleiste am 360 px breiten Handy: `scripts/measure-topbar.js` in die Browser-Konsole der laufenden Seite einfügen; es gibt Höhe und Lage von Titel, „Aufgaben“ und Rundenanzeige als Tabelle aus (#43).
+
 Jeder Verweis auf eine eigene Datei (`index.html`, Importe in `src/`) trägt dieselbe Versionsnummer `?v=…`. Sonst kombiniert der Browser nach einem Deploy neues HTML mit alten Skripten aus dem Cache, und die Seite bricht ab (#19). Wer Dateien ändert, ruft vor dem Merge `npm run bump` auf; ein Test prüft, dass alle Verweise dieselbe Nummer tragen.
+
+Der Workflow `.github/workflows/test.yml` führt `npm test` bei jedem PR und jedem Push auf `main` auf GitHub aus; ein roter Lauf zeigt sich am PR.
 
 ## Aufbau
 
