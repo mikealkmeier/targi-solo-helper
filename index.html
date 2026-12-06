@@ -6,13 +6,15 @@
   <meta name="theme-color" content="#7a3e1d">
   <title>Targi Solo-Helfer</title>
   <!-- ?v= on every local file: new HTML never runs old cached scripts (#19). Set it with npm run bump. -->
-  <link rel="stylesheet" href="style.css?v=202612061022">
-  <script type="module" src="src/ui.js?v=202612061022"></script>
+  <link rel="stylesheet" href="style.css?v=202612061310">
+  <script type="module" src="src/ui.js?v=202612061310"></script>
 </head>
 <body>
   <main>
     <header class="topbar">
-      <h1>Targi Solo-Helfer</h1>
+      <h1>Targi</h1>
+      <!-- Far from the Weiter-Knopf, so a tap never hits the wrong one (#43). -->
+      <button id="show-tasks" type="button" class="secondary">Aufgaben</button>
       <p id="round" class="round"></p>
     </header>
 
@@ -39,7 +41,6 @@
     </section>
 
     <button id="next" type="button" class="primary"></button>
-    <button id="show-tasks" type="button" class="secondary">Aufgaben</button>
 
     <!-- Shows the Aufgaben at any time; opening and closing never touch the game. -->
     <dialog id="tasks-dialog" class="tasks-dialog" aria-labelledby="tasks-dialog-title">

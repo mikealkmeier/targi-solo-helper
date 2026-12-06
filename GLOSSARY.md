@@ -54,6 +54,14 @@ _Avoid_: Raster, Grid, Karte
 Der erste Schritt einer neuen Partie, vor Runde 1: zeigt die **Aufgaben** und den Startspieler, damit Micha das Brett vorbereitet. Erst ihr Tipp startet Runde 1.
 _Avoid_: Startbildschirm, Setup
 
+**Kopfleiste**:
+Die oberste Zeile der App: links der Titel „Targi“, in der Mitte der Knopf „Aufgaben“, rechts die Rundenanzeige. Sie bricht nie um; in der **Übersicht** ist der Knopf ausgeblendet, Titel und Rundenanzeige bleiben an ihrem Platz.
+_Avoid_: Header, Titelleiste
+
+**Weiter-Knopf**:
+Der große Knopf unten, der die Partie einen Schritt weiterbringt; seine Beschriftung nennt die Aktion, z. B. „Runde 1 starten“, „Gesetzt“, „Überfall bezahlt“.
+_Avoid_: Weiter-Button, Hauptknopf
+
 **Statuszeile**:
-Die zwei Zeilen oben unter der Rundenanzeige: die erste sagt, welcher Schritt dran ist, die zweite, wer die Runde beginnt, am Rundenende stattdessen die Erinnerung, **Andys** Karten abzuwerfen. Keine der beiden Zeilen verändert ihre Höhe, damit **Brettplan** und Weiter-Button nicht springen: die erste ist immer zwei Textzeilen hoch, die zweite eine.
+Die zwei Zeilen oben unter der **Kopfleiste**: die erste sagt, welcher Schritt dran ist, die zweite, wer die Runde beginnt, am Rundenende stattdessen die Erinnerung, **Andys** Karten abzuwerfen. Keine der beiden Zeilen verändert ihre Höhe, damit **Brettplan** und **Weiter-Knopf** nicht springen: die erste ist immer zwei Textzeilen hoch, die zweite eine.
 _Avoid_: Statusleiste, Header, Hinweisbox
