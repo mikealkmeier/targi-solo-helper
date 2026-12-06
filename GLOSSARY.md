@@ -19,7 +19,10 @@ Eine der zwölf Karten am Rand des Spielfelds ohne die vier Ecken (1, 5, 9, 13);
 _Avoid_: Feld, Aktionskarte
 
 **Räuber**:
-Die Figur, die jede Runde eine Karte im Uhrzeigersinn um das Spielfeld zieht; in Runde r steht sie auf Karte r + 1, beginnend auf Karte 2 (Adliger). Auf den Ecken 5, 9 und 13 löst sie einen Überfall aus.
+Die Figur, die zu Beginn jeder Runde eine Karte im Uhrzeigersinn um das Spielfeld zieht, beginnend in Runde 1 auf Karte 2 (Adliger). Erreicht sie eine Ecke, folgt ein **Überfall**, und sie zieht sofort auf die nächste **Randkarte** weiter; auf einer Ecke bleibt sie nie stehen.
+
+**Überfall**:
+Die Abgabe, die fällig wird, wenn der **Räuber** zu Beginn einer Runde eine Ecke erreicht: viermal pro Partie, in den Runden 4, 7, 10 und 13 auf den Karten 5, 9, 13 und 1. Nach den ersten drei wird die Runde ganz normal gespielt; der vierte beendet die Partie.
 
 **Rundenbonus**:
 Ein Siegpunkt je Runde, die noch zu spielen gewesen wäre, wenn Micha die Partie durch das Auslegen seiner zwölften Stammeskarte beendet.
