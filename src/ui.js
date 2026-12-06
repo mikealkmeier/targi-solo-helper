@@ -11,8 +11,11 @@ import {
   shownRound,
   statusNote,
   tasks,
-} from './game.js?v=202612062008';
-import { showTitelbild } from './titelbild.js?v=202612062008';
+} from './game.js?v=202612062010';
+import { showTitleImage } from './title-image.js?v=202612062010';
+
+// First of all, so that an error further down can never leave the app covered.
+showTitleImage(document.getElementById('title-image'));
 
 const rollD12 = () => Math.floor(Math.random() * 12) + 1;
 
@@ -132,4 +135,3 @@ el('show-tasks').addEventListener('click', () => {
 });
 
 render();
-showTitelbild(el('titelbild'));

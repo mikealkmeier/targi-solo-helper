@@ -1,7 +1,7 @@
 // #52: the Titelbild covers the app for a moment when the page opens.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { showTitelbild } from '../src/titelbild.js';
+import { showTitleImage } from '../src/title-image.js';
 import { rule } from './style-rules.js';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
@@ -22,53 +22,53 @@ function manualTimer() {
 
 describe('Titelbild', () => {
   it('verschwindet nach zwei Sekunden', () => {
-    const titelbild = new FakeElement();
+    const titleImage = new FakeElement();
     const timer = manualTimer();
 
-    showTitelbild(titelbild, timer);
-    expect(titelbild.hidden).toBe(false);
+    showTitleImage(titleImage, timer);
+    expect(titleImage.hidden).toBe(false);
     expect(timer.ms).toBe(2000);
 
     timer.callback();
-    expect(titelbild.hidden).toBe(true);
+    expect(titleImage.hidden).toBe(true);
   });
 
   it('verschwindet per Tipp vor Ablauf der zwei Sekunden', () => {
-    const titelbild = new FakeElement();
-    showTitelbild(titelbild, manualTimer());
+    const titleImage = new FakeElement();
+    showTitleImage(titleImage, manualTimer());
 
-    titelbild.dispatchEvent(new Event('click'));
+    titleImage.dispatchEvent(new Event('click'));
 
-    expect(titelbild.hidden).toBe(true);
+    expect(titleImage.hidden).toBe(true);
   });
 
   // Hidden on touch-down, the click that follows the same tap would land on
   // whatever lies beneath, e.g. „Runde 1 starten“.
   it('bleibt beim Aufsetzen des Fingers noch stehen, damit der Tipp nichts darunter trifft', () => {
-    const titelbild = new FakeElement();
-    showTitelbild(titelbild, manualTimer());
+    const titleImage = new FakeElement();
+    showTitleImage(titleImage, manualTimer());
 
-    titelbild.dispatchEvent(new Event('pointerdown'));
-    titelbild.dispatchEvent(new Event('touchstart'));
+    titleImage.dispatchEvent(new Event('pointerdown'));
+    titleImage.dispatchEvent(new Event('touchstart'));
 
-    expect(titelbild.hidden).toBe(false);
+    expect(titleImage.hidden).toBe(false);
   });
 });
 
 // Pinned until the browser check of #23 exists.
 describe('Titelbild auf der Seite', () => {
-  it('zeigt das Cover mit dem Alt-Text „Targi“', () => {
-    const titelbild = html.match(/<div id="titelbild"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? '';
+  it('zeigt das Schachtelcover mit dem Alt-Text „Targi“', () => {
+    const titleImage = html.match(/<div id="title-image"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? '';
 
-    expect(titelbild).toMatch(/<img src="assets\/cover\.webp\?v=[\w-]+" alt="Targi"/);
+    expect(titleImage).toMatch(/<img src="assets\/cover\.webp\?v=[\w-]+" alt="Targi"/);
   });
 
   it('bedeckt das ganze Fenster über allem anderen', () => {
-    expect(rule('.titelbild')).toMatchObject({ position: 'fixed', inset: '0', 'z-index': expect.any(String) });
+    expect(rule('.title-image')).toMatchObject({ position: 'fixed', inset: '0', 'z-index': expect.any(String) });
   });
 
-  it('zeigt das Cover ganz und unbeschnitten auf der Themenfarbe', () => {
-    expect(rule('.titelbild')).toMatchObject({ background: 'var(--accent)' });
-    expect(rule('.titelbild img')).toMatchObject({ 'object-fit': 'contain' });
+  it('zeigt das Schachtelcover ganz und unbeschnitten auf der Themenfarbe', () => {
+    expect(rule('.title-image')).toMatchObject({ background: 'var(--accent)' });
+    expect(rule('.title-image img')).toMatchObject({ 'object-fit': 'contain' });
   });
 });

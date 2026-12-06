@@ -9,7 +9,7 @@ const SHOW_MS = 2000;
  * Hidden only on click, never on touch-down: otherwise the click of the same tap would
  * land on what lies beneath, e.g. „Runde 1 starten“.
  */
-export function showTitelbild(element, timer = setTimeout) {
+export function showTitleImage(element, timer = setTimeout) {
   const hide = () => {
     element.hidden = true;
   };
