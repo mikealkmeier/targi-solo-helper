@@ -20,7 +20,7 @@ Eine Webseite (HTML/JS), die neben dem Spielbrett im Browser läuft, auch am Han
 
 1. Grilling Session: Anforderungen klären, bis alles eindeutig ist
 2. Spec (`docs/spec.md`), dann Tickets. Ändert ein Ticket eine Spielregel, listet es alle Spec-Stellen und Tabellen auf, die auf der alten Regel aufbauen, auch solche, die nur ihren Sinn verlieren (Beispiel: Räuber/Auslage 5–6 bei #27)
-3. Eine Claude-Sitzung pro Ticket
+3. Eine Claude-Sitzung pro Ticket, jede in einem eigenen Git-Worktree auf ihrem Ticket-Branch. Das Hauptverzeichnis bleibt auf `main`, so können Sitzungen parallel laufen, ohne sich Branch oder Dateien zu teilen (Beispiel: #9 und #29)
 4. Code Review
 5. Commit / PR
 6. Rückblick: was am Ablauf verbessern?
