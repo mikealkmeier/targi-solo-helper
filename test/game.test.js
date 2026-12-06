@@ -16,11 +16,11 @@ function playPlacements(game, die) {
   return { game, taps };
 }
 
-/** Micha starts; all 15 rounds are played and ended. */
+/** Micha starts; all 12 rounds are played and ended. */
 function playToGameOver() {
   const die = constantDie(9);
   let game = newGame({}, fixedDie(MICHA_STARTS));
-  for (let i = 0; i < 15; i++) {
+  for (let i = 0; i < 12; i++) {
     game = applyAction(playPlacements(game, die).game, { type: 'endRound' }, die);
   }
   return game;
@@ -136,20 +136,21 @@ describe('Runden', () => {
     expect(() => applyAction(game, { type: 'endRound' }, fixedDie())).toThrow();
   });
 
-  it('nach Runde 15 ist die Partie zu Ende und keine neue Runde beginnt', () => {
+  // Regression #27: the game ran 15 rounds although the fourth Überfall ends it before round 13.
+  it('nach Runde 12 ist die Partie zu Ende und keine neue Runde beginnt', () => {
     const die = constantDie(9);
     let game = newGame({}, fixedDie(MICHA_STARTS));
-    for (let i = 0; i < 14; i++) {
+    for (let i = 0; i < 11; i++) {
       game = applyAction(playPlacements(game, die).game, { type: 'endRound' }, die);
     }
-    expect(game.round).toBe(15);
+    expect(game.round).toBe(12);
     expect(currentStep(game)).toBe('micha');
 
     // fixedDie() has no rolls: ending the last round must not roll for Andy.
     game = applyAction(playPlacements(game, die).game, { type: 'endRound' }, fixedDie());
 
     expect(currentStep(game)).toBe('gameOver');
-    expect(game.round).toBe(15);
+    expect(game.round).toBe(12);
     expect(() => applyAction(game, { type: 'endRound' }, fixedDie())).toThrow();
     expect(() => applyAction(game, { type: 'michaPlaces' }, fixedDie())).toThrow();
     expect(() => applyAction(game, { type: 'andyPlaces' }, fixedDie(9))).toThrow();

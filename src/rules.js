@@ -39,8 +39,13 @@ export const CARD_COUNT = RING_CELLS.length;
 /** The corners of the Kartenring; the other twelve are the Randkarten. */
 export const CORNER_CARDS = [1, 5, 9, 13];
 
-/** The Räuber stands on card r + 1 in round r. */
-export const robberCard = (round) => round + 1;
+/**
+ * The Räuber's card while placing in round r. He moves one card per round from
+ * card 2 in round 1; a corner triggers an Überfall and he moves straight on, so
+ * he skips one card every three rounds: r + 1 + ⌊(r − 1) / 3⌋. Valid for rounds
+ * 1 to LAST_ROUND (12); the fourth Überfall ends the game before round 13.
+ */
+export const robberCard = (round) => round + 1 + Math.floor((round - 1) / 3);
 
 export function ringCell(card) {
   const cell = RING_CELLS[card - 1];

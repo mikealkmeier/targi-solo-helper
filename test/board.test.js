@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { applyAction, boardPlan, newGame, nextAction } from '../src/game.js';
-import { ringCell } from '../src/rules.js';
+import { CORNER_CARDS, ringCell, robberCard } from '../src/rules.js';
 import { MICHA_STARTS, constantDie, fixedDie } from './helpers.js';
 
 const ALL_CARDS = Array.from({ length: 16 }, (_, i) => i + 1);
@@ -15,20 +15,33 @@ function advance(game, n, die = constantDie(1)) {
 const gameInRound = (round) => advance(newGame({}, fixedDie(MICHA_STARTS)), 4 * (round - 1));
 
 const cellOf = (plan, card) => plan.find((cell) => cell.card === card);
-const robberCards = (plan) => plan.filter((cell) => cell.robber).map((cell) => cell.card);
+const markedRobberCards = (plan) => plan.filter((cell) => cell.robber).map((cell) => cell.card);
 const andyMarks = (plan) =>
   Object.fromEntries(plan.filter((cell) => cell.andyMark).map((cell) => [cell.card, cell.andyMark]));
 
+// Regression #27: the Räuber stood on card r + 1 and so on the corners 5, 9 and 13.
 describe('Räuber', () => {
+  const ROBBER_BY_ROUND = [2, 3, 4, 6, 7, 8, 10, 11, 12, 14, 15, 16];
+
+  it.each(ROBBER_BY_ROUND.map((card, i) => [i + 1, card]))('robberCard: Runde %i → Karte %i', (round, card) => {
+    expect(robberCard(round)).toBe(card);
+  });
+
+  it('der Räuber steht in keiner Runde auf einer Ecke', () => {
+    for (let round = 1; round <= 12; round++) {
+      expect(CORNER_CARDS, `Runde ${round}`).not.toContain(robberCard(round));
+    }
+  });
+
   it.each([
     [1, 2],
-    [4, 5],
-    [15, 16],
-  ])('Runde %i → Karte %i', (round, card) => {
+    [4, 6],
+    [12, 16],
+  ])('Brettplan: Runde %i → Räuber auf Karte %i', (round, card) => {
     const game = gameInRound(round);
 
     expect(game.round).toBe(round);
-    expect(robberCards(boardPlan(game))).toEqual([card]);
+    expect(markedRobberCards(boardPlan(game))).toEqual([card]);
   });
 });
 

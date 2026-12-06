@@ -51,7 +51,7 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 ### Spielende
 
 23. Als Micha möchte ich die Partie beenden, entweder weil die letzte Runde vorbei ist oder weil ich meine zwölfte Stammeskarte ausgelegt habe, damit die App weiß, ob es einen Rundenbonus gibt.
-24. Als Micha möchte ich, dass die App den Rundenbonus (15 minus aktuelle Runde) ausrechnet, wenn ich mit der zwölften Stammeskarte beende, damit ich die restlichen Runden nicht zählen muss.
+24. Als Micha möchte ich, dass die App den Rundenbonus (12 minus aktuelle Runde) ausrechnet, wenn ich mit der zwölften Stammeskarte beende, damit ich die restlichen Runden nicht zählen muss.
 25. Als Micha möchte ich meine am Brett gezählten Siegpunkte eingeben, damit die App die Siegpunktaufgabe samt Rundenbonus prüfen kann.
 26. Als Micha möchte ich jede weitere Aufgabe als erfüllt oder nicht erfüllt abhaken, damit die App das Ergebnis bestimmen kann.
 27. Als Micha möchte ich, dass die App nur dann „Sieg“ zeigt, wenn jede Aufgabe erfüllt ist, und sonst „Niederlage“, damit das Ergebnis der Solo-Regel folgt.
@@ -94,9 +94,15 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 
 - **Startspieler:** W12, gerade Zahl → Micha beginnt. Danach wechselt der Startspieler nach jeder Runde.
 - **Setzablauf je Runde:** Startspieler zuerst, dann abwechselnd, bis Micha und Andy je 3 Targi gesetzt haben. Micha bestätigt nur sein eigenes Setzen; Andys Einsetzwürfe folgen ohne eigenen Tipp. Danach führt Micha am Brett die Aktionen aus, und die App erinnert daran, dass Andys Karten abgeworfen werden.
-- **Runden:** höchstens 15 Runden, in denen gesetzt wird. Nach Runde 15 ist die Partie zu Ende.
+- **Runden:** höchstens 12 Runden, in denen gesetzt wird. Nach Runde 12 ist die Partie zu Ende, denn zu Beginn von Runde 13 erreicht der Räuber Ecke 1, und dieser vierte Überfall beendet die Partie.
 - **Kartenring:** 16 Karten, im Uhrzeigersinn nummeriert. Die Ecken sind 1, 5, 9 und 13, die übrigen zwölf sind die Randkarten.
-- **Räuber:** steht in Runde r auf Karte r + 1, also in Runde 1 auf Karte 2 (Adliger) und in Runde 15 auf Karte 16. Die Spiellogik rechnet die Position aus der Runde aus, es gibt keine Eingabe. Auf den Ecken 5, 9 und 13 (Runden 4, 8, 12) ist am Brett ein Überfall fällig.
+- **Räuber:** zieht zu Beginn jeder Runde eine Karte im Uhrzeigersinn weiter und steht in Runde 1 auf Karte 2 (Adliger). Erreicht er eine Ecke, ist am Brett ein Überfall fällig, danach zieht er sofort auf die nächste Randkarte weiter; während des Einsetzens steht er nie auf einer Ecke. In Runde r steht er also auf Karte r + 1 + ⌊(r − 1)/3⌋:
+
+  | Runde | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | Räuber auf Karte | 2 | 3 | 4 | 6 | 7 | 8 | 10 | 11 | 12 | 14 | 15 | 16 |
+
+  Die Überfälle sind zu Beginn der Runden 4, 7, 10 und 13 auf den Karten 5, 9, 13 und 1. Nach den ersten drei wird die Runde normal gespielt, der vierte beendet die Partie. Die Spiellogik rechnet die Position aus der Runde aus, es gibt keine Eingabe.
 
 ### Brettplan
 
@@ -106,7 +112,7 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 - Der Räuber: Zelle in Tintenfarbe mit heller Nummer und kleinem „R“. Würfelt Andy die Räuberkarte, zeigt die Zelle beide Markierungen, ohne weiteren Text.
 - Eine einzeilige Legende unter dem Brettplan erklärt beide Markierungen.
 - Die Zuordnung Kartennummer → Zelle ist eine Tabelle der Spiellogik (`rules.js`) und wird getestet. Die Oberfläche zeichnet nur danach.
-- **Rundenbonus:** Beendet Micha die Partie mit der zwölften Stammeskarte in Runde r, gibt es 15 − r Siegpunkte. Bei Ende nach der letzten Runde gibt es keinen Bonus.
+- **Rundenbonus:** Beendet Micha die Partie mit der zwölften Stammeskarte in Runde r, gibt es 12 − r Siegpunkte. Bei Ende nach der letzten Runde gibt es keinen Bonus.
 - **Sieg:** Michas Siegpunkte plus Rundenbonus erreichen mindestens die Siegpunktaufgabe, und jede weitere Aufgabe ist abgehakt. Sonst Niederlage. Das Hindernis zählt nicht.
 - **Grundspiel-Regel:** Bei Ressourcen und Hindernis gilt eine gerade Würfelzahl als die nächstniedrigere ungerade. Bei allen anderen Bereichen gilt der Wurf, wie er fällt.
 
@@ -146,11 +152,11 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 
 | W12 | Bedingung am Spielende |
 |---|---|
-| 1–2 | Räuber höchstens auf der letzten Überfallkarte, Karte 13 (Ende spätestens in Runde 12) |
+| 1–2 | Räuber höchstens auf der letzten Überfallkarte, Karte 13: Er erreicht sie zu Beginn von Runde 10 und überschreitet sie sofort, also Ende spätestens in Runde 9 |
 | 3–4 | mindestens 10 Stammeskarten ausgelegt |
-| 5–6 | Räuber höchstens auf Karte 16 (Salz) |
+| 5–6 | Räuber höchstens auf Karte 16 (Salz): Er steht dort in Runde 12, also Ende spätestens in Runde 12 mit der zwölften Stammeskarte; endet die Partie durch den vierten Überfall, ist die Bedingung verfehlt |
 | 7–8 | mindestens 11 Stammeskarten ausgelegt |
-| 9–10 | Räuber höchstens auf Karte 15 (Stammeserweiterung) |
+| 9–10 | Räuber höchstens auf Karte 15 (Stammeserweiterung): Er steht dort in Runde 11, also Ende spätestens in Runde 11 |
 | 11–12 | mindestens 12 Stammeskarten ausgelegt |
 
 **Reihen:**
@@ -183,8 +189,8 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
   - jede Würfelzahl jeder Tabelle, einschließlich der Grundspiel-Regel bei geraden Würfen
   - Startspieler bei gerader und ungerader Zahl
   - Setzreihenfolge für beide Startspieler, Wechsel des Startspielers nach jeder Runde
-  - Ende nach Runde 15
-  - Räuberposition: Runde 1 → Karte 2, Runde 4 → Ecke 5, Runde 15 → Karte 16
+  - Ende nach Runde 12
+  - Räuberposition: jede Runde 1–12 nach der Tabelle oben, insbesondere Runde 4 → Karte 6; in keiner Runde auf einer Ecke
   - Brettplan-Tabelle: jede der 16 Karten hat eine eigene Ringzelle, Ecken an den Ecken, keine Karte in der Mitte
   - Rundenbonus bei Ende mit der zwölften Stammeskarte
   - Sieg und Niederlage, auch knapp an der Siegpunktgrenze
@@ -208,6 +214,8 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 
 ## Further Notes
 
-- Räuber/Auslage 1–2: Das Beiblatt zeigt den Räuber „max.“ neben einer Überfallkarte mit durchgestrichenen Symbolen. Gemeint ist die letzte Überfallkarte, Karte 13 (geklärt in der Grilling Session zu #8).
+- Räuber/Auslage 1–2: Das Beiblatt zeigt den Räuber „max.“ neben einer Überfallkarte mit durchgestrichenen Symbolen. Gemeint ist die letzte Überfallkarte, Karte 13 (geklärt in der Grilling Session zu #8). Da der Räuber zu Beginn von Runde 10 auf Karte 13 kommt und sofort weiterzieht, endet die Partie dafür spätestens in Runde 9 (#27).
+- Räuber/Auslage 5–6 und 9–10 zählen den Räuber ebenso am Spielende: Beim vierten Überfall zieht er auf Ecke 1, also über Karte 16 hinaus. Bei 5–6 muss Micha die Partie deshalb selbst mit der zwölften Stammeskarte beenden; ohne diese Lesart wäre die Bedingung immer erfüllt (entschieden von Micha zu #27).
+- Der Räuber überspringt die Ecken: Eine frühere Fassung dieser Spec ließ ihn in Runde r auf Karte r + 1 stehen, also auch auf den Ecken, und die Partie zu lang laufen. Richtig sind höchstens 12 Runden, Regelquelle Grundregel, abgeglichen mit yucata.de (#27).
 - Die Solo-Regel liegt Micha als PDF vor, auf Deutsch und auf Englisch. Wo sich die Fassungen widersprechen, gilt die deutsche (Hindernis 3: zweiter Überfall).
 - Die Kartennummern folgen dem Kartenring mit den Ecken 1, 5, 9 und 13. Eine frühere Fassung dieser Spec hatte für die Würfe 10–12 die Karten 13–15; richtig sind 14–16 (geklärt in der Grilling Session zu #8).
