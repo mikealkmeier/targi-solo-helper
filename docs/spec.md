@@ -38,7 +38,7 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 13. Als Micha möchte ich mein eigenes Setzen mit einem Tipp bestätigen, damit die App mit demselben Tipp gleich Andys Zug ausführt, ohne dass ich ein zweites Mal tippe.
 14. Als Micha möchte ich, dass die App für Andy den Einsetzwurf von selbst macht, sobald Andy an der Reihe ist, und die Randkarte zeigt (Nummer als markierte Zelle im Brettplan, Name in der Brettmitte), damit ich seine Figur sofort aufs Brett stellen kann.
 14a. Als Micha möchte ich, dass die Statuszeile nach Andys Wurf zuerst seinen Zug mit Zähler und dann meinen nennt (etwa „Andys 2. Figur gesetzt, dann du“), damit ich am Brett die richtige Reihenfolge einhalte und auch einen wiederholten Wurf auf dieselbe Karte als neuen Wurf erkenne.
-15. Als Micha möchte ich, dass die App Andy von der Karte des Räubers auf die nächste Randkarte im Uhrzeigersinn weitersetzt, aber sonst nur die erwürfelte Randkarte zeigt, damit ich Andys Figur selbst im Uhrzeigersinn weiterziehe, wenn die Karte belegt ist.
+15. Als Micha möchte ich, dass die App Andy von der Karte des Räubers auf die nächste Randkarte im Uhrzeigersinn weitersetzt und darüber hinaus nichts weiterzieht, damit ich Andys Figur selbst im Uhrzeigersinn weiterziehe, wenn die angezeigte Karte belegt oder aus anderem Grund nicht erlaubt ist.
 15a. Als Micha möchte ich Andys Einsetzwürfe der laufenden Runde und den Räuber auf einem **Brettplan** sehen, damit ich auf einen Blick erkenne, wo Andys Figur hingehört und wo der Räuber steht.
 16. Als Micha möchte ich nach dem Setzen aller Figuren eine Erinnerung sehen, dass Andys Karten am Rundenende abgeworfen werden, damit ich diese Solo-Regel nicht vergesse.
 17. Als Micha möchte ich die Runde mit einem Tipp beenden, damit der Rundenzähler weiterzählt und der Startspieler wechselt.
@@ -210,7 +210,7 @@ Steht der Räuber auf der erwürfelten Karte, setzt Andy auf die nächste Randka
 - Die **Variante** der Solo-Regel mit Schwierigkeitsstufen, die nach einem Sieg steigen, und der Speicher über mehrere Partien
 - Scans oder Bilder von Spielmaterial
 - Regeln nachschlagen
-- Den Stand des Bretts verfolgen, also Belegung der Randkarten, den Räuber bewegen oder eingeben und automatisches Weiterziehen im Uhrzeigersinn. Die *Anzeige* des Räubers, aus der Runde abgeleitet, gehört dazu (Brettplan).
+- Den Stand des Bretts verfolgen, also Belegung der Randkarten, den Räuber bewegen oder eingeben und automatisches Weiterziehen im Uhrzeigersinn, außer Andys Ausweichen von der Räuberkarte (#29). Die *Anzeige* des Räubers, aus der Runde abgeleitet, gehört dazu (Brettplan).
 - Eine Erinnerung an den Überfall (vorgemerkt als #9)
 - Ein vollständiger Punkterechner für Stammeskarten, Waren und Gold
 - Partien zu zweit

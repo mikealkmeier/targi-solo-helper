@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { applyAction, boardPlan, newGame, nextAction } from '../src/game.js';
-import { CORNER_CARDS, edgeCardForRoll, ringCell, robberCard } from '../src/rules.js';
+import { CORNER_CARDS, ringCell, robberCard } from '../src/rules.js';
 import { MICHA_STARTS, constantDie, fixedDie } from './helpers.js';
 
 const ALL_CARDS = Array.from({ length: 16 }, (_, i) => i + 1);
@@ -124,12 +124,23 @@ describe('Andys Einsetzwürfe auf dem Brettplan', () => {
     expect(game.andyPlacements.at(-1)).toEqual({ roll, edgeCard: { number, name } });
   });
 
-  it('Würfe auf andere Karten bleiben, wie sie sind', () => {
-    // Runde 1, Räuber auf Karte 2: W12 2–12 zeigen ihre Karte aus der Tabelle
-    for (let roll = 2; roll <= 12; roll++) {
-      const game = advance(gameInRound(1), 1, fixedDie(roll));
-      expect(game.andyPlacements.at(-1).edgeCard, `W12 ${roll}`).toEqual(edgeCardForRoll(roll));
-    }
+  // Runde 1, Räuber auf Karte 2: W12 2–12 zeigen ihre Karte aus der Spec-Tabelle.
+  it.each([
+    [2, 3],
+    [3, 4],
+    [4, 6],
+    [5, 7],
+    [6, 8],
+    [7, 10],
+    [8, 11],
+    [9, 12],
+    [10, 14],
+    [11, 15],
+    [12, 16],
+  ])('Würfe auf andere Karten bleiben, wie sie sind: W12 %i → Karte %i', (roll, number) => {
+    const game = advance(gameInRound(1), 1, fixedDie(roll));
+
+    expect(game.andyPlacements.at(-1).edgeCard.number).toBe(number);
   });
 
   it('die Zelle des Räubers trägt in keiner Runde Andys Markierung', () => {
