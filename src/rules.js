@@ -57,6 +57,15 @@ export const CORNER_CARDS = [1, 5, 9, 13];
  */
 export const robberCard = (round) => round + 1 + Math.floor((round - 1) / 3);
 
+/**
+ * Überfälle: the round at whose start the Räuber reaches a corner → that corner.
+ * The fourth, at the start of round 13, ends the game.
+ */
+const RAID_CORNERS = { 4: 5, 7: 9, 10: 13, 13: 1 };
+
+/** The corner of the Überfall at the start of the given round, or null if there is none. */
+export const raidCorner = (round) => RAID_CORNERS[round] ?? null;
+
 export function ringCell(card) {
   const cell = RING_CELLS[card - 1];
   if (!Number.isInteger(card) || !cell) throw new RangeError(`Invalid card: ${card}`);

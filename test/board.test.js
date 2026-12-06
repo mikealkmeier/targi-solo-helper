@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyAction, boardPlan, newGame, nextAction } from '../src/game.js';
+import { applyAction, boardPlan, currentStep, newGame, nextAction } from '../src/game.js';
 import { CORNER_CARDS, ringCell, robberCard } from '../src/rules.js';
 import { MICHA_STARTS, constantDie, fixedDie } from './helpers.js';
 
@@ -11,8 +11,12 @@ function advance(game, n, die = constantDie(1)) {
   return game;
 }
 
-/** A game at the start of the given round (3 taps „Gesetzt“ + round end per round). */
-const gameInRound = (round) => advance(newGame({}, fixedDie(MICHA_STARTS)), 4 * (round - 1));
+/** A game at the given round's first placement, after its Überfall if one is due. */
+function gameInRound(round) {
+  let game = newGame({}, fixedDie(MICHA_STARTS));
+  while (!(game.round === round && currentStep(game) === 'micha')) game = advance(game, 1);
+  return game;
+}
 
 const cellOf = (plan, card) => plan.find((cell) => cell.card === card);
 const markedRobberCards = (plan) => plan.filter((cell) => cell.robber).map((cell) => cell.card);

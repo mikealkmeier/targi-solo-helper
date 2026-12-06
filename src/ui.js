@@ -1,6 +1,16 @@
 // Oberfläche: renders the state and sends actions to the Spiellogik. No game logic here.
 
-import { LAST_ROUND, andyRoll, applyAction, boardPlan, currentStep, newGame, nextAction, statusNote } from './game.js?v=202612060943';
+import {
+  LAST_ROUND,
+  andyRoll,
+  applyAction,
+  boardPlan,
+  currentStep,
+  newGame,
+  nextAction,
+  shownRound,
+  statusNote,
+} from './game.js?v=202612060951';
 
 const rollD12 = () => Math.floor(Math.random() * 12) + 1;
 
@@ -19,6 +29,8 @@ const STATUS_NOTES = {
  * move is named first), and the label of the button that sends the next action.
  */
 const STEPS = {
+  raid: { text: 'Überfall!', button: 'Überfall bezahlt' },
+  finalRaid: { text: 'Letzter Überfall!', button: 'Überfall bezahlt' },
   micha: { text: 'Du setzt', afterAndy: (andyText) => `${andyText}, dann du`, button: 'Gesetzt' },
   roundEnd: {
     text: 'Alle Targi gesetzt',
@@ -63,7 +75,8 @@ function render() {
   const over = step === 'gameOver';
   const andy = andyRoll(state);
 
-  el('round').textContent = `Runde ${state.round} / ${LAST_ROUND}`;
+  const round = shownRound(state);
+  el('round').textContent = round === null ? 'Spielende' : `Runde ${round} / ${LAST_ROUND}`;
   el('step').textContent = andy?.justRolled && view.afterAndy ? view.afterAndy(andyCountText(andy)) : view.text;
   const note = STATUS_NOTES[statusNote(state)];
   el('status-note').textContent = note?.text ?? '';
