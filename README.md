@@ -19,7 +19,7 @@ npm run bump     # neue Versionsnummer an allen Dateiverweisen, vor jedem Merge 
 
 Die Seite braucht einen lokalen Server, weil Browser ES-Module nicht von `file://` laden.
 
-Das Layout prüfen die Tests nicht. Für die Kopfleiste am 360 px breiten Handy: `scripts/measure-topbar.js` in die Browser-Konsole der laufenden Seite einfügen; es gibt Höhe und Lage von Titel, „Aufgaben“ und Rundenanzeige als Tabelle aus (#43).
+Das Layout prüfen die Tests nicht. Für die Kopfleiste am 360 px breiten Handy: `scripts/measure-topbar.js` in die Browser-Konsole der laufenden Seite einfügen; es gibt Höhe und Lage von Titel, „Aufgaben“ und Rundenanzeige als Tabelle aus (#43). Für Brettplan und Weiter-Knopf in sieben Fenstergrößen vom Desktop bis zum kleinen Handy: `scripts/measure-board.js`; es tippt sich durch Runde 1 und zeigt je Größe Brettplan-Kante, ob alles ins Fenster passt und die y-Positionen (#49). Eine Prüfung der Stilregeln ersetzt diese Messung nicht: In #49 waren die Tests grün, und doch blieb der Brettplan in Chrome stets auf der Untergrenze.
 
 Jeder Verweis auf eine eigene Datei (`index.html`, Importe in `src/`) trägt dieselbe Versionsnummer `?v=…`. Sonst kombiniert der Browser nach einem Deploy neues HTML mit alten Skripten aus dem Cache, und die Seite bricht ab (#19). Wer Dateien ändert, ruft vor dem Merge `npm run bump` auf; ein Test prüft, dass alle Verweise dieselbe Nummer tragen.
 
