@@ -154,7 +154,7 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 |---|---|
 | 1–2 | Räuber höchstens auf der letzten Überfallkarte, Karte 13: Er erreicht sie zu Beginn von Runde 10 und überschreitet sie sofort, also Ende spätestens in Runde 9 |
 | 3–4 | mindestens 10 Stammeskarten ausgelegt |
-| 5–6 | Räuber höchstens auf Karte 16 (Salz) |
+| 5–6 | Räuber höchstens auf Karte 16 (Salz): Er steht dort in Runde 12, also Ende spätestens in Runde 12 mit der zwölften Stammeskarte; endet die Partie durch den vierten Überfall, ist die Bedingung verfehlt |
 | 7–8 | mindestens 11 Stammeskarten ausgelegt |
 | 9–10 | Räuber höchstens auf Karte 15 (Stammeserweiterung): Er steht dort in Runde 11, also Ende spätestens in Runde 11 |
 | 11–12 | mindestens 12 Stammeskarten ausgelegt |
@@ -215,6 +215,7 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 ## Further Notes
 
 - Räuber/Auslage 1–2: Das Beiblatt zeigt den Räuber „max.“ neben einer Überfallkarte mit durchgestrichenen Symbolen. Gemeint ist die letzte Überfallkarte, Karte 13 (geklärt in der Grilling Session zu #8). Da der Räuber zu Beginn von Runde 10 auf Karte 13 kommt und sofort weiterzieht, endet die Partie dafür spätestens in Runde 9 (#27).
+- Räuber/Auslage 5–6 und 9–10 zählen den Räuber ebenso am Spielende: Beim vierten Überfall zieht er auf Ecke 1, also über Karte 16 hinaus. Bei 5–6 muss Micha die Partie deshalb selbst mit der zwölften Stammeskarte beenden; ohne diese Lesart wäre die Bedingung immer erfüllt (entschieden von Micha zu #27).
 - Der Räuber überspringt die Ecken: Eine frühere Fassung dieser Spec ließ ihn in Runde r auf Karte r + 1 stehen, also auch auf den Ecken, und die Partie zu lang laufen. Richtig sind höchstens 12 Runden, Regelquelle Grundregel, abgeglichen mit yucata.de (#27).
 - Die Solo-Regel liegt Micha als PDF vor, auf Deutsch und auf Englisch. Wo sich die Fassungen widersprechen, gilt die deutsche (Hindernis 3: zweiter Überfall).
 - Die Kartennummern folgen dem Kartenring mit den Ecken 1, 5, 9 und 13. Eine frühere Fassung dieser Spec hatte für die Würfe 10–12 die Karten 13–15; richtig sind 14–16 (geklärt in der Grilling Session zu #8).
