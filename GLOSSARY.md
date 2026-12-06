@@ -50,6 +50,10 @@ _Avoid_: Hürde, Aufgabe
 Die vereinfachte Darstellung des Kartenrings in der App: 16 Felder, Karte 1 oben links, im Uhrzeigersinn, Ecken 1, 5, 9 und 13. Markiert sind **Andys** **Einsetzwürfe** der laufenden Runde und der **Räuber**.
 _Avoid_: Raster, Grid, Karte
 
+**Titelbild**:
+Das Schachtelcover des Spiels, das beim Öffnen der Seite kurz die ganze App bedeckt; es verschwindet nach zwei Sekunden oder per Tipp, und dieser Tipp bewirkt sonst nichts.
+_Avoid_: Cover, Splash, Startbildschirm
+
 **Übersicht**:
 Der erste Schritt einer neuen Partie, vor Runde 1: zeigt die **Aufgaben** und den Startspieler, damit Micha das Brett vorbereitet. Erst ihr Tipp startet Runde 1.
 _Avoid_: Startbildschirm, Setup

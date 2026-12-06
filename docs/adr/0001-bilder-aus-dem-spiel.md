@@ -1,0 +1,3 @@
+# Bilder aus dem Spiel sind erlaubt, Texte aus dem Spiel nicht
+
+Anfangs zeigte die App kein Material aus dem Spiel, aus Respekt vor dem Material des Verlags. Mit dem **Titelbild** (#52) erlauben wir Bilder aus dem Spiel: Schachtelcover, Kartenbilder und eigene Scans, weil sie Spiel und Karten am Brett sofort wiedererkennbar machen. Kartentexte und das Regelheft im Wortlaut bleiben ausgeschlossen; die App benennt Dinge weiter in eigenen Worten. Jedes Bild liegt verkleinert in `assets/` und steht mit seiner Quelle in `assets/QUELLEN.md`, damit es sich auf Wunsch des Verlags gezielt entfernen lässt.
