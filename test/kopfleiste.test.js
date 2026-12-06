@@ -18,8 +18,10 @@ describe('Kopfleiste', () => {
   });
 
   it('unter dem Weiter-Knopf steht kein Knopf mehr', () => {
-    expect(html.match(/id="show-tasks"/g)).toHaveLength(1);
-    expect(html).not.toMatch(/id="next"[^>]*><\/button>\s*<button/);
+    const belowNext = html.match(/id="next"[\s\S]*?<\/button>([\s\S]*?)<dialog/)?.[1];
+
+    expect(belowNext).toBeDefined();
+    expect(belowNext).not.toMatch(/<button/);
   });
 
   it('der Browser-Tab-Titel bleibt „Targi Solo-Helfer“', () => {
