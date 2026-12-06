@@ -38,7 +38,7 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 13. Als Micha möchte ich mein eigenes Setzen mit einem Tipp bestätigen, damit die App mit demselben Tipp gleich Andys Zug ausführt, ohne dass ich ein zweites Mal tippe.
 14. Als Micha möchte ich, dass die App für Andy den Einsetzwurf von selbst macht, sobald Andy an der Reihe ist, und die Randkarte zeigt (Nummer als markierte Zelle im Brettplan, Name in der Brettmitte), damit ich seine Figur sofort aufs Brett stellen kann.
 14a. Als Micha möchte ich, dass die Statuszeile nach Andys Wurf zuerst seinen Zug mit Zähler und dann meinen nennt (etwa „Andys 2. Figur gesetzt, dann du“), damit ich am Brett die richtige Reihenfolge einhalte und auch einen wiederholten Wurf auf dieselbe Karte als neuen Wurf erkenne.
-15. Als Micha möchte ich nur die erwürfelte Randkarte sehen, damit ich Andys Figur selbst im Uhrzeigersinn weiterziehe, wenn die Karte belegt oder nicht erlaubt ist.
+15. Als Micha möchte ich, dass die App Andy von der Karte des Räubers auf die nächste Randkarte im Uhrzeigersinn weitersetzt, aber sonst nur die erwürfelte Randkarte zeigt, damit ich Andys Figur selbst im Uhrzeigersinn weiterziehe, wenn die Karte belegt ist.
 15a. Als Micha möchte ich Andys Einsetzwürfe der laufenden Runde und den Räuber auf einem **Brettplan** sehen, damit ich auf einen Blick erkenne, wo Andys Figur hingehört und wo der Räuber steht.
 16. Als Micha möchte ich nach dem Setzen aller Figuren eine Erinnerung sehen, dass Andys Karten am Rundenende abgeworfen werden, damit ich diese Solo-Regel nicht vergesse.
 17. Als Micha möchte ich die Runde mit einem Tipp beenden, damit der Rundenzähler weiterzählt und der Startspieler wechselt.
@@ -109,7 +109,7 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 - 5×5-Raster: Der äußere Ring zeigt die 16 Karten, Karte 1 fest oben links, im Uhrzeigersinn. Die Ecken sind gedämpft. In der Mitte (3×3) steht groß nur der Name der Karte des aktuellen Einsetzwurfs. Vor dem ersten Wurf der Runde bleibt die Mitte leer.
 - In jeder Zelle steht nur die Kartennummer.
 - Andys Einsetzwürfe der laufenden Runde sind markiert: der aktuelle mit Akzentfarbe, fetter Nummer und dickem Rahmen, die früheren der Runde schwächer.
-- Der Räuber: Zelle in Tintenfarbe mit heller Nummer und kleinem „R“. Würfelt Andy die Räuberkarte, zeigt die Zelle beide Markierungen, ohne weiteren Text.
+- Der Räuber: Zelle in Tintenfarbe mit heller Nummer und kleinem „R“. Sie trägt nie Andys Markierung, denn Andy weicht der Räuberkarte aus (siehe Tabelle Einsetzwurf → Randkarte).
 - Eine einzeilige Legende unter dem Brettplan erklärt beide Markierungen.
 - Die Zuordnung Kartennummer → Zelle ist eine Tabelle der Spiellogik (`rules.js`) und wird getestet. Die Oberfläche zeichnet nur danach.
 - **Rundenbonus:** Beendet Micha die Partie mit der zwölften Stammeskarte in Runde r, gibt es 12 − r Siegpunkte. Bei Ende nach der letzten Runde gibt es keinen Bonus.
@@ -134,6 +134,8 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 | 10 | Karte 14, Karawane |
 | 11 | Karte 15, Stammeserweiterung |
 | 12 | Karte 16, Salz |
+
+Steht der Räuber auf der erwürfelten Karte, setzt Andy auf die nächste Randkarte im Uhrzeigersinn: die Karte der nächsthöheren Würfelzahl, nach Karte 16 also Karte 2. Die Ecken werden übersprungen (4 → 6, 8 → 10, 12 → 14, 16 → 2). Andys Einsetzwurf hält dann die Ausweichkarte fest, Brettplan, Mitte und Statuszeile zeigen sie; die Würfelzahl bleibt erhalten. Ob die Karte schon belegt ist, durch Micha oder durch Andys frühere Würfe der Runde, prüft die App nicht.
 
 **Siegpunktaufgabe:** W12 1–10 → 30–39 Siegpunkte (Wurf + 29). W12 11 und 12 → 40 Siegpunkte.
 
@@ -192,6 +194,7 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
   - Ende nach Runde 12
   - Räuberposition: jede Runde 1–12 nach der Tabelle oben, insbesondere Runde 4 → Karte 6; in keiner Runde auf einer Ecke
   - Brettplan-Tabelle: jede der 16 Karten hat eine eigene Ringzelle, Ecken an den Ecken, keine Karte in der Mitte
+  - Andy weicht der Räuberkarte aus: Runde 1, W12 1 → Karte 3; über die Ecken 4 → 6, 8 → 10, 12 → 14, 16 → 2; die Zelle des Räubers trägt nie Andys Markierung
   - Rundenbonus bei Ende mit der zwölften Stammeskarte
   - Sieg und Niederlage, auch knapp an der Siegpunktgrenze
   - das Hindernis taucht nicht in der Checkliste auf
