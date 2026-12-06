@@ -6,6 +6,7 @@ coverage/
 # Lokale Einstellungen
 .env
 .claude/settings.local.json
+.claude/worktrees/
 
 # System
 .DS_Store
