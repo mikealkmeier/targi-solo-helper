@@ -48,5 +48,5 @@ Die vereinfachte Darstellung des Kartenrings in der App: 16 Felder, Karte 1 oben
 _Avoid_: Raster, Grid, Karte
 
 **Statuszeile**:
-Die zwei Zeilen oben unter der Rundenanzeige: die erste sagt, welcher Schritt dran ist, die zweite, wer die Runde beginnt, am Rundenende stattdessen die Erinnerung, **Andys** Karten abzuwerfen. Die zweite Zeile verändert ihre Höhe nicht, damit **Brettplan** und Weiter-Button nicht springen.
+Die zwei Zeilen oben unter der Rundenanzeige: die erste sagt, welcher Schritt dran ist, die zweite, wer die Runde beginnt, am Rundenende stattdessen die Erinnerung, **Andys** Karten abzuwerfen. Keine der beiden Zeilen verändert ihre Höhe, damit **Brettplan** und Weiter-Button nicht springen: die erste ist immer zwei Textzeilen hoch, die zweite eine.
 _Avoid_: Statusleiste, Header, Hinweisbox
