@@ -29,6 +29,7 @@ Eine Webseite (HTML/JS), die neben dem Spielbrett im Browser läuft, auch am Han
 
 - Tests zu jeder Funktion; nach jedem Bugfix ein Regressionstest
 - Commits nur auf Michas Anweisung
+- Eine Aktion heißt in der Spec wie ihr Knopf in der Oberfläche, z.B. „Überfall bezahlt“, „Runde 1 starten“ (#33: Spec „Partie starten“, Knopf „Runde 1 starten“)
 
 ## Postamt
 
