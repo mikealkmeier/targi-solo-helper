@@ -11,8 +11,8 @@ import {
   shownRound,
   statusNote,
   tasks,
-} from './game.js?v=202612071145';
-import { showTitleImage } from './title-image.js?v=202612071145';
+} from './game.js?v=202612071154';
+import { showTitleImage } from './title-image.js?v=202612071154';
 
 // First of all, so that an error further down can never leave the app covered.
 showTitleImage(document.getElementById('title-image'));
@@ -56,7 +56,10 @@ const andyCountText = ({ nth }) => `Andys ${nth}. Figur gesetzt`;
 const el = (id) => document.getElementById(id);
 
 /** The settings for newGame, read from the switches. */
-const chosenSettings = () => ({ resources: el('setting-resources').checked });
+const chosenSettings = () => ({
+  resources: el('setting-resources').checked,
+  robberDisplay: el('setting-robber-display').checked,
+});
 
 const rollAsFalls = (task) => `Wurf ${task.roll}`;
 
@@ -72,6 +75,7 @@ const TASK_VIEWS = {
     roll: rollAsFalls,
   },
   resources: { name: 'Ressourcen', text: (task) => `am Spielende ${task.goods} besitzen`, roll: rollWithEntry },
+  robberDisplay: { name: 'Räuber/Auslage', text: (task) => task.condition, roll: rollAsFalls },
 };
 
 /** Fills a list with Aufgaben: name, meaning and the roll it came from. */

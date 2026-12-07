@@ -67,6 +67,26 @@ export function resourcesForRoll(roll) {
 }
 
 /**
+ * Räuber/Auslage: pair of rolls (1–2 → 0, …, 11–12 → 5) → condition at game end.
+ * The Räuber entries count him at game end; the fourth Überfall takes him past
+ * card 16 (docs/spec.md, Further Notes).
+ */
+const ROBBER_DISPLAY = [
+  'Partie endet spätestens in Runde 9 (Räuber höchstens auf Karte 13)',
+  'am Spielende mindestens 10 Stammeskarten ausgelegt',
+  'Partie endet mit der 12. Stammeskarte spätestens in Runde 12 (Räuber höchstens auf Karte 16)',
+  'am Spielende mindestens 11 Stammeskarten ausgelegt',
+  'Partie endet spätestens in Runde 11 (Räuber höchstens auf Karte 15)',
+  'am Spielende mindestens 12 Stammeskarten ausgelegt',
+];
+
+/** Aufgabe Räuber/Auslage (W12) → the condition at game end. The roll counts as it falls. */
+export function robberDisplayForRoll(roll) {
+  assertW12(roll);
+  return { condition: ROBBER_DISPLAY[Math.floor((roll - 1) / 2)] };
+}
+
+/**
  * Kartenring → Brettplan cell in a 5×5 grid (row, col from 0). Card 1 top left,
  * clockwise; the corners 1, 5, 9 and 13 sit on the grid corners. Index = card − 1.
  */

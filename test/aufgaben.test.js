@@ -79,6 +79,60 @@ describe('Ressourcenaufgabe', () => {
   });
 });
 
+/** The Aufgaben of a new game with only Räuber/Auslage switched on: start roll, Siegpunktaufgabe roll 6, then the given roll. */
+const tasksWithRobberDisplayRoll = (roll) => tasks(newGame({ robberDisplay: true }, fixedDie(MICHA_STARTS, 6, roll)));
+
+describe('Aufgabe Räuber/Auslage', () => {
+  // Table from docs/spec.md, "Räuber/Auslage", and its reading under Further Notes: the roll counts as it falls.
+  const BY_CARD_9 = 'Partie endet spätestens in Runde 9 (Räuber höchstens auf Karte 13)';
+  const TWELFTH_CARD = 'Partie endet mit der 12. Stammeskarte spätestens in Runde 12 (Räuber höchstens auf Karte 16)';
+  const BY_ROUND_11 = 'Partie endet spätestens in Runde 11 (Räuber höchstens auf Karte 15)';
+  it.each([
+    [1, BY_CARD_9],
+    [2, BY_CARD_9],
+    [3, 'am Spielende mindestens 10 Stammeskarten ausgelegt'],
+    [4, 'am Spielende mindestens 10 Stammeskarten ausgelegt'],
+    [5, TWELFTH_CARD],
+    [6, TWELFTH_CARD],
+    [7, 'am Spielende mindestens 11 Stammeskarten ausgelegt'],
+    [8, 'am Spielende mindestens 11 Stammeskarten ausgelegt'],
+    [9, BY_ROUND_11],
+    [10, BY_ROUND_11],
+    [11, 'am Spielende mindestens 12 Stammeskarten ausgelegt'],
+    [12, 'am Spielende mindestens 12 Stammeskarten ausgelegt'],
+  ])('Wurf %i → %s', (roll, condition) => {
+    expect(tasksWithRobberDisplayRoll(roll)).toEqual([
+      { area: 'victoryPoints', roll: 6, points: 35 },
+      { area: 'robberDisplay', roll, condition },
+    ]);
+  });
+
+  it.each([0, 13, 2.5])('ein Würfel außerhalb 1–12 (%s) wird abgelehnt', (roll) => {
+    expect(() => tasksWithRobberDisplayRoll(roll)).toThrow(RangeError);
+  });
+
+  it.each([
+    ['ausgeschaltet', { robberDisplay: false }],
+    ['nicht angegeben', {}],
+  ])('%s: keine Aufgabe Räuber/Auslage und kein Wurf dafür', (_, settings) => {
+    // fixedDie fails when exhausted: a third roll would throw.
+    const game = newGame(settings, fixedDie(MICHA_STARTS, 6));
+
+    expect(tasks(game)).toEqual([{ area: 'victoryPoints', roll: 6, points: 35 }]);
+  });
+
+  it('wird nach Startspieler, Siegpunktaufgabe und Ressourcen gewürfelt', () => {
+    const game = newGame({ resources: true, robberDisplay: true }, fixedDie(ANDY_STARTS, 12, 4, 7));
+
+    expect(game.startPlayer).toBe('andy');
+    expect(tasks(game)).toEqual([
+      { area: 'victoryPoints', roll: 12, points: 40 },
+      { area: 'resources', roll: 4, entry: 3, goods: '2 Salz' },
+      { area: 'robberDisplay', roll: 7, condition: 'am Spielende mindestens 11 Stammeskarten ausgelegt' },
+    ]);
+  });
+});
+
 describe('Übersicht vor Runde 1', () => {
   it.each([
     ['Micha', MICHA_STARTS, 'micha', 'michaStarts'],
