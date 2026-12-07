@@ -31,6 +31,14 @@ Die Abgabe, die fällig wird, wenn der **Räuber** zu Beginn einer Runde eine Ec
 **Rundenbonus**:
 Ein Siegpunkt je Runde, die noch zu spielen gewesen wäre, wenn Micha die Partie durch das Auslegen seiner zwölften Stammeskarte beendet.
 
+**Auslage**:
+Michas ausgelegte Stammeskarten vor ihm, höchstens zwölf in drei **Reihen** zu je vier. Im Code `tableau` (#35: `robberDisplay` las sich als Bildschirm).
+_Avoid_: Display, Tableau (in Texten der Oberfläche)
+
+**Reihe**:
+Eine waagrechte Reihe von vier Stammeskarten in der **Auslage**, mit gleichen oder mit unterschiedlichen Karten. Im Code `row`.
+_Avoid_: Zeile, Linie
+
 ### Würfeln
 
 **Einsetzwurf**:
