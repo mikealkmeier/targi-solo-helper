@@ -11,8 +11,8 @@ import {
   shownRound,
   statusNote,
   tasks,
-} from './game.js?v=202612062010';
-import { showTitleImage } from './title-image.js?v=202612062010';
+} from './game.js?v=202612071143';
+import { showTitleImage } from './title-image.js?v=202612071143';
 
 // First of all, so that an error further down can never leave the app covered.
 showTitleImage(document.getElementById('title-image'));
@@ -20,7 +20,14 @@ showTitleImage(document.getElementById('title-image'));
 const rollD12 = () => Math.floor(Math.random() * 12) + 1;
 
 // Until #5 (storage, confirmed „Neue Partie“), reloading the page starts a new game.
-let state = newGame({}, rollD12);
+// No game yet while the Einstellungen show: their button creates it.
+let state = null;
+
+/** The Einstellungen screen, before a game exists: not a step of the Spiellogik. */
+const SETTINGS_VIEW = { text: 'Neue Partie', button: 'Aufgaben auswürfeln' };
+
+/** The settings for newGame, read from the switches. */
+const chosenSettings = () => ({ resources: el('setting-resources').checked });
 
 /** Per note: the second line of the Statuszeile, and whether it is a highlighted reminder. */
 const STATUS_NOTES = {
@@ -55,7 +62,12 @@ const el = (id) => document.getElementById(id);
 /** Per area of an Aufgabe: its name and what it asks for, in our own words. */
 const TASK_VIEWS = {
   victoryPoints: { name: 'Siegpunktaufgabe', text: (task) => `mindestens ${task.points} Siegpunkte am Spielende` },
+  resources: { name: 'Ressourcen', text: (task) => `am Spielende ${task.goods} besitzen` },
 };
+
+/** The roll, and for an even roll under the Grundspiel-Regel the entry it counts as. */
+const rollText = (task) =>
+  task.entry !== undefined && task.entry !== task.roll ? `Wurf ${task.roll}, gilt als ${task.entry}` : `Wurf ${task.roll}`;
 
 /** Fills a list with Aufgaben: name, meaning and the roll it came from. */
 function renderTasks(list, gameTasks) {
@@ -69,7 +81,7 @@ function renderTasks(list, gameTasks) {
       text.textContent = view.text(task);
       const roll = document.createElement('span');
       roll.className = 'task-roll';
-      roll.textContent = `Wurf ${task.roll}`;
+      roll.textContent = rollText(task);
       item.append(name, text, roll);
       return item;
     }),
@@ -124,9 +136,29 @@ function render() {
   renderBoard();
 }
 
+/** The Einstellungen: only the switches and the button that rolls the Aufgaben. */
+function renderSettings() {
+  el('round').textContent = '';
+  el('step').textContent = SETTINGS_VIEW.text;
+  el('status-note').textContent = '';
+  el('status-note').removeAttribute('data-reminder');
+  el('next').hidden = false;
+  el('next').textContent = SETTINGS_VIEW.button;
+  el('show-tasks').hidden = true;
+  el('overview').hidden = true;
+  el('placement').hidden = true;
+}
+
+function renderScreen() {
+  el('settings').hidden = state !== null;
+  if (state === null) renderSettings();
+  else render();
+}
+
 el('next').addEventListener('click', () => {
-  state = applyAction(state, { type: nextAction(state) }, rollD12);
-  render();
+  state =
+    state === null ? newGame(chosenSettings(), rollD12) : applyAction(state, { type: nextAction(state) }, rollD12);
+  renderScreen();
 });
 
 el('show-tasks').addEventListener('click', () => {
@@ -134,4 +166,4 @@ el('show-tasks').addEventListener('click', () => {
   el('tasks-dialog').showModal();
 });
 
-render();
+renderScreen();

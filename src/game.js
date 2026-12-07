@@ -7,23 +7,31 @@ import {
   edgeCardForRoll,
   nextEdgeCardAfterRoll,
   raidCorner,
+  resourcesForRoll,
   ringCell,
   robberCard,
   victoryPointsForRoll,
-} from './rules.js?v=202612062010';
+} from './rules.js?v=202612071143';
 
 /**
- * A new game: the start player first, then the Aufgaben (for now only the
- * Siegpunktaufgabe, which is always part of the game). It opens with the
+ * A new game: the start player first, then the Aufgaben in fixed order: the
+ * Siegpunktaufgabe, which is always part of the game, then one per area switched
+ * on in the settings ({ resources: true }). Rolls for further areas go after
+ * these, so fixed dice of existing tests stay valid. The game opens with the
  * Übersicht; nobody places, and Andy does not roll, before „startGame“.
  */
 export function newGame(settings, die) {
   const startPlayer = die() % 2 === 0 ? 'micha' : 'andy';
   const victoryRoll = die();
+  const gameTasks = [{ area: 'victoryPoints', roll: victoryRoll, points: victoryPointsForRoll(victoryRoll) }];
+  if (settings.resources) {
+    const roll = die();
+    gameTasks.push({ area: 'resources', roll, ...resourcesForRoll(roll) });
+  }
   const game = {
     settings: { ...settings },
     startPlayer,
-    tasks: [{ area: 'victoryPoints', roll: victoryRoll, points: victoryPointsForRoll(victoryRoll) }],
+    tasks: gameTasks,
     overviewDue: true,
     round: 1,
     raidDue: false,
