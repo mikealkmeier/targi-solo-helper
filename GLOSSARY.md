@@ -58,6 +58,10 @@ _Avoid_: Raster, Grid, Karte
 Das Schachtelcover des Spiels, das beim Öffnen der Seite kurz die ganze App bedeckt; es verschwindet nach zwei Sekunden oder per Tipp, und dieser Tipp bewirkt sonst nichts.
 _Avoid_: Cover, Splash, Startbildschirm
 
+**Einstellungen**:
+Der Bildschirm vor einer neuen Partie, nach dem **Titelbild**: Schalter für die wählbaren Bereiche, die **Siegpunktaufgabe** als immer dabei. Sein Weiter-Knopf „Aufgaben auswürfeln“ erzeugt die Partie; die Einstellungen selbst sind noch kein Schritt der Partie.
+_Avoid_: Optionen, Setup, Konfiguration
+
 **Übersicht**:
 Der erste Schritt einer neuen Partie, vor Runde 1: zeigt die **Aufgaben** und den Startspieler, damit Micha das Brett vorbereitet. Erst ihr Tipp startet Runde 1.
 _Avoid_: Startbildschirm, Setup

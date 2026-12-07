@@ -1,5 +1,10 @@
 // Tables of the Solo-Regel, paraphrased in our own words (see docs/spec.md).
 
+/** Rejects anything a twelve-sided die cannot roll. */
+function assertW12(roll) {
+  if (!Number.isInteger(roll) || roll < 1 || roll > 12) throw new RangeError(`Invalid W12 roll: ${roll}`);
+}
+
 /** Einsetzwurf (W12) → Randkarte where Andy places a Targi figure. Index = roll − 1. */
 const EDGE_CARDS = [
   { number: 2, name: 'Adliger' },
@@ -37,8 +42,28 @@ export function nextEdgeCardAfterRoll(roll) {
  * falls: 1–10 → 30–39 (roll + 29), 11 and 12 → 40.
  */
 export function victoryPointsForRoll(roll) {
-  if (!Number.isInteger(roll) || roll < 1 || roll > 12) throw new RangeError(`Invalid W12 roll: ${roll}`);
+  assertW12(roll);
   return Math.min(roll + 29, 40);
+}
+
+/** Ressourcen: effective entry (odd roll) → what Micha must own at game end. */
+const RESOURCES = {
+  1: '2 Datteln',
+  3: '2 Salz',
+  5: '2 Pfeffer',
+  7: '1 Gold',
+  9: '1 Gold und 1 beliebige Ware',
+  11: '3 beliebige Waren',
+};
+
+/**
+ * Ressourcenaufgabe (W12) → effective entry and the goods to own at game end.
+ * Grundspiel-Regel: an even roll counts as the next lower odd one.
+ */
+export function resourcesForRoll(roll) {
+  assertW12(roll);
+  const entry = roll % 2 === 0 ? roll - 1 : roll;
+  return { entry, goods: RESOURCES[entry] };
 }
 
 /**
