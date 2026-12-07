@@ -14,6 +14,10 @@ _Avoid_: Solo-Modus, Solo-Anleitung
 Der imaginäre Gegenspieler der **Solo-Regel**; er setzt Targi-Figuren nur, um **Randkarten** zu blockieren, und sammelt weder Waren noch Stammeskarten.
 _Avoid_: Andi, Solo-Agent, Bot, Solo-Gegner
 
+**Spielart**:
+Die Wahl vor einer neuen Partie, wie viel die App übernimmt: bei „Mit Andy“ führt sie durch die Runden und würfelt **Andys** **Einsetzwürfe**, bei „Nur Aufgaben“ würfelt sie nur die **Aufgaben** aus, und Micha würfelt Andy selbst am Brett. Eine laufende Partie behält ihre Spielart.
+_Avoid_: Modus, Solo-Modus, Variante
+
 **Randkarte**:
 Eine der zwölf Karten am Rand des Spielfelds ohne die vier Ecken (1, 5, 9, 13); auf sie setzen Micha und **Andy** ihre Targi-Figuren.
 _Avoid_: Feld, Aktionskarte
