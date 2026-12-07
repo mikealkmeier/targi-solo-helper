@@ -11,7 +11,7 @@ import {
   ringCell,
   robberCard,
   victoryPointsForRoll,
-} from './rules.js?v=202612071143';
+} from './rules.js?v=202612071145';
 
 /**
  * A new game: the start player first, then the Aufgaben in fixed order: the
