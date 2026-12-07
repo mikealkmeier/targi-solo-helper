@@ -58,7 +58,7 @@ const el = (id) => document.getElementById(id);
 /** The settings for newGame, read from the switches. */
 const chosenSettings = () => ({
   resources: el('setting-resources').checked,
-  robberDisplay: el('setting-robber-display').checked,
+  robberTableau: el('setting-robber-tableau').checked,
 });
 
 const rollAsFalls = (task) => `Wurf ${task.roll}`;
@@ -75,7 +75,7 @@ const TASK_VIEWS = {
     roll: rollAsFalls,
   },
   resources: { name: 'Ressourcen', text: (task) => `am Spielende ${task.goods} besitzen`, roll: rollWithEntry },
-  robberDisplay: { name: 'Räuber/Auslage', text: (task) => task.condition, roll: rollAsFalls },
+  robberTableau: { name: 'Räuber/Auslage', text: (task) => task.condition, roll: rollAsFalls },
 };
 
 /** Fills a list with Aufgaben: name, meaning and the roll it came from. */

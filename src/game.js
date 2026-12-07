@@ -9,7 +9,7 @@ import {
   raidCorner,
   resourcesForRoll,
   ringCell,
-  robberDisplayForRoll,
+  robberTableauForRoll,
   robberCard,
   victoryPointsForRoll,
 } from './rules.js?v=202612071154';
@@ -17,7 +17,7 @@ import {
 /**
  * A new game: the start player first, then the Aufgaben in fixed order: the
  * Siegpunktaufgabe, which is always part of the game, then one per area switched
- * on in the settings ({ resources: true, robberDisplay: true }), in that order.
+ * on in the settings ({ resources: true, robberTableau: true }), in that order.
  * A missing setting counts as off. Rolls for further areas go after
  * these, so fixed dice of existing tests stay valid. The game opens with the
  * Übersicht; nobody places, and Andy does not roll, before „startGame“.
@@ -30,9 +30,9 @@ export function newGame(settings, die) {
     const roll = die();
     gameTasks.push({ area: 'resources', roll, ...resourcesForRoll(roll) });
   }
-  if (settings.robberDisplay) {
+  if (settings.robberTableau) {
     const roll = die();
-    gameTasks.push({ area: 'robberDisplay', roll, ...robberDisplayForRoll(roll) });
+    gameTasks.push({ area: 'robberTableau', roll, ...robberTableauForRoll(roll) });
   }
   const game = {
     settings: { ...settings },
