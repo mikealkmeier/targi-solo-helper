@@ -11,8 +11,9 @@ describe('Hindernis in der Liste der Aufgaben', () => {
   const line = rule('.tasks .hindrance::before');
   const name = rule('.tasks .hindrance strong');
 
-  it('steht mit mehr Abstand als zwischen den Aufgaben', () => {
-    expect(entry['margin-top']).toBe('0.75rem');
+  // The margin adds to the list's gap, so the space above is twice that between Aufgaben.
+  it('der Abstand darüber ist doppelt so groß wie zwischen den Aufgaben', () => {
+    expect(entry['margin-top']).toBe(rule('.tasks').gap);
   });
 
   it('eine Trennlinie in Akzentfarbe steht mitten im Abstand darüber', () => {

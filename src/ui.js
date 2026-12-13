@@ -13,8 +13,8 @@ import {
   startingGoods,
   statusNote,
   tasks,
-} from './game.js?v=202612131954';
-import { showTitleImage } from './title-image.js?v=202612131954';
+} from './game.js?v=202612131955';
+import { showTitleImage } from './title-image.js?v=202612131955';
 
 // First of all, so that an error further down can never leave the app covered.
 showTitleImage(document.getElementById('title-image'));
@@ -107,7 +107,7 @@ function listEntry(nameText, rollText, meaning) {
  * Fills a list with the game's Aufgaben, then its Hindernis, if any, as the last
  * entry, set apart from them: a hardship, not a condition at game end (#37).
  */
-function renderTasks(list, game) {
+function renderTaskList(list, game) {
   const entries = tasks(game).map((task) => {
     const view = TASK_VIEWS[task.area];
     return listEntry(view.name, view.roll(task), view.text(task));
@@ -167,7 +167,7 @@ function render() {
   el('settings').hidden = !settings;
   // In the Übersicht the Aufgaben show in place of the Brettplan, so the button to show them is not needed.
   el('overview').hidden = !overview;
-  if (overview) renderTasks(el('overview-tasks'), state);
+  if (overview) renderTaskList(el('overview-tasks'), state);
   el('show-tasks').hidden = settings || overview;
   el('placement').hidden = settings || over || overview;
   if (settings) return;
@@ -186,7 +186,7 @@ el('next').addEventListener('click', () => {
 el('starting-goods').textContent = startingGoods.map(({ count, name }) => `${count} ${name}`).join(' · ');
 
 el('show-tasks').addEventListener('click', () => {
-  renderTasks(el('dialog-tasks'), state);
+  renderTaskList(el('dialog-tasks'), state);
   el('tasks-dialog').showModal();
 });
 

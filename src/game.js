@@ -14,10 +14,10 @@ import {
   robberCard,
   rowsForRoll,
   victoryPointsForRoll,
-} from './rules.js?v=202612131954';
+} from './rules.js?v=202612131955';
 
 // The Einstellungen show Michas Startwaren before a game exists; they are no part of its state.
-export { startingGoods } from './rules.js?v=202612131954';
+export { startingGoods } from './rules.js?v=202612131955';
 
 /**
  * The areas Micha can switch on, in the fixed order their Aufgaben are rolled,

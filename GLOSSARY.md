@@ -57,7 +57,7 @@ _Avoid_: Spielziel, Ziel
 Die Pflicht-**Aufgabe**: die erwürfelte Mindestzahl an Siegpunkten am Spielende.
 
 **Hindernis**:
-Eine vor der Partie erwürfelte Erschwernis, die während der ganzen Partie gilt, aber am Ende nicht erfüllt werden muss; höchstens eines pro Partie. Im Code `hindrance`, getrennt von den **Aufgaben** (#37).
+Eine vor der Partie erwürfelte Erschwernis, die während der ganzen Partie gilt, aber am Ende nicht erfüllt werden muss; höchstens eines pro Partie. Im Code `hindrance`, getrennt von den **Aufgaben** (#37); die Erschwernis selbst heißt dort `effect`.
 _Avoid_: Hürde, Aufgabe
 
 ### Anzeige
