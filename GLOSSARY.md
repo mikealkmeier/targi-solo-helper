@@ -39,6 +39,10 @@ _Avoid_: Display, Tableau (in Texten der Oberfläche)
 Eine waagrechte Reihe von vier Stammeskarten in der **Auslage**, mit gleichen oder mit unterschiedlichen Karten. Im Code `row`.
 _Avoid_: Zeile, Linie
 
+**Startwaren**:
+Was Micha zu Beginn der Partie vor sich legt: Waren, Gold und Siegpunkte. Das **Hindernis** kann sie wegnehmen. Im Code `startingGoods`.
+_Avoid_: Startressourcen, Ressourcen (so heißt ein Bereich der **Aufgaben**)
+
 ### Würfeln
 
 **Einsetzwurf**:
@@ -67,7 +71,7 @@ Das Schachtelcover des Spiels, das beim Öffnen der Seite kurz die ganze App bed
 _Avoid_: Cover, Splash, Startbildschirm
 
 **Einstellungen**:
-Der Bildschirm vor einer neuen Partie, nach dem **Titelbild**: Schalter für die wählbaren Bereiche, die **Siegpunktaufgabe** als immer dabei. Sein Weiter-Knopf „Aufgaben auswürfeln“ erzeugt die Partie; die Einstellungen selbst sind noch kein Schritt der Partie.
+Der Bildschirm vor einer neuen Partie, nach dem **Titelbild**: Schalter für die wählbaren Bereiche, die **Siegpunktaufgabe** als immer dabei, darunter Michas **Startwaren**. Sein Weiter-Knopf „Aufgaben auswürfeln“ erzeugt die Partie; die Einstellungen selbst sind noch kein Schritt der Partie.
 _Avoid_: Optionen, Setup, Konfiguration
 
 **Übersicht**:
