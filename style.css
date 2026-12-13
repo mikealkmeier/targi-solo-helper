@@ -237,11 +237,14 @@ button.secondary {
   touch-action: manipulation;
 }
 
-/* The Übersicht before round 1 fills the space the Brettplan takes later. */
+/* The Übersicht before round 1 fills the space the Brettplan takes later, and never
+   more (#65): without min-height: 0 it grew with its Aufgaben and pushed the
+   Weiter-Knopf down. The list shrinks into it and scrolls; centred while it fits. */
 .overview {
   flex: 1;
+  min-height: 0;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: center;
 }
 
@@ -297,18 +300,36 @@ button.secondary {
   font-size: 1.125rem;
 }
 
-/* One Aufgabe per entry: name, meaning, and the roll it came from. */
+/* One Aufgabe per entry: name, meaning, and the roll it came from. In the Übersicht
+   and in the dialog the list shrinks to its place and scrolls in itself (#65).
+   The hint that it goes on (the spec's Verlauf): a shadow at the bottom (and top)
+   edge, fixed to the box, hidden by sand covers that scroll with the content. So
+   it shows only while entries are hidden there; a list that fits shows none, and
+   no scrollbar. The covers assume the list sits on --sand, as in both places. */
 .tasks {
   width: 100%;
+  min-height: 0;
   margin: 0;
   padding: 0;
   list-style: none;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background:
+    linear-gradient(var(--sand) 30%, transparent) top,
+    linear-gradient(transparent, var(--sand) 70%) bottom,
+    radial-gradient(farthest-side at 50% 0, rgb(43 26 16 / 0.35), transparent) top,
+    radial-gradient(farthest-side at 50% 100%, rgb(43 26 16 / 0.35), transparent) bottom;
+  background-repeat: no-repeat;
+  background-size: 100% 2.5rem, 100% 2.5rem, 100% 1rem, 100% 1rem;
+  background-attachment: local, local, scroll, scroll;
 }
 
+/* Entries keep their height; the list scrolls instead of squeezing them. */
 .tasks li {
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   gap: 0.125rem;
@@ -332,14 +353,26 @@ button.secondary {
   color: var(--ink);
 }
 
+/* Never higher than the window; heading and „Schließen“ stay, only the list scrolls
+   (#65). Only while open: display on .tasks-dialog would show a closed dialog. */
+.tasks-dialog[open] {
+  max-height: calc(100dvh - 2rem);
+  display: flex;
+  flex-direction: column;
+}
+
 .tasks-dialog::backdrop { background: rgb(43 26 16 / 0.5); }
 
 .tasks-dialog h2 {
+  flex-shrink: 0;
   margin: 0 0 1rem;
   font-size: 1.25rem;
 }
 
-.tasks-dialog form { margin-top: 1.25rem; }
+.tasks-dialog form {
+  flex-shrink: 0;
+  margin-top: 1.25rem;
+}
 
 /* Titelbild (#52): covers the whole window, above the app, for a moment after loading. */
 .title-image {
