@@ -7,18 +7,18 @@ function assertW12(roll) {
 
 /** Einsetzwurf (W12) → Randkarte where Andy places a Targi figure. Index = roll − 1. */
 const EDGE_CARDS = [
-  { number: 2, name: 'Adliger' },
-  { number: 3, name: 'Datteln' },
-  { number: 4, name: 'Salz' },
-  { number: 6, name: 'Händler' },
-  { number: 7, name: 'Pfeffer' },
-  { number: 8, name: 'Datteln' },
-  { number: 10, name: 'Fata Morgana' },
-  { number: 11, name: 'Silberschmied' },
-  { number: 12, name: 'Pfeffer' },
-  { number: 14, name: 'Karawane' },
-  { number: 15, name: 'Stammeserweiterung' },
-  { number: 16, name: 'Salz' },
+  { number: 1, name: 'Adliger' },
+  { number: 2, name: 'Datteln' },
+  { number: 3, name: 'Salz' },
+  { number: 5, name: 'Händler' },
+  { number: 6, name: 'Pfeffer' },
+  { number: 7, name: 'Datteln' },
+  { number: 9, name: 'Fata Morgana' },
+  { number: 10, name: 'Silberschmied' },
+  { number: 11, name: 'Pfeffer' },
+  { number: 13, name: 'Karawane' },
+  { number: 14, name: 'Stammeserweiterung' },
+  { number: 15, name: 'Salz' },
 ];
 
 export function edgeCardForRoll(roll) {
@@ -30,7 +30,7 @@ export function edgeCardForRoll(roll) {
 /**
  * The next Randkarte clockwise after the one this roll points to. The table runs
  * clockwise over the Randkarten only, so that is the next roll's card, skipping
- * the corners; after roll 12 (card 16) comes roll 1 (card 2).
+ * the corners; after roll 12 (card 15) comes roll 1 (card 1).
  */
 export function nextEdgeCardAfterRoll(roll) {
   edgeCardForRoll(roll); // rejects an invalid roll, which the wrap-around would hide
@@ -69,14 +69,14 @@ export function resourcesForRoll(roll) {
 /**
  * Räuber/Auslage: condition at game end, one entry per two rolls (1–2 → index 0,
  * …, 11–12 → index 5). The Räuber entries count him at game end; the fourth
- * Überfall takes him past card 16 (docs/spec.md, Further Notes).
+ * Überfall takes him past card 15 (docs/spec.md, Further Notes).
  */
 const ROBBER_TABLEAU = [
   'Partie endet spätestens in Runde 9 (Räuber höchstens auf der letzten Überfallkarte)',
   'am Spielende mindestens 10 Stammeskarten ausgelegt',
-  'Partie endet mit der 12. Stammeskarte spätestens in Runde 12, nicht durch den vierten Überfall (Räuber höchstens auf Salz (Karte 16))',
+  'Partie endet mit der 12. Stammeskarte spätestens in Runde 12, nicht durch den vierten Überfall (Räuber höchstens auf Salz (Karte 15))',
   'am Spielende mindestens 11 Stammeskarten ausgelegt',
-  'Partie endet spätestens in Runde 11 (Räuber höchstens auf Stammeserweiterung (Karte 15))',
+  'Partie endet spätestens in Runde 11 (Räuber höchstens auf Stammeserweiterung (Karte 14))',
   'am Spielende mindestens 12 Stammeskarten ausgelegt',
 ];
 
@@ -99,35 +99,37 @@ export const startingGoods = [
 ];
 
 /**
- * Kartenring → Brettplan cell in a 5×5 grid (row, col from 0). Card 1 top left,
- * clockwise; the corners 1, 5, 9 and 13 sit on the grid corners. Index = card − 1.
+ * Kartenring → Brettplan cell in a 5×5 grid (row, col from 0). The numbers are
+ * those printed on the board's cards (#70): corner 16 top left, card 1 to its
+ * right, clockwise; the corners 4, 8, 12 and 16 sit on the grid corners.
+ * Index = card − 1.
  */
 const RING_CELLS = [
-  [0, 0], [0, 1], [0, 2], [0, 3],
-  [0, 4], [1, 4], [2, 4], [3, 4],
-  [4, 4], [4, 3], [4, 2], [4, 1],
-  [4, 0], [3, 0], [2, 0], [1, 0],
+  [0, 1], [0, 2], [0, 3], [0, 4],
+  [1, 4], [2, 4], [3, 4], [4, 4],
+  [4, 3], [4, 2], [4, 1], [4, 0],
+  [3, 0], [2, 0], [1, 0], [0, 0],
 ];
 
 /** Number of cards in the Kartenring. */
 export const CARD_COUNT = RING_CELLS.length;
 
 /** The corners of the Kartenring; the other twelve are the Randkarten. */
-export const CORNER_CARDS = [1, 5, 9, 13];
+export const CORNER_CARDS = [4, 8, 12, 16];
 
 /**
  * The Räuber's card while placing in round r. He moves one card per round from
- * card 2 in round 1; a corner triggers an Überfall and he moves straight on, so
- * he skips one card every three rounds: r + 1 + ⌊(r − 1) / 3⌋. Valid for rounds
+ * card 1 in round 1; a corner triggers an Überfall and he moves straight on, so
+ * he skips one card every three rounds: r + ⌊(r − 1) / 3⌋. Valid for rounds
  * 1 to LAST_ROUND (12); the fourth Überfall ends the game before round 13.
  */
-export const robberCard = (round) => round + 1 + Math.floor((round - 1) / 3);
+export const robberCard = (round) => round + Math.floor((round - 1) / 3);
 
 /**
  * Überfälle: the round at whose start the Räuber reaches a corner → that corner.
  * The fourth, at the start of round 13, ends the game.
  */
-const RAID_CORNERS = { 4: 5, 7: 9, 10: 13, 13: 1 };
+const RAID_CORNERS = { 4: 4, 7: 8, 10: 12, 13: 16 };
 
 /** The corner of the Überfall at the start of the given round, or null if there is none. */
 export const raidCorner = (round) => RAID_CORNERS[round] ?? null;

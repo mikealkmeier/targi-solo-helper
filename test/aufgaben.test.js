@@ -87,9 +87,9 @@ describe('Aufgabe Räuber/Auslage', () => {
   const BY_ROUND_9 = 'Partie endet spätestens in Runde 9 (Räuber höchstens auf der letzten Überfallkarte)';
   const TEN_CARDS = 'am Spielende mindestens 10 Stammeskarten ausgelegt';
   const TWELFTH_CARD =
-    'Partie endet mit der 12. Stammeskarte spätestens in Runde 12, nicht durch den vierten Überfall (Räuber höchstens auf Salz (Karte 16))';
+    'Partie endet mit der 12. Stammeskarte spätestens in Runde 12, nicht durch den vierten Überfall (Räuber höchstens auf Salz (Karte 15))';
   const ELEVEN_CARDS = 'am Spielende mindestens 11 Stammeskarten ausgelegt';
-  const BY_ROUND_11 = 'Partie endet spätestens in Runde 11 (Räuber höchstens auf Stammeserweiterung (Karte 15))';
+  const BY_ROUND_11 = 'Partie endet spätestens in Runde 11 (Räuber höchstens auf Stammeserweiterung (Karte 14))';
   const TWELVE_CARDS = 'am Spielende mindestens 12 Stammeskarten ausgelegt';
   it.each([
     [1, BY_ROUND_9],
@@ -169,7 +169,7 @@ describe('Übersicht vor Runde 1', () => {
 
     expect(game.round).toBe(1);
     expect(currentStep(game)).toBe('micha');
-    expect(game.andyPlacements).toEqual([{ roll: 2, edgeCard: { number: 3, name: 'Datteln' } }]);
+    expect(game.andyPlacements).toEqual([{ roll: 2, edgeCard: { number: 2, name: 'Datteln' } }]);
   });
 
   it('Micha beginnt: der Tipp in der Übersicht startet Runde 1 ohne Würfelwurf', () => {

@@ -49,7 +49,7 @@ describe('Setzablauf', () => {
     const game = applyAction(startedGame(MICHA_STARTS), { type: 'michaPlaces' }, fixedDie(5));
 
     expect(game.michaPlaced).toBe(1);
-    expect(game.andyPlacements).toEqual([{ roll: 5, edgeCard: { number: 7, name: 'Pfeffer' } }]);
+    expect(game.andyPlacements).toEqual([{ roll: 5, edgeCard: { number: 6, name: 'Pfeffer' } }]);
     expect(currentStep(game)).toBe('micha');
   });
 
@@ -60,7 +60,7 @@ describe('Setzablauf', () => {
   it('Andy beginnt: Runde 1 beginnt mit seinem ersten Einsetzwurf', () => {
     const game = startedGame(ANDY_STARTS, 2);
 
-    expect(game.andyPlacements).toEqual([{ roll: 2, edgeCard: { number: 3, name: 'Datteln' } }]);
+    expect(game.andyPlacements).toEqual([{ roll: 2, edgeCard: { number: 2, name: 'Datteln' } }]);
     expect(currentStep(game)).toBe('micha');
   });
 
@@ -68,7 +68,7 @@ describe('Setzablauf', () => {
     const { game, taps } = playPlacements(startedGame(MICHA_STARTS), fixedDie(2, 6, 11));
 
     expect(taps).toEqual([MICHA_THEN_ANDY, MICHA_THEN_ANDY, MICHA_THEN_ANDY]);
-    expect(game.andyPlacements.map((p) => p.edgeCard.number)).toEqual([3, 8, 15]);
+    expect(game.andyPlacements.map((p) => p.edgeCard.number)).toEqual([2, 7, 14]);
     expect(currentStep(game)).toBe('roundEnd');
   });
 
@@ -77,7 +77,7 @@ describe('Setzablauf', () => {
     const { game, taps } = playPlacements(startedGame(ANDY_STARTS, 2), fixedDie(6, 11));
 
     expect(taps).toEqual([MICHA_THEN_ANDY, MICHA_THEN_ANDY, MICHA_ONLY]);
-    expect(game.andyPlacements.map((p) => p.edgeCard.number)).toEqual([3, 8, 15]);
+    expect(game.andyPlacements.map((p) => p.edgeCard.number)).toEqual([2, 7, 14]);
     expect(currentStep(game)).toBe('roundEnd');
   });
 
@@ -109,7 +109,7 @@ describe('Runden', () => {
     expect(next.round).toBe(2);
     expect(next.startPlayer).toBe('andy');
     expect(next.michaPlaced).toBe(0);
-    expect(next.andyPlacements).toEqual([{ roll: 12, edgeCard: { number: 16, name: 'Salz' } }]);
+    expect(next.andyPlacements).toEqual([{ roll: 12, edgeCard: { number: 15, name: 'Salz' } }]);
     expect(currentStep(next)).toBe('micha');
   });
 
@@ -242,7 +242,7 @@ describe('Andys Wurf in der Anzeige', () => {
 
     expect(andyRoll(game)).toEqual({
       roll: 5,
-      edgeCard: { number: 7, name: 'Pfeffer' },
+      edgeCard: { number: 6, name: 'Pfeffer' },
       nth: 2,
       of: 3,
       justRolled: true,
@@ -280,25 +280,25 @@ const afterFirstTap = (roll) =>
   applyAction(startedGame(MICHA_STARTS), { type: 'michaPlaces' }, fixedDie(roll));
 
 describe('Einsetzwurf', () => {
-  it('Wurf 5 zeigt Karte 7, Pfeffer', () => {
-    expect(afterFirstTap(5).andyPlacements).toEqual([{ roll: 5, edgeCard: { number: 7, name: 'Pfeffer' } }]);
+  it('Wurf 5 zeigt Karte 6, Pfeffer', () => {
+    expect(afterFirstTap(5).andyPlacements).toEqual([{ roll: 5, edgeCard: { number: 6, name: 'Pfeffer' } }]);
   });
 
   // Table from docs/spec.md, "Einsetzwurf → Randkarte". The table alone: on the
   // Räuber's card Andy moves on (#29, see board.test.js).
   it.each([
-    [1, 2, 'Adliger'],
-    [2, 3, 'Datteln'],
-    [3, 4, 'Salz'],
-    [4, 6, 'Händler'],
-    [5, 7, 'Pfeffer'],
-    [6, 8, 'Datteln'],
-    [7, 10, 'Fata Morgana'],
-    [8, 11, 'Silberschmied'],
-    [9, 12, 'Pfeffer'],
-    [10, 14, 'Karawane'],
-    [11, 15, 'Stammeserweiterung'],
-    [12, 16, 'Salz'],
+    [1, 1, 'Adliger'],
+    [2, 2, 'Datteln'],
+    [3, 3, 'Salz'],
+    [4, 5, 'Händler'],
+    [5, 6, 'Pfeffer'],
+    [6, 7, 'Datteln'],
+    [7, 9, 'Fata Morgana'],
+    [8, 10, 'Silberschmied'],
+    [9, 11, 'Pfeffer'],
+    [10, 13, 'Karawane'],
+    [11, 14, 'Stammeserweiterung'],
+    [12, 15, 'Salz'],
   ])('Wurf %i → Karte %i, %s', (roll, number, name) => {
     expect(edgeCardForRoll(roll)).toEqual({ number, name });
   });
@@ -307,12 +307,12 @@ describe('Einsetzwurf', () => {
     let game = startedGame(ANDY_STARTS, 2);
     game = applyAction(game, { type: 'michaPlaces' }, fixedDie(12));
 
-    expect(game.andyPlacements.map((p) => p.edgeCard.number)).toEqual([3, 16]);
+    expect(game.andyPlacements.map((p) => p.edgeCard.number)).toEqual([2, 15]);
   });
 
-  // Regression #10: rolls 10–12 pointed one card too low, roll 10 onto corner 13.
+  // Regression #10: rolls 10–12 pointed one card too low, roll 10 onto a corner (corner 12 since #70).
   it.each([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])('Wurf %i landet nicht auf einer Ecke', (roll) => {
-    expect([1, 5, 9, 13]).not.toContain(afterFirstTap(roll).andyPlacements.at(-1).edgeCard.number);
+    expect([4, 8, 12, 16]).not.toContain(afterFirstTap(roll).andyPlacements.at(-1).edgeCard.number);
   });
 
   it.each([0, 13, 2.5])('ein Würfel außerhalb 1–12 (%s) wird abgelehnt', (roll) => {

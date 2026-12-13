@@ -33,9 +33,9 @@ const BOTH_STARTERS = [
 describe('Überfall', () => {
   // Round, corner of its Überfall, the Räuber's card once it is paid.
   const RAIDS = [
-    [4, 5, 6],
-    [7, 9, 10],
-    [10, 13, 14],
+    [4, 4, 5],
+    [7, 8, 9],
+    [10, 12, 13],
   ];
   const RAIDS_BY_STARTER = RAIDS.flatMap((raid) => BOTH_STARTERS.map((starter) => [...raid, ...starter]));
 
@@ -63,13 +63,13 @@ describe('Überfall', () => {
       let game = playUntilRoundEnd(gameWithStarter(starter, round), round - 1);
       game = applyAction(game, { type: 'endRound' }, fixedDie());
 
-      // W12 5 → Karte 7, never the Räuber's card in rounds 4, 7 and 10. fixedDie fails if Micha's round rolls.
+      // W12 5 → Karte 6, never the Räuber's card in rounds 4, 7 and 10. fixedDie fails if Micha's round rolls.
       game = applyAction(game, { type: 'raidPaid' }, starter === 'andy' ? fixedDie(5) : fixedDie());
 
       expect(currentStep(game)).toBe('micha');
       expect(robberCardsOn(boardPlan(game))).toEqual([card]);
       expect(game.andyPlacements).toEqual(
-        starter === 'andy' ? [{ roll: 5, edgeCard: { number: 7, name: 'Pfeffer' } }] : [],
+        starter === 'andy' ? [{ roll: 5, edgeCard: { number: 6, name: 'Pfeffer' } }] : [],
       );
     },
   );
@@ -89,13 +89,13 @@ describe('Überfall', () => {
     expect(currentStep(game)).toBe('gameOver');
   });
 
-  it.each(BOTH_STARTERS)('%s beginnt Runde 1: nach Runde 12 kommt der letzte Überfall mit dem Räuber auf Karte 1, dann Spielende', (_, starter) => {
+  it.each(BOTH_STARTERS)('%s beginnt Runde 1: nach Runde 12 kommt der letzte Überfall mit dem Räuber auf Karte 16, dann Spielende', (_, starter) => {
     let game = playUntilRoundEnd(gameWithStarter(starter, 1), 12);
     game = applyAction(game, { type: 'endRound' }, fixedDie());
 
     expect(currentStep(game)).toBe('finalRaid');
     expect(nextAction(game)).toBe('raidPaid');
-    expect(robberCardsOn(boardPlan(game))).toEqual([1]);
+    expect(robberCardsOn(boardPlan(game))).toEqual([16]);
     expect(andyCardsOn(boardPlan(game))).toEqual([]);
 
     game = applyAction(game, { type: 'raidPaid' }, fixedDie());
