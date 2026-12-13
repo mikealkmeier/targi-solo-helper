@@ -213,7 +213,7 @@ Steht der Räuber auf der erwürfelten Karte, setzt Andy auf die nächste Randka
   - Zurück über einen Einsetzwurf liefert beim erneuten Auslösen dieselbe Zahl
   - der Zustand übersteht eine JSON-Hin-und-Rück-Umwandlung unverändert
 - **Speicher und Oberfläche** bekommen keine eigenen Unit-Tests ihres Codes. Sie enthalten keine Logik und werden im Browser von Hand geprüft. Was die Spec über das Aussehen zusagt, pinnen dagegen Tests der Stilregeln (über `test/style-rules.js`) und des festen Markups von `index.html`, bei Features wie bei Bugfixes (#43, #77), bis der echte Browsertest aus #23 sie ablöst. Ausnahme ist auch das Titelbild: sein Verschwinden nach 2 Sekunden oder per Tipp ist mit einem von Hand gesteuerten Timer getestet, und ein Test prüft, dass jedes Bild in `assets/` unter 200 KB liegt und in `assets/QUELLEN.md` eine Quelle hat.
-- **Vorbild:** keins. Das Repo hat noch keine Tests. Die ersten Tests der Spiellogik setzen den Stil.
+- **Vorbild:** die bestehenden Tests in `test/`: `game.test.js` für die Spiellogik mit festem Würfel (Hilfen in `test/helpers.js`), `aufgaben-scroll.test.js` für Stilregeln über `test/style-rules.js`.
 - **Regressionstest nach jedem Bugfix**, wie in `CLAUDE.md`. Für Fehler der Oberfläche ist ein Regressionstest erlaubt, solange es keinen Browsertest gibt (#23), z.B. eine Prüfung der Stilregel oder der Dateiverweise.
 
 ## Out of Scope
