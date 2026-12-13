@@ -13,8 +13,8 @@ import {
   startingGoods,
   statusNote,
   tasks,
-} from './game.js?v=202612131955';
-import { showTitleImage } from './title-image.js?v=202612131955';
+} from './game.js?v=202612132044';
+import { showTitleImage } from './title-image.js?v=202612132044';
 
 // First of all, so that an error further down can never leave the app covered.
 showTitleImage(document.getElementById('title-image'));
@@ -75,12 +75,12 @@ const rollWithEntry = (task) =>
 const TASK_VIEWS = {
   victoryPoints: {
     name: 'Siegpunktaufgabe',
-    text: (task) => `mindestens ${task.points} Siegpunkte am Spielende`,
+    text: (task) => `mindestens ${task.points} Siegpunkte`,
     roll: rollAsFalls,
   },
-  resources: { name: 'Ressourcen', text: (task) => `am Spielende ${task.goods} besitzen`, roll: rollWithEntry },
+  resources: { name: 'Ressourcen', text: (task) => `${task.goods} besitzen`, roll: rollWithEntry },
   robberTableau: { name: 'Räuber/Auslage', text: (task) => task.condition, roll: rollAsFalls },
-  rows: { name: 'Reihen', text: (task) => `am Spielende ${task.condition}`, roll: rollAsFalls },
+  rows: { name: 'Reihen', text: (task) => task.condition, roll: rollAsFalls },
 };
 
 /**

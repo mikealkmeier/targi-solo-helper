@@ -7,12 +7,12 @@ const gameWithHindranceRoll = (roll) => newGame({ hindrance: true }, fixedDie(MI
 
 describe('Hindernis', () => {
   // Table from docs/spec.md, "Hindernis": an even roll counts as the next lower odd one (Grundspiel-Regel).
-  const NO_STARTING_GOODS = 'ohne die üblichen Startwaren beginnen, nur mit den 4 Siegpunkten';
+  const NO_STARTING_GOODS = 'ohne Startwaren beginnen, nur mit 4 Siegpunkten';
   const SECOND_RAID_TWICE = 'den zweiten Überfall doppelt bezahlen';
-  const NOT_OPPOSITE_ROBBER = 'keine eigene Targi-Figur gegenüber dem Räuber einsetzen';
-  const FIRST_CARD_FACE_DOWN = 'die erste ausgelegte Stammeskarte verliert ihre Fähigkeit (umdrehen)';
-  const EXTRA_PER_RAID = 'bei jedem Überfall 1 Siegpunkt oder 1 Ware zusätzlich abgeben, jedes Mal frei wählbar';
-  const ROW_BONUS_LESS = 'am Spielende bringt jede Reihe mit Bonuspunkten 1 Punkt weniger';
+  const NOT_OPPOSITE_ROBBER = 'keine Targi-Figur gegenüber dem Räuber einsetzen';
+  const FIRST_CARD_FACE_DOWN = 'die erste ausgelegte Stammeskarte umdrehen, sie hat keine Fähigkeit';
+  const EXTRA_PER_RAID = 'bei jedem Überfall 1 Siegpunkt oder 1 Ware mehr abgeben';
+  const ROW_BONUS_LESS = 'jede Reihe mit Bonuspunkten bringt 1 Punkt weniger';
   it.each([
     [1, 1, NO_STARTING_GOODS],
     [2, 1, NO_STARTING_GOODS],

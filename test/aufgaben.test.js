@@ -47,7 +47,7 @@ describe('Ressourcenaufgabe', () => {
     [10, 9, '1 Gold und 1 beliebige Ware'],
     [11, 11, '3 beliebige Waren'],
     [12, 11, '3 beliebige Waren'],
-  ])('Wurf %i gilt als %i → am Spielende %s besitzen', (roll, entry, goods) => {
+  ])('Wurf %i gilt als %i → %s besitzen', (roll, entry, goods) => {
     expect(tasksWithResourcesRoll(roll)).toEqual([
       { area: 'victoryPoints', roll: 6, points: 35 },
       { area: 'resources', roll, entry, goods },
@@ -84,15 +84,15 @@ const tasksWithRobberTableauRoll = (roll) => tasks(newGame({ robberTableau: true
 
 describe('Aufgabe Räuber/Auslage', () => {
   // Table from docs/spec.md, "Räuber/Auslage", and its reading under Further Notes: the roll counts as it falls.
-  const UP_TO_LAST_RAID = 'Räuber höchstens auf der letzten Überfallkarte (Ecke 16)';
+  const UP_TO_CORNER_16 = 'Räuber höchstens auf Ecke 16';
   const TEN_CARDS = 'mindestens 10 Stammeskarten ausgelegt';
   const UP_TO_SALT = 'Räuber höchstens auf Salz (Karte 15)';
   const ELEVEN_CARDS = 'mindestens 11 Stammeskarten ausgelegt';
   const UP_TO_TRIBE_EXPANSION = 'Räuber höchstens auf Stammeserweiterung (Karte 14)';
   const TWELVE_CARDS = 'mindestens 12 Stammeskarten ausgelegt';
   it.each([
-    [1, UP_TO_LAST_RAID],
-    [2, UP_TO_LAST_RAID],
+    [1, UP_TO_CORNER_16],
+    [2, UP_TO_CORNER_16],
     [3, TEN_CARDS],
     [4, TEN_CARDS],
     [5, UP_TO_SALT],
@@ -141,12 +141,12 @@ const tasksWithRowsRoll = (roll) => tasks(newGame({ rows: true }, fixedDie(MICHA
 
 describe('Aufgabe Reihen', () => {
   // Table from docs/spec.md, "Reihen": the roll counts as it falls.
-  const ONE_DIFFERENT = 'mindestens 1 Reihe mit unterschiedlichen Karten';
-  const ONE_SAME = 'mindestens 1 Reihe mit gleichen Karten';
-  const ONE_DIFFERENT_ONE_SAME = 'mindestens 1 Reihe mit unterschiedlichen und 1 Reihe mit gleichen Karten';
-  const TWO_DIFFERENT = 'mindestens 2 Reihen mit unterschiedlichen Karten';
-  const TWO_SAME = 'mindestens 2 Reihen mit gleichen Karten';
-  const THREE_ALL_DIFFERENT_OR_ALL_SAME = '3 Reihen, alle mit unterschiedlichen oder alle mit gleichen Karten';
+  const ONE_DIFFERENT = 'mindestens 1 Reihe verschieden';
+  const ONE_SAME = 'mindestens 1 Reihe gleich';
+  const ONE_DIFFERENT_ONE_SAME = 'mindestens 1 Reihe verschieden und 1 Reihe gleich';
+  const TWO_DIFFERENT = 'mindestens 2 Reihen verschieden';
+  const TWO_SAME = 'mindestens 2 Reihen gleich';
+  const THREE_ALL_DIFFERENT_OR_ALL_SAME = '3 Reihen, alle verschieden oder alle gleich';
   it.each([
     [1, ONE_DIFFERENT],
     [2, ONE_DIFFERENT],

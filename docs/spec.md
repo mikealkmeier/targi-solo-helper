@@ -79,6 +79,7 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 ### Gestaltungsgrundsätze
 
 - **Keine doppelte Information:** Jede Information erscheint auf dem Bildschirm genau einmal. Was der Brettplan zeigt, wiederholt kein Text. Unsichtbare Beschriftungen für Screenreader zählen nicht als Anzeige.
+- **Ohne Scrollbar am iPhone 13:** Bei 390×664, Safari auf dem iPhone 13 mit Adress- und Symbolleiste, zeigt kein Bildschirm eine Scrollbar: Einstellungen, Übersicht, Rundenablauf und Aufgaben-Ansicht, auch mit der längsten möglichen Liste. Die Schalterzeilen der Einstellungen sind dafür so hoch wie die Mindest-Tippfläche. In kleineren Fenstern scrollt nur die Liste der Aufgaben in sich (#83).
 
 ### Module
 
@@ -98,7 +99,7 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 - **Startspieler:** W12, gerade Zahl → Micha beginnt. Danach wechselt der Startspieler nach jeder Runde.
 - **Titelbild:** Bei jedem Öffnen und Neuladen der Seite bedeckt das Schachtelcover die ganze App, auf der Themenfarbe, ganz und unbeschnitten. Es verschwindet nach 2 Sekunden oder beim ersten Tipp. Der Tipp bewirkt sonst nichts, trifft also auch nicht „Runde 1 starten“ darunter, und das Titelbild ändert den Zustand der Partie nicht.
 - **Einstellungen:** Vor einer neuen Partie, nach dem Titelbild, zeigt die App die Bereiche als Schalter an der Stelle des Brettplans. Die Siegpunktaufgabe steht oben als „immer dabei“, ihr Schalter ist an und nicht bedienbar. Darunter folgt je wählbarem Bereich ein Schalter, „Ressourcen“, „Räuber/Auslage“ und „Reihen“, zuletzt der Schalter „Hindernis“, alle vorgewählt an. Unter den Schaltern steht der Block „Deine Startwaren“ mit der Zeile „2 Datteln · 2 Salz · 2 Pfeffer · 1 Gold · 4 Siegpunkte“, gebaut aus der Tabelle `startingGoods`. Er ist reine Anzeige, immer da und ohne Schalter, gilt auch bei einer künftigen Spielart (#56) gleich, nennt nur Michas Startwaren und immer die üblichen, auch wenn das Hindernis sie wegnimmt; die Korrektur steht dann im Hindernis-Text der Übersicht (#62). Zeile 1 der Statuszeile lautet „Neue Partie“, Zeile 2, Rundenanzeige und der Knopf „Aufgaben“ bleiben leer bzw. ausgeblendet. Der Weiter-Knopf heißt „Aufgaben auswürfeln“; erst er erzeugt die Partie, die Einstellungen selbst sind kein Schritt der Spiellogik. Die Spiellogik würfelt zuerst den Startspieler, dann die Siegpunktaufgabe, danach je eingeschaltetem Bereich eine Aufgabe in fester Reihenfolge: Ressourcen, Räuber/Auslage, Reihen; zuletzt das Hindernis, wenn sein Schalter an ist. Das Hindernis ist keine Aufgabe und steht im Zustand für sich (#37).
-- **Übersicht vor Runde 1:** Die neue Partie beginnt mit einem eigenen Schritt. Die Rundenanzeige zeigt schon Runde 1, Zeile 1 der Statuszeile lautet „Deine Aufgaben“, Zeile 2 nennt den Startspieler von Runde 1. An der Stelle des Brettplans stehen die Aufgaben, je mit Bereich, Bedeutung in eigenen Worten und Würfelzahl. Die Würfelzahl steht klein in Klammern hinter dem Bereich, in derselben Zeile; greift die Grundspiel-Regel, steht der wirksame Eintrag dabei („Ressourcen (Wurf 6, gilt als 5)“). Die Klammer bricht nie in sich um; passt sie nicht hinter den Bereich, rutscht sie als Ganzes in die nächste Zeile (#77). Ist ein Hindernis gewürfelt, steht es als letzter Eintrag derselben Liste, gebaut wie eine Aufgabe („Hindernis (Wurf 6, gilt als 5)“, darunter die Erschwernis), aber von den Aufgaben abgesetzt: mehr Abstand mit einer Trennlinie darüber, gestrichelter Rahmen und Name in Akzentfarbe. Es ist eine Erschwernis, keine Bedingung am Spielende (#37). Passt die Liste nicht in diesen Platz, scrollt sie in sich; ein Verlauf am Rand zeigt dann an, dass sie weitergeht. Kopfleiste, Statuszeile und Weiter-Knopf bleiben stehen, Schrift und Einträge werden nicht kleiner. Passt sie, steht sie mittig, ohne Scrollbalken und ohne Verlauf (#65). Der Knopf heißt „Runde 1 starten“. Erst dieser Tipp startet das Einsetzen; beginnt Andy, wird sein erster Einsetzwurf erst mit diesem Tipp gewürfelt.
+- **Übersicht vor Runde 1:** Die neue Partie beginnt mit einem eigenen Schritt. Die Rundenanzeige zeigt schon Runde 1, Zeile 1 der Statuszeile lautet „Deine Aufgaben“, Zeile 2 nennt den Startspieler von Runde 1. An der Stelle des Brettplans stehen die Aufgaben, je mit Bereich, Bedeutung in eigenen Worten und Würfelzahl. Die Würfelzahl steht klein in Klammern hinter dem Bereich, in derselben Zeile; greift die Grundspiel-Regel, steht der wirksame Eintrag dabei („Ressourcen (Wurf 6, gilt als 5)“). Die Klammer bricht nie in sich um; passt sie nicht hinter den Bereich, rutscht sie als Ganzes in die nächste Zeile (#77). Ist ein Hindernis gewürfelt, steht es als letzter Eintrag derselben Liste, gebaut wie eine Aufgabe („Hindernis (Wurf 6, gilt als 5)“, darunter die Erschwernis), aber von den Aufgaben abgesetzt: mehr Abstand mit einer Trennlinie darüber, gestrichelter Rahmen und Name in Akzentfarbe. Es ist eine Erschwernis, keine Bedingung am Spielende (#37). Passt die Liste nicht in diesen Platz, scrollt sie in sich; ein Verlauf am Rand zeigt dann an, dass sie weitergeht. Kopfleiste, Statuszeile und Weiter-Knopf bleiben stehen, die Einträge werden dabei nicht gestaucht. Passt sie, steht sie mittig, ohne Scrollbalken und ohne Verlauf (#65). Die Einträge sind kompakt (Schrift 1rem, wenig Innenabstand, wenig Abstand dazwischen), sodass bei 390×664, Safari auf dem iPhone 13 mit Adress- und Symbolleiste, auch die längste mögliche Liste ohne Scrollbar passt: alle Bereiche an, je der längste Text. Erst in kleineren Fenstern scrollt sie in sich (#83). Der Knopf heißt „Runde 1 starten“. Erst dieser Tipp startet das Einsetzen; beginnt Andy, wird sein erster Einsetzwurf erst mit diesem Tipp gewürfelt.
 - **Aufgaben-Ansicht:** In jedem anderen Schritt blendet der Knopf „Aufgaben“ dieselbe Liste ein; „Schließen“ blendet sie aus. Beides ändert den Zustand der Partie nicht. Der Dialog wird nie höher als das Fenster: Wird es eng, scrollt die Liste darin wie in der Übersicht, Überschrift und „Schließen“ bleiben ohne Scrollen sichtbar (#65). Der Knopf steht in der Kopfleiste zwischen dem Titel „Targi“ und der Rundenanzeige, weit weg vom Weiter-Knopf, und ist kleiner als dieser. In der Übersicht ist er ausgeblendet; Titel und Rundenanzeige bleiben dabei an ihrem Platz.
 - **Setzablauf je Runde:** Startspieler zuerst, dann abwechselnd, bis Micha und Andy je 3 Targi gesetzt haben. Micha bestätigt nur sein eigenes Setzen; Andys Einsetzwürfe folgen ohne eigenen Tipp. Danach führt Micha am Brett die Aktionen aus, und die App erinnert daran, dass Andys Karten abgeworfen werden.
 - **Runden:** höchstens 12 Runden, in denen gesetzt wird. Nach Runde 12 folgt nur noch der vierte Überfall zu Beginn von Runde 13, denn der Räuber erreicht Ecke 16. Er beendet die Partie.
@@ -145,9 +146,9 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 
 Steht der Räuber auf der erwürfelten Karte, setzt Andy auf die nächste Randkarte im Uhrzeigersinn: die Karte der nächsthöheren Würfelzahl, nach Karte 15 also Karte 1. Die Ecken werden übersprungen (3 → 5, 7 → 9, 11 → 13, 15 → 1). Andys Einsetzwurf hält dann die Ausweichkarte fest, Brettplan, Mitte und Statuszeile zeigen sie; die Würfelzahl bleibt erhalten. Ob die Karte schon belegt ist, durch Micha oder durch Andys frühere Würfe der Runde, prüft die App nicht.
 
-**Siegpunktaufgabe:** W12 1–10 → 30–39 Siegpunkte (Wurf + 29). W12 11 und 12 → 40 Siegpunkte.
+**Siegpunktaufgabe:** W12 1–10 → 30–39 Siegpunkte (Wurf + 29). W12 11 und 12 → 40 Siegpunkte. Die Oberfläche zeigt „mindestens N Siegpunkte“ (#83).
 
-**Ressourcen** (gerade → nächstniedrigere ungerade):
+**Ressourcen** (gerade → nächstniedrigere ungerade; die Oberfläche hängt „besitzen“ an, etwa „2 Datteln besitzen“, #83):
 
 | W12 | Am Spielende besitzen |
 |---|---|
@@ -162,34 +163,34 @@ Steht der Räuber auf der erwürfelten Karte, setzt Andy auf die nächste Randka
 
 | W12 | Bedingung am Spielende |
 |---|---|
-| 1–2 | Räuber höchstens auf der letzten Überfallkarte (Ecke 16, vierter Überfall): Er überschreitet sie nie, die Bedingung ist also immer erfüllt |
+| 1–2 | Räuber höchstens auf Ecke 16 (Karte des vierten Überfalls): Er überschreitet sie nie, die Bedingung ist also immer erfüllt; die Oberfläche zeigt nur „Räuber höchstens auf Ecke 16“ (#83) |
 | 3–4 | mindestens 10 Stammeskarten ausgelegt |
 | 5–6 | Räuber höchstens auf Salz (Karte 15): Er steht dort in Runde 12, also Ende spätestens in Runde 12 mit der zwölften Stammeskarte; endet die Partie durch den vierten Überfall, ist die Bedingung verfehlt |
 | 7–8 | mindestens 11 Stammeskarten ausgelegt |
 | 9–10 | Räuber höchstens auf Stammeserweiterung (Karte 14): Er steht dort in Runde 11, also Ende spätestens in Runde 11 |
 | 11–12 | mindestens 12 Stammeskarten ausgelegt |
 
-**Reihen** (der Wurf gilt, wie er fällt; die Oberfläche stellt „am Spielende“ voran, #36):
+**Reihen** (der Wurf gilt, wie er fällt):
 
 | W12 | Bedingung am Spielende |
 |---|---|
-| 1–2 | mindestens 1 Reihe mit unterschiedlichen Karten |
-| 3–4 | mindestens 1 Reihe mit gleichen Karten |
-| 5–6 | mindestens 1 Reihe mit unterschiedlichen und 1 Reihe mit gleichen Karten |
-| 7–8 | mindestens 2 Reihen mit unterschiedlichen Karten |
-| 9–10 | mindestens 2 Reihen mit gleichen Karten |
-| 11–12 | 3 Reihen, alle mit unterschiedlichen oder alle mit gleichen Karten |
+| 1–2 | mindestens 1 Reihe verschieden |
+| 3–4 | mindestens 1 Reihe gleich |
+| 5–6 | mindestens 1 Reihe verschieden und 1 Reihe gleich |
+| 7–8 | mindestens 2 Reihen verschieden |
+| 9–10 | mindestens 2 Reihen gleich |
+| 11–12 | 3 Reihen, alle verschieden oder alle gleich |
 
-**Hindernis** (gerade → nächstniedrigere ungerade):
+**Hindernis** (gerade → nächstniedrigere ungerade; die Oberfläche zeigt die kurze Fassung der rechten Spalte, #83):
 
-| W12 | Erschwernis während der Partie |
-|---|---|
-| 1 (2) | Start ohne die üblichen Startwaren, nur mit den 4 Siegpunkten |
-| 3 (4) | Den zweiten Überfall doppelt bezahlen (deutsche Fassung; die Oberfläche nennt die Fassung nicht) |
-| 5 (6) | Keine eigene Targi-Figur gegenüber dem Räuber einsetzen |
-| 7 (8) | Die erste ausgelegte Stammeskarte verliert ihre Fähigkeit (umdrehen) |
-| 9 (10) | Bei jedem Überfall 1 Siegpunkt oder 1 Ware zusätzlich abgeben, jedes Mal frei wählbar |
-| 11 (12) | Am Spielende bringt jede Reihe mit Bonuspunkten 1 Punkt weniger |
+| W12 | Erschwernis während der Partie | Anzeige |
+|---|---|---|
+| 1 (2) | Start ohne die üblichen Startwaren, nur mit den 4 Siegpunkten | ohne Startwaren beginnen, nur mit 4 Siegpunkten |
+| 3 (4) | Den zweiten Überfall doppelt bezahlen (deutsche Fassung; die Oberfläche nennt die Fassung nicht) | den zweiten Überfall doppelt bezahlen |
+| 5 (6) | Keine eigene Targi-Figur gegenüber dem Räuber einsetzen | keine Targi-Figur gegenüber dem Räuber einsetzen |
+| 7 (8) | Die erste ausgelegte Stammeskarte verliert ihre Fähigkeit (umdrehen) | die erste ausgelegte Stammeskarte umdrehen, sie hat keine Fähigkeit |
+| 9 (10) | Bei jedem Überfall 1 Siegpunkt oder 1 Ware zusätzlich abgeben, jedes Mal frei wählbar | bei jedem Überfall 1 Siegpunkt oder 1 Ware mehr abgeben |
+| 11 (12) | Am Spielende bringt jede Reihe mit Bonuspunkten 1 Punkt weniger | jede Reihe mit Bonuspunkten bringt 1 Punkt weniger |
 
 ## Testing Decisions
 

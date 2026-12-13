@@ -83,7 +83,7 @@ function conditionPerTwoRolls(table, roll) {
  * ends at the latest, so it is always met (docs/spec.md, Further Notes, #69).
  */
 const ROBBER_TABLEAU = [
-  'Räuber höchstens auf der letzten Überfallkarte (Ecke 16)',
+  'Räuber höchstens auf Ecke 16',
   'mindestens 10 Stammeskarten ausgelegt',
   'Räuber höchstens auf Salz (Karte 15)',
   'mindestens 11 Stammeskarten ausgelegt',
@@ -96,12 +96,12 @@ export const robberTableauForRoll = (roll) => conditionPerTwoRolls(ROBBER_TABLEA
 
 /** Reihen: condition on the Reihen of the Auslage at game end, one entry per two rolls. */
 const ROWS = [
-  'mindestens 1 Reihe mit unterschiedlichen Karten',
-  'mindestens 1 Reihe mit gleichen Karten',
-  'mindestens 1 Reihe mit unterschiedlichen und 1 Reihe mit gleichen Karten',
-  'mindestens 2 Reihen mit unterschiedlichen Karten',
-  'mindestens 2 Reihen mit gleichen Karten',
-  '3 Reihen, alle mit unterschiedlichen oder alle mit gleichen Karten',
+  'mindestens 1 Reihe verschieden',
+  'mindestens 1 Reihe gleich',
+  'mindestens 1 Reihe verschieden und 1 Reihe gleich',
+  'mindestens 2 Reihen verschieden',
+  'mindestens 2 Reihen gleich',
+  '3 Reihen, alle verschieden oder alle gleich',
 ];
 
 /** Aufgabe Reihen (W12) → the condition at game end. The roll counts as it falls. */
@@ -112,12 +112,12 @@ export const rowsForRoll = (roll) => conditionPerTwoRolls(ROWS, roll);
  * game. Where the German and English solo rules differ, the German one counts (3: second Überfall).
  */
 const HINDRANCES = {
-  1: 'ohne die üblichen Startwaren beginnen, nur mit den 4 Siegpunkten',
+  1: 'ohne Startwaren beginnen, nur mit 4 Siegpunkten',
   3: 'den zweiten Überfall doppelt bezahlen',
-  5: 'keine eigene Targi-Figur gegenüber dem Räuber einsetzen',
-  7: 'die erste ausgelegte Stammeskarte verliert ihre Fähigkeit (umdrehen)',
-  9: 'bei jedem Überfall 1 Siegpunkt oder 1 Ware zusätzlich abgeben, jedes Mal frei wählbar',
-  11: 'am Spielende bringt jede Reihe mit Bonuspunkten 1 Punkt weniger',
+  5: 'keine Targi-Figur gegenüber dem Räuber einsetzen',
+  7: 'die erste ausgelegte Stammeskarte umdrehen, sie hat keine Fähigkeit',
+  9: 'bei jedem Überfall 1 Siegpunkt oder 1 Ware mehr abgeben',
+  11: 'jede Reihe mit Bonuspunkten bringt 1 Punkt weniger',
 };
 
 /** Hindernis (W12) → effective entry and the hardship (Grundspiel-Regel). It is no Aufgabe. */
