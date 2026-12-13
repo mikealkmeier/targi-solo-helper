@@ -17,7 +17,7 @@ describe('Liste der Aufgaben scrollt in sich', () => {
     expect(overview['min-height']).toBe('0');
   });
 
-  it('in der Übersicht wird die Liste kleiner statt länger, mittig, solange sie passt', () => {
+  it('in der Übersicht steht die Liste mittig, solange sie passt', () => {
     expect(overview.display).toBe('flex');
     expect(overview['flex-direction']).toBe('column');
     expect(overview['justify-content']).toBe('center');
@@ -26,6 +26,10 @@ describe('Liste der Aufgaben scrollt in sich', () => {
   it('die Liste scrollt, wenn sie nicht passt, sonst gibt es keinen Scrollbalken', () => {
     expect(tasks['min-height']).toBe('0');
     expect(tasks['overflow-y']).toBe('auto');
+  });
+
+  it('die Einträge werden nicht gestaucht, die Liste scrollt stattdessen', () => {
+    expect(rule('.tasks li')['flex-shrink']).toBe('0');
   });
 
   // Covers that scroll with the content hide the fixed shadows while nothing is hidden.
@@ -37,7 +41,9 @@ describe('Liste der Aufgaben scrollt in sich', () => {
   it('im Dialog scrollt nur die Liste, Überschrift und „Schließen“ bleiben stehen', () => {
     expect(openDialog.display).toBe('flex');
     expect(openDialog['flex-direction']).toBe('column');
-    expect(openDialog['max-height']).toMatch(/100dvh/);
+    expect(openDialog['max-height']).toBe('calc(100dvh - 2rem)');
+    expect(rule('.tasks-dialog h2')['flex-shrink']).toBe('0');
+    expect(rule('.tasks-dialog form')['flex-shrink']).toBe('0');
   });
 
   // display on .tasks-dialog itself would override the UA's hiding of a closed dialog.
