@@ -101,23 +101,23 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 - **Übersicht vor Runde 1:** Die neue Partie beginnt mit einem eigenen Schritt. Die Rundenanzeige zeigt schon Runde 1, Zeile 1 der Statuszeile lautet „Deine Aufgaben“, Zeile 2 nennt den Startspieler von Runde 1. An der Stelle des Brettplans stehen die Aufgaben, je mit Bereich, Bedeutung in eigenen Worten und Würfelzahl; greift die Grundspiel-Regel, steht der wirksame Eintrag dabei („Wurf 6, gilt als 5“). Der Knopf heißt „Runde 1 starten“. Erst dieser Tipp startet das Einsetzen; beginnt Andy, wird sein erster Einsetzwurf erst mit diesem Tipp gewürfelt.
 - **Aufgaben-Ansicht:** In jedem anderen Schritt blendet der Knopf „Aufgaben“ dieselbe Liste ein; „Schließen“ blendet sie aus. Beides ändert den Zustand der Partie nicht. Der Knopf steht in der Kopfleiste zwischen dem Titel „Targi“ und der Rundenanzeige, weit weg vom Weiter-Knopf, und ist kleiner als dieser. In der Übersicht ist er ausgeblendet; Titel und Rundenanzeige bleiben dabei an ihrem Platz.
 - **Setzablauf je Runde:** Startspieler zuerst, dann abwechselnd, bis Micha und Andy je 3 Targi gesetzt haben. Micha bestätigt nur sein eigenes Setzen; Andys Einsetzwürfe folgen ohne eigenen Tipp. Danach führt Micha am Brett die Aktionen aus, und die App erinnert daran, dass Andys Karten abgeworfen werden.
-- **Runden:** höchstens 12 Runden, in denen gesetzt wird. Nach Runde 12 folgt nur noch der vierte Überfall zu Beginn von Runde 13, denn der Räuber erreicht Ecke 1. Er beendet die Partie.
+- **Runden:** höchstens 12 Runden, in denen gesetzt wird. Nach Runde 12 folgt nur noch der vierte Überfall zu Beginn von Runde 13, denn der Räuber erreicht Ecke 16. Er beendet die Partie.
 - **Überfall im Rundenablauf:** Zu Beginn der Runden 4, 7 und 10 kommt vor dem Einsetzen ein eigener Schritt. Zeile 1 der Statuszeile lautet „Überfall!“, Zeile 2 nennt den Startspieler, denn gezahlt wird ab dem Startspieler. Der Knopf heißt „Überfall bezahlt“. Erst dieser Tipp startet das Einsetzen; beginnt Andy die Runde, wird sein erster Einsetzwurf erst mit diesem Tipp gewürfelt, nicht schon mit „Runde beenden“. Nach „Runde beenden“ in Runde 12 kommt derselbe Schritt mit „Letzter Überfall!“, die Rundenanzeige zeigt „Spielende“ statt einer Rundenzahl, und nach „Überfall bezahlt“ ist die Partie zu Ende. Was beim Überfall abzugeben ist, zeigt die App nicht.
-- **Kartenring:** 16 Karten, im Uhrzeigersinn nummeriert. Die Ecken sind 1, 5, 9 und 13, die übrigen zwölf sind die Randkarten.
-- **Räuber:** zieht zu Beginn jeder Runde eine Karte im Uhrzeigersinn weiter und steht in Runde 1 auf Karte 2 (Adliger). Erreicht er eine Ecke, ist am Brett ein Überfall fällig, danach zieht er sofort auf die nächste Randkarte weiter; während des Einsetzens steht er nie auf einer Ecke. In Runde r steht er also auf Karte r + 1 + ⌊(r − 1)/3⌋:
+- **Kartenring:** 16 Karten, im Uhrzeigersinn nummeriert wie auf dem Spielbrett: Jede Karte trägt ihre Nummer aufgedruckt, Karte 1 ist der Adliger (#70). Die Ecken sind 4, 8, 12 und 16, die übrigen zwölf sind die Randkarten.
+- **Räuber:** zieht zu Beginn jeder Runde eine Karte im Uhrzeigersinn weiter und steht in Runde 1 auf Karte 1 (Adliger). Erreicht er eine Ecke, ist am Brett ein Überfall fällig, danach zieht er sofort auf die nächste Randkarte weiter; während des Einsetzens steht er nie auf einer Ecke. In Runde r steht er also auf Karte r + ⌊(r − 1)/3⌋:
 
   | Runde | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
   |---|---|---|---|---|---|---|---|---|---|---|---|---|
-  | Räuber auf Karte | 2 | 3 | 4 | 6 | 7 | 8 | 10 | 11 | 12 | 14 | 15 | 16 |
+  | Räuber auf Karte | 1 | 2 | 3 | 5 | 6 | 7 | 9 | 10 | 11 | 13 | 14 | 15 |
 
-  Die Überfälle sind zu Beginn der Runden 4, 7, 10 und 13 auf den Karten 5, 9, 13 und 1. Nach den ersten drei wird die Runde normal gespielt, der vierte beendet die Partie. Die Spiellogik rechnet die Position aus der Runde aus, es gibt keine Eingabe.
+  Die Überfälle sind zu Beginn der Runden 4, 7, 10 und 13 auf den Ecken 4, 8, 12 und 16. Nach den ersten drei wird die Runde normal gespielt, der vierte beendet die Partie. Die Spiellogik rechnet die Position aus der Runde aus, es gibt keine Eingabe.
 
 ### Brettplan
 
-- 5×5-Raster: Der äußere Ring zeigt die 16 Karten, Karte 1 fest oben links, im Uhrzeigersinn. Die Ecken sind gedämpft. In der Mitte (3×3) steht groß nur der Name der Karte des aktuellen Einsetzwurfs. Vor dem ersten Wurf der Runde bleibt die Mitte leer.
+- 5×5-Raster: Der äußere Ring zeigt die 16 Karten, Ecke 16 fest oben links, rechts daneben Karte 1, weiter im Uhrzeigersinn bis Karte 15 links unter der 16. Die Ecken sind gedämpft. In der Mitte (3×3) steht groß nur der Name der Karte des aktuellen Einsetzwurfs. Vor dem ersten Wurf der Runde bleibt die Mitte leer.
 - In jeder Zelle steht nur die Kartennummer.
 - Andys Einsetzwürfe der laufenden Runde sind markiert: der aktuelle mit Akzentfarbe, fetter Nummer und dickem Rahmen, die früheren der Runde schwächer.
-- Der Räuber: Zelle in Tintenfarbe mit heller Nummer und kleinem „R“. Sie trägt nie Andys Markierung, denn Andy weicht der Räuberkarte aus (siehe Tabelle Einsetzwurf → Randkarte). Im Überfall-Schritt steht der Räuber auf der Ecke des Überfalls (5, 9, 13 bzw. 1), Einsetzwürfe sind dann keine markiert.
+- Der Räuber: Zelle in Tintenfarbe mit heller Nummer und kleinem „R“. Sie trägt nie Andys Markierung, denn Andy weicht der Räuberkarte aus (siehe Tabelle Einsetzwurf → Randkarte). Im Überfall-Schritt steht der Räuber auf der Ecke des Überfalls (4, 8, 12 bzw. 16), Einsetzwürfe sind dann keine markiert.
 - Eine einzeilige Legende unter dem Brettplan erklärt beide Markierungen.
 - Die Zuordnung Kartennummer → Zelle ist eine Tabelle der Spiellogik (`rules.js`) und wird getestet. Die Oberfläche zeichnet nur danach.
 - **Rundenbonus:** Beendet Micha die Partie mit der zwölften Stammeskarte in Runde r, gibt es 12 − r Siegpunkte. Bei Ende nach der letzten Runde gibt es keinen Bonus.
@@ -130,20 +130,20 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 
 | W12 | Randkarte |
 |---|---|
-| 1 | Karte 2, Adliger |
-| 2 | Karte 3, Datteln |
-| 3 | Karte 4, Salz |
-| 4 | Karte 6, Händler |
-| 5 | Karte 7, Pfeffer |
-| 6 | Karte 8, Datteln |
-| 7 | Karte 10, Fata Morgana |
-| 8 | Karte 11, Silberschmied |
-| 9 | Karte 12, Pfeffer |
-| 10 | Karte 14, Karawane |
-| 11 | Karte 15, Stammeserweiterung |
-| 12 | Karte 16, Salz |
+| 1 | Karte 1, Adliger |
+| 2 | Karte 2, Datteln |
+| 3 | Karte 3, Salz |
+| 4 | Karte 5, Händler |
+| 5 | Karte 6, Pfeffer |
+| 6 | Karte 7, Datteln |
+| 7 | Karte 9, Fata Morgana |
+| 8 | Karte 10, Silberschmied |
+| 9 | Karte 11, Pfeffer |
+| 10 | Karte 13, Karawane |
+| 11 | Karte 14, Stammeserweiterung |
+| 12 | Karte 15, Salz |
 
-Steht der Räuber auf der erwürfelten Karte, setzt Andy auf die nächste Randkarte im Uhrzeigersinn: die Karte der nächsthöheren Würfelzahl, nach Karte 16 also Karte 2. Die Ecken werden übersprungen (4 → 6, 8 → 10, 12 → 14, 16 → 2). Andys Einsetzwurf hält dann die Ausweichkarte fest, Brettplan, Mitte und Statuszeile zeigen sie; die Würfelzahl bleibt erhalten. Ob die Karte schon belegt ist, durch Micha oder durch Andys frühere Würfe der Runde, prüft die App nicht.
+Steht der Räuber auf der erwürfelten Karte, setzt Andy auf die nächste Randkarte im Uhrzeigersinn: die Karte der nächsthöheren Würfelzahl, nach Karte 15 also Karte 1. Die Ecken werden übersprungen (3 → 5, 7 → 9, 11 → 13, 15 → 1). Andys Einsetzwurf hält dann die Ausweichkarte fest, Brettplan, Mitte und Statuszeile zeigen sie; die Würfelzahl bleibt erhalten. Ob die Karte schon belegt ist, durch Micha oder durch Andys frühere Würfe der Runde, prüft die App nicht.
 
 **Siegpunktaufgabe:** W12 1–10 → 30–39 Siegpunkte (Wurf + 29). W12 11 und 12 → 40 Siegpunkte.
 
@@ -162,11 +162,11 @@ Steht der Räuber auf der erwürfelten Karte, setzt Andy auf die nächste Randka
 
 | W12 | Bedingung am Spielende |
 |---|---|
-| 1–2 | Räuber höchstens auf der letzten Überfallkarte (Karte 13, eine Ecke): Er erreicht sie zu Beginn von Runde 10 und überschreitet sie sofort, also Ende spätestens in Runde 9 |
+| 1–2 | Räuber höchstens auf der letzten Überfallkarte (Karte 12, eine Ecke): Er erreicht sie zu Beginn von Runde 10 und überschreitet sie sofort, also Ende spätestens in Runde 9 |
 | 3–4 | mindestens 10 Stammeskarten ausgelegt |
-| 5–6 | Räuber höchstens auf Salz (Karte 16): Er steht dort in Runde 12, also Ende spätestens in Runde 12 mit der zwölften Stammeskarte; endet die Partie durch den vierten Überfall, ist die Bedingung verfehlt |
+| 5–6 | Räuber höchstens auf Salz (Karte 15): Er steht dort in Runde 12, also Ende spätestens in Runde 12 mit der zwölften Stammeskarte; endet die Partie durch den vierten Überfall, ist die Bedingung verfehlt |
 | 7–8 | mindestens 11 Stammeskarten ausgelegt |
-| 9–10 | Räuber höchstens auf Stammeserweiterung (Karte 15): Er steht dort in Runde 11, also Ende spätestens in Runde 11 |
+| 9–10 | Räuber höchstens auf Stammeserweiterung (Karte 14): Er steht dort in Runde 11, also Ende spätestens in Runde 11 |
 | 11–12 | mindestens 12 Stammeskarten ausgelegt |
 
 **Reihen:**
@@ -204,9 +204,9 @@ Steht der Räuber auf der erwürfelten Karte, setzt Andy auf die nächste Randka
   - Setzreihenfolge für beide Startspieler, Wechsel des Startspielers nach jeder Runde
   - Ende nach Runde 12 und dem vierten Überfall
   - Überfall-Schritt genau zu Beginn der Runden 4, 7, 10 und nach Runde 12, mit dem Räuber auf der Ecke, bei beiden Startspielern; Andys erster Einsetzwurf erst nach „Überfall bezahlt“
-  - Räuberposition: jede Runde 1–12 nach der Tabelle oben, insbesondere Runde 4 → Karte 6; in keiner Runde auf einer Ecke
+  - Räuberposition: jede Runde 1–12 nach der Tabelle oben, insbesondere Runde 4 → Karte 5; in keiner Runde auf einer Ecke
   - Brettplan-Tabelle: jede der 16 Karten hat eine eigene Ringzelle, Ecken an den Ecken, keine Karte in der Mitte
-  - Andy weicht der Räuberkarte aus: Runde 1, W12 1 → Karte 3; über die Ecken 4 → 6, 8 → 10, 12 → 14, 16 → 2; die Zelle des Räubers trägt nie Andys Markierung
+  - Andy weicht der Räuberkarte aus: Runde 1, W12 1 → Karte 2; über die Ecken 3 → 5, 7 → 9, 11 → 13, 15 → 1; die Zelle des Räubers trägt nie Andys Markierung
   - Rundenbonus bei Ende mit der zwölften Stammeskarte
   - Sieg und Niederlage, auch knapp an der Siegpunktgrenze
   - das Hindernis taucht nicht in der Checkliste auf
@@ -227,8 +227,8 @@ Steht der Räuber auf der erwürfelten Karte, setzt Andy auf die nächste Randka
 
 ## Further Notes
 
-- Räuber/Auslage 1–2: Das Beiblatt zeigt den Räuber „max.“ neben einer Überfallkarte mit durchgestrichenen Symbolen. Gemeint ist die letzte Überfallkarte, Karte 13 (geklärt in der Grilling Session zu #8). Da der Räuber zu Beginn von Runde 10 auf Karte 13 kommt und sofort weiterzieht, endet die Partie dafür spätestens in Runde 9 (#27).
-- Räuber/Auslage 5–6 und 9–10 zählen den Räuber ebenso am Spielende: Beim vierten Überfall zieht er auf Ecke 1, also über Karte 16 hinaus. Bei 5–6 muss Micha die Partie deshalb selbst mit der zwölften Stammeskarte beenden; ohne diese Lesart wäre die Bedingung immer erfüllt (entschieden von Micha zu #27).
-- Der Räuber überspringt die Ecken: Eine frühere Fassung dieser Spec ließ ihn in Runde r auf Karte r + 1 stehen, also auch auf den Ecken, und die Partie zu lang laufen. Richtig sind höchstens 12 Runden, Regelquelle Grundregel, abgeglichen mit yucata.de (#27).
+- Räuber/Auslage 1–2: Das Beiblatt zeigt den Räuber „max.“ neben einer Überfallkarte mit durchgestrichenen Symbolen. Gemeint ist die letzte Überfallkarte, Karte 12 (geklärt in der Grilling Session zu #8, dort noch als Karte 13 gezählt, siehe unten). Da der Räuber zu Beginn von Runde 10 auf Karte 12 kommt und sofort weiterzieht, endet die Partie dafür spätestens in Runde 9 (#27).
+- Räuber/Auslage 5–6 und 9–10 zählen den Räuber ebenso am Spielende: Beim vierten Überfall zieht er auf Ecke 16, also über Karte 15 hinaus. Bei 5–6 muss Micha die Partie deshalb selbst mit der zwölften Stammeskarte beenden; ohne diese Lesart wäre die Bedingung immer erfüllt (entschieden von Micha zu #27).
+- Der Räuber überspringt die Ecken: Eine frühere Fassung dieser Spec ließ ihn in Runde r auf Karte r + 1 der damaligen Zählung stehen (siehe unten), also auch auf den Ecken, und die Partie zu lang laufen. Richtig sind höchstens 12 Runden, Regelquelle Grundregel, abgeglichen mit yucata.de (#27).
 - Die Solo-Regel liegt Micha als PDF vor, auf Deutsch und auf Englisch. Wo sich die Fassungen widersprechen, gilt die deutsche (Hindernis 3: zweiter Überfall).
-- Die Kartennummern folgen dem Kartenring mit den Ecken 1, 5, 9 und 13. Eine frühere Fassung dieser Spec hatte für die Würfe 10–12 die Karten 13–15; richtig sind 14–16 (geklärt in der Grilling Session zu #8).
+- Die Kartennummern sind die auf den Karten des Spielbretts aufgedruckten, die auch das Beiblatt der Solo-Regel zeigt, mit den Ecken 4, 8, 12 und 16. Bis #70 zählte die App eins höher, mit Karte 1 an der Ecke oben links (heute Ecke 16), sodass sie am Brett auf das falsche Feld verwies; entschieden von Micha (#70). In dieser alten Zählung hatte eine noch frühere Fassung dieser Spec für die Würfe 10–12 die Karten 13–15 statt 14–16, in heutiger Zählung 12–14 statt 13–15 (geklärt in der Grilling Session zu #8).

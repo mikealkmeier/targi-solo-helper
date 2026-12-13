@@ -19,14 +19,14 @@ Die Wahl vor einer neuen Partie, wie viel die App übernimmt: bei „Mit Andy“
 _Avoid_: Modus, Solo-Modus, Variante
 
 **Randkarte**:
-Eine der zwölf Karten am Rand des Spielfelds ohne die vier Ecken (1, 5, 9, 13); auf sie setzen Micha und **Andy** ihre Targi-Figuren.
+Eine der zwölf Karten am Rand des Spielfelds ohne die vier Ecken (4, 8, 12, 16); auf sie setzen Micha und **Andy** ihre Targi-Figuren.
 _Avoid_: Feld, Aktionskarte
 
 **Räuber**:
-Die Figur, die zu Beginn jeder Runde eine Karte im Uhrzeigersinn um das Spielfeld zieht, beginnend in Runde 1 auf Karte 2 (Adliger). Erreicht sie eine Ecke, folgt ein **Überfall**, und sie zieht sofort auf die nächste **Randkarte** weiter; auf einer Ecke bleibt sie nie stehen.
+Die Figur, die zu Beginn jeder Runde eine Karte im Uhrzeigersinn um das Spielfeld zieht, beginnend in Runde 1 auf Karte 1 (Adliger). Erreicht sie eine Ecke, folgt ein **Überfall**, und sie zieht sofort auf die nächste **Randkarte** weiter; auf einer Ecke bleibt sie nie stehen.
 
 **Überfall**:
-Die Abgabe, die fällig wird, wenn der **Räuber** zu Beginn einer Runde eine Ecke erreicht: viermal pro Partie, in den Runden 4, 7, 10 und 13 auf den Karten 5, 9, 13 und 1. Nach den ersten drei wird die Runde ganz normal gespielt; der vierte beendet die Partie.
+Die Abgabe, die fällig wird, wenn der **Räuber** zu Beginn einer Runde eine Ecke erreicht: viermal pro Partie, in den Runden 4, 7, 10 und 13 auf den Ecken 4, 8, 12 und 16. Nach den ersten drei wird die Runde ganz normal gespielt; der vierte beendet die Partie.
 
 **Rundenbonus**:
 Ein Siegpunkt je Runde, die noch zu spielen gewesen wäre, wenn Micha die Partie durch das Auslegen seiner zwölften Stammeskarte beendet.
@@ -63,7 +63,7 @@ _Avoid_: Hürde, Aufgabe
 ### Anzeige
 
 **Brettplan**:
-Die vereinfachte Darstellung des Kartenrings in der App: 16 Felder, Karte 1 oben links, im Uhrzeigersinn, Ecken 1, 5, 9 und 13. Markiert sind **Andys** **Einsetzwürfe** der laufenden Runde und der **Räuber**.
+Die vereinfachte Darstellung des Kartenrings in der App: 16 Felder, nummeriert wie die Karten auf dem Spielbrett: Ecke 16 oben links, rechts daneben Karte 1, im Uhrzeigersinn, Ecken 4, 8, 12 und 16. Markiert sind **Andys** **Einsetzwürfe** der laufenden Runde und der **Räuber**.
 _Avoid_: Raster, Grid, Karte
 
 **Titelbild**:

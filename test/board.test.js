@@ -23,9 +23,9 @@ const markedRobberCards = (plan) => plan.filter((cell) => cell.robber).map((cell
 const andyMarks = (plan) =>
   Object.fromEntries(plan.filter((cell) => cell.andyMark).map((cell) => [cell.card, cell.andyMark]));
 
-// Regression #27: the Räuber stood on card r + 1 and so on the corners 5, 9 and 13.
+// Regression #27: the Räuber stood on card r + 1 and so on corners (4, 8 and 12 since #70).
 describe('Räuber', () => {
-  const ROBBER_BY_ROUND = [2, 3, 4, 6, 7, 8, 10, 11, 12, 14, 15, 16];
+  const ROBBER_BY_ROUND = [1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15];
 
   it.each(ROBBER_BY_ROUND.map((card, i) => [i + 1, card]))('robberCard: Runde %i → Karte %i', (round, card) => {
     expect(robberCard(round)).toBe(card);
@@ -38,9 +38,9 @@ describe('Räuber', () => {
   });
 
   it.each([
-    [1, 2],
-    [4, 6],
-    [12, 16],
+    [1, 1],
+    [4, 5],
+    [12, 15],
   ])('Brettplan: Runde %i → Räuber auf Karte %i', (round, card) => {
     const game = gameInRound(round);
 
@@ -59,11 +59,17 @@ describe('Brettplan-Tabelle', () => {
     expect(new Set(cells).size).toBe(16);
   });
 
-  it('die Ecken 1, 5, 9 und 13 liegen auf den Rasterecken, im Uhrzeigersinn ab oben links', () => {
-    expect(ringCell(1)).toEqual({ row: 0, col: 0 });
-    expect(ringCell(5)).toEqual({ row: 0, col: 4 });
-    expect(ringCell(9)).toEqual({ row: 4, col: 4 });
-    expect(ringCell(13)).toEqual({ row: 4, col: 0 });
+  it('die Ecken 16, 4, 8 und 12 liegen auf den Rasterecken, im Uhrzeigersinn ab oben links', () => {
+    expect(ringCell(16)).toEqual({ row: 0, col: 0 });
+    expect(ringCell(4)).toEqual({ row: 0, col: 4 });
+    expect(ringCell(8)).toEqual({ row: 4, col: 4 });
+    expect(ringCell(12)).toEqual({ row: 4, col: 0 });
+  });
+
+  // #70: the cards count like the printed numbers on the board, 1 right of the corner 16.
+  it('Karte 1 liegt rechts neben Ecke 16, Karte 15 darunter', () => {
+    expect(ringCell(1)).toEqual({ row: 0, col: 1 });
+    expect(ringCell(15)).toEqual({ row: 1, col: 0 });
   });
 
   it('keine Karte liegt in der Mitte', () => {
@@ -92,35 +98,35 @@ describe('Andys Einsetzwürfe auf dem Brettplan', () => {
   });
 
   it('der aktuelle Wurf ist „current“, die früheren der Runde „earlier“', () => {
-    // Micha starts; each tap rolls for Andy: W12 2 → Karte 3, W12 7 → Karte 10
+    // Micha starts; each tap rolls for Andy: W12 2 → Karte 2, W12 7 → Karte 9
     const game = advance(gameInRound(1), 2, fixedDie(2, 7));
 
-    expect(andyMarks(boardPlan(game))).toEqual({ 3: 'earlier', 10: 'current' });
+    expect(andyMarks(boardPlan(game))).toEqual({ 2: 'earlier', 9: 'current' });
   });
 
   it('dieselbe Karte zweimal gewürfelt: die Zelle zeigt den aktuellen Wurf', () => {
     const game = advance(gameInRound(1), 2, fixedDie(5, 5));
 
-    expect(andyMarks(boardPlan(game))).toEqual({ 7: 'current' });
+    expect(andyMarks(boardPlan(game))).toEqual({ 6: 'current' });
   });
 
   // Regression #29: Andy placed on the Räuber's card, and the cell showed both marks.
   it('würfelt Andy die Räuberkarte, setzt er auf die nächste Randkarte', () => {
-    // Runde 1: Räuber auf Karte 2, W12 1 → Karte 2 → ausweichen auf Karte 3
+    // Runde 1: Räuber auf Karte 1, W12 1 → Karte 1 → ausweichen auf Karte 2
     const game = advance(gameInRound(1), 1, fixedDie(1));
     const plan = boardPlan(game);
 
-    expect(game.andyPlacements).toEqual([{ roll: 1, edgeCard: { number: 3, name: 'Datteln' } }]);
-    expect(andyMarks(plan)).toEqual({ 3: 'current' });
-    expect(cellOf(plan, 2)).toMatchObject({ andyMark: null, robber: true });
+    expect(game.andyPlacements).toEqual([{ roll: 1, edgeCard: { number: 2, name: 'Datteln' } }]);
+    expect(andyMarks(plan)).toEqual({ 2: 'current' });
+    expect(cellOf(plan, 1)).toMatchObject({ andyMark: null, robber: true });
   });
 
   // Round, Räuber's card = rolled card, roll, the next Randkarte clockwise.
   it.each([
-    [3, 4, 3, 6, 'Händler'],
-    [6, 8, 6, 10, 'Fata Morgana'],
-    [9, 12, 9, 14, 'Karawane'],
-    [12, 16, 12, 2, 'Adliger'],
+    [3, 3, 3, 5, 'Händler'],
+    [6, 7, 6, 9, 'Fata Morgana'],
+    [9, 11, 9, 13, 'Karawane'],
+    [12, 15, 12, 1, 'Adliger'],
   ])('Runde %i, Räuber auf Karte %i: W12 %i → Karte %i, %s, über die Ecke hinweg', (round, robber, roll, number, name) => {
     const game = advance(gameInRound(round), 1, fixedDie(roll));
 
@@ -128,19 +134,19 @@ describe('Andys Einsetzwürfe auf dem Brettplan', () => {
     expect(game.andyPlacements.at(-1)).toEqual({ roll, edgeCard: { number, name } });
   });
 
-  // Runde 1, Räuber auf Karte 2: W12 2–12 zeigen ihre Karte aus der Spec-Tabelle.
+  // Runde 1, Räuber auf Karte 1: W12 2–12 zeigen ihre Karte aus der Spec-Tabelle.
   it.each([
-    [2, 3],
-    [3, 4],
-    [4, 6],
-    [5, 7],
-    [6, 8],
-    [7, 10],
-    [8, 11],
-    [9, 12],
-    [10, 14],
-    [11, 15],
-    [12, 16],
+    [2, 2],
+    [3, 3],
+    [4, 5],
+    [5, 6],
+    [6, 7],
+    [7, 9],
+    [8, 10],
+    [9, 11],
+    [10, 13],
+    [11, 14],
+    [12, 15],
   ])('Würfe auf andere Karten bleiben, wie sie sind: W12 %i → Karte %i', (roll, number) => {
     const game = advance(gameInRound(1), 1, fixedDie(roll));
 
@@ -158,19 +164,27 @@ describe('Andys Einsetzwürfe auf dem Brettplan', () => {
   });
 
   it('nach dem Rundenende sind die Würfe der Vorrunde nicht mehr markiert', () => {
-    // Runde 1: W12 9 → Karte 12, dreimal; Andy beginnt Runde 2: W12 1 → Karte 2
+    // Runde 1: W12 9 → Karte 11, dreimal; Andy beginnt Runde 2: W12 1 → Karte 1
     const game = advance(gameInRound(1), 4, fixedDie(9, 9, 9, 1));
 
     expect(game.round).toBe(2);
-    expect(andyMarks(boardPlan(game))).toEqual({ 2: 'current' });
+    expect(andyMarks(boardPlan(game))).toEqual({ 1: 'current' });
   });
 });
 
 describe('Brettplan', () => {
-  it('zeigt alle 16 Karten, gedämpft sind genau die Ecken 1, 5, 9 und 13', () => {
+  it('zeigt alle 16 Karten, gedämpft sind genau die Ecken 4, 8, 12 und 16', () => {
     const plan = boardPlan(gameInRound(1));
 
     expect(plan.map((cell) => cell.card)).toEqual(ALL_CARDS);
-    expect(plan.filter((cell) => cell.corner).map((cell) => cell.card)).toEqual([1, 5, 9, 13]);
+    expect(plan.filter((cell) => cell.corner).map((cell) => cell.card)).toEqual([4, 8, 12, 16]);
+  });
+
+  it('die Zelle oben links zeigt 16, rechts daneben 1', () => {
+    const plan = boardPlan(gameInRound(1));
+    const at = (row, col) => plan.find((cell) => cell.row === row && cell.col === col).card;
+
+    expect(at(0, 0)).toBe(16);
+    expect(at(0, 1)).toBe(1);
   });
 });
