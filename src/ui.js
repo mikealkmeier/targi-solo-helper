@@ -9,10 +9,11 @@ import {
   newGame,
   nextAction,
   shownRound,
+  startingGoods,
   statusNote,
   tasks,
-} from './game.js?v=202612071154';
-import { showTitleImage } from './title-image.js?v=202612071154';
+} from './game.js?v=202612130959';
+import { showTitleImage } from './title-image.js?v=202612130959';
 
 // First of all, so that an error further down can never leave the app covered.
 showTitleImage(document.getElementById('title-image'));
@@ -156,6 +157,10 @@ el('next').addEventListener('click', () => {
     state === null ? newGame(chosenSettings(), rollD12) : applyAction(state, { type: nextAction(state) }, rollD12);
   render();
 });
+
+// Michas Startwaren never change, so the Einstellungen get their line once. On a
+// phone the line wraps; the no-break space keeps each count with its name.
+el('starting-goods').textContent = startingGoods.map(({ count, name }) => `${count} ${name}`).join(' · ');
 
 el('show-tasks').addEventListener('click', () => {
   renderTasks(el('dialog-tasks'), tasks(state));

@@ -281,6 +281,22 @@ button.secondary {
   opacity: 0.75;
 }
 
+/* Michas Startwaren below the switches (#62): only text, so no frame like a switch row. */
+.starting-goods {
+  margin-top: 0.5rem;
+  padding: 0 1rem;
+}
+
+.starting-goods h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.starting-goods p {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
 /* One Aufgabe per entry: name, meaning, and the roll it came from. */
 .tasks {
   width: 100%;
