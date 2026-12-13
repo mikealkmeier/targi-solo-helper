@@ -141,25 +141,25 @@ const tasksWithRowsRoll = (roll) => tasks(newGame({ rows: true }, fixedDie(MICHA
 
 describe('Aufgabe Reihen', () => {
   // Table from docs/spec.md, "Reihen": the roll counts as it falls.
-  const ONE_MIXED = 'mindestens 1 Reihe mit unterschiedlichen Karten';
+  const ONE_DIFFERENT = 'mindestens 1 Reihe mit unterschiedlichen Karten';
   const ONE_SAME = 'mindestens 1 Reihe mit gleichen Karten';
-  const ONE_MIXED_ONE_SAME = 'mindestens 1 Reihe mit unterschiedlichen und 1 Reihe mit gleichen Karten';
-  const TWO_MIXED = 'mindestens 2 Reihen mit unterschiedlichen Karten';
+  const ONE_DIFFERENT_ONE_SAME = 'mindestens 1 Reihe mit unterschiedlichen und 1 Reihe mit gleichen Karten';
+  const TWO_DIFFERENT = 'mindestens 2 Reihen mit unterschiedlichen Karten';
   const TWO_SAME = 'mindestens 2 Reihen mit gleichen Karten';
-  const THREE_ALIKE = '3 Reihen, alle mit unterschiedlichen oder alle mit gleichen Karten';
+  const THREE_ALL_DIFFERENT_OR_ALL_SAME = '3 Reihen, alle mit unterschiedlichen oder alle mit gleichen Karten';
   it.each([
-    [1, ONE_MIXED],
-    [2, ONE_MIXED],
+    [1, ONE_DIFFERENT],
+    [2, ONE_DIFFERENT],
     [3, ONE_SAME],
     [4, ONE_SAME],
-    [5, ONE_MIXED_ONE_SAME],
-    [6, ONE_MIXED_ONE_SAME],
-    [7, TWO_MIXED],
-    [8, TWO_MIXED],
+    [5, ONE_DIFFERENT_ONE_SAME],
+    [6, ONE_DIFFERENT_ONE_SAME],
+    [7, TWO_DIFFERENT],
+    [8, TWO_DIFFERENT],
     [9, TWO_SAME],
     [10, TWO_SAME],
-    [11, THREE_ALIKE],
-    [12, THREE_ALIKE],
+    [11, THREE_ALL_DIFFERENT_OR_ALL_SAME],
+    [12, THREE_ALL_DIFFERENT_OR_ALL_SAME],
   ])('Wurf %i → %s', (roll, condition) => {
     expect(tasksWithRowsRoll(roll)).toEqual([
       { area: 'victoryPoints', roll: 6, points: 35 },

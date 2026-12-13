@@ -7,23 +7,29 @@ import { describe, expect, it } from 'vitest';
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const settings = html.match(/<section id="settings"[\s\S]*?<\/section>/)?.[0] ?? '';
 
-/** The switches of the Einstellungen in markup order: id, label text, whether checked and disabled. */
-const switches = [...settings.matchAll(/<label class="setting">\s*<input([^>]*)>\s*<span>([^<]*)/g)].map(
-  ([, attributes, label]) => ({
-    id: attributes.match(/id="([^"]+)"/)?.[1] ?? null,
-    label: label.trim(),
-    checked: /\bchecked\b/.test(attributes),
-    disabled: /\bdisabled\b/.test(attributes),
-  }),
-);
+/**
+ * The switches of the Einstellungen in markup order: id, label text, the note
+ * behind it (null if none), whether checked and disabled.
+ */
+const switches = [
+  ...settings.matchAll(
+    /<label class="setting">\s*<input([^>]*)>\s*<span>([^<]*)(?:<span class="setting-note">([^<]*)<\/span>)?/g,
+  ),
+].map(([, attributes, label, note]) => ({
+  id: attributes.match(/id="([^"]+)"/)?.[1] ?? null,
+  label: label.trim(),
+  note: note ?? null,
+  checked: /\bchecked\b/.test(attributes),
+  disabled: /\bdisabled\b/.test(attributes),
+}));
 
 describe('Einstellungen', () => {
-  it('Siegpunktaufgabe, Ressourcen, Räuber/Auslage, Reihen: in dieser Reihenfolge, alle vorgewählt an', () => {
+  it('oben die Siegpunktaufgabe „immer dabei“, an und nicht bedienbar, darunter Ressourcen, Räuber/Auslage, Reihen, alle vorgewählt an', () => {
     expect(switches).toEqual([
-      { id: null, label: 'Siegpunktaufgabe', checked: true, disabled: true },
-      { id: 'setting-resources', label: 'Ressourcen', checked: true, disabled: false },
-      { id: 'setting-robber-tableau', label: 'Räuber/Auslage', checked: true, disabled: false },
-      { id: 'setting-rows', label: 'Reihen', checked: true, disabled: false },
+      { id: null, label: 'Siegpunktaufgabe', note: 'immer dabei', checked: true, disabled: true },
+      { id: 'setting-resources', label: 'Ressourcen', note: null, checked: true, disabled: false },
+      { id: 'setting-robber-tableau', label: 'Räuber/Auslage', note: null, checked: true, disabled: false },
+      { id: 'setting-rows', label: 'Reihen', note: null, checked: true, disabled: false },
     ]);
   });
 });
