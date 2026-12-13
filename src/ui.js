@@ -12,8 +12,8 @@ import {
   startingGoods,
   statusNote,
   tasks,
-} from './game.js?v=202612131316';
-import { showTitleImage } from './title-image.js?v=202612131316';
+} from './game.js?v=202612131712';
+import { showTitleImage } from './title-image.js?v=202612131712';
 
 // First of all, so that an error further down can never leave the app covered.
 showTitleImage(document.getElementById('title-image'));
@@ -79,20 +79,25 @@ const TASK_VIEWS = {
   robberTableau: { name: 'Räuber/Auslage', text: (task) => task.condition, roll: rollAsFalls },
 };
 
-/** Fills a list with Aufgaben: name, meaning and the roll it came from. */
+/**
+ * Fills a list with Aufgaben: name with the roll it came from in brackets on one
+ * line, „Ressourcen (Wurf 6, gilt als 5)“, then the meaning (#77).
+ */
 function renderTasks(list, gameTasks) {
   list.replaceChildren(
     ...gameTasks.map((task) => {
       const view = TASK_VIEWS[task.area];
       const item = document.createElement('li');
+      const head = document.createElement('span');
       const name = document.createElement('strong');
       name.textContent = view.name;
-      const text = document.createElement('span');
-      text.textContent = view.text(task);
       const roll = document.createElement('span');
       roll.className = 'task-roll';
-      roll.textContent = view.roll(task);
-      item.append(name, text, roll);
+      roll.textContent = `(${view.roll(task)})`;
+      head.append(name, ' ', roll);
+      const text = document.createElement('span');
+      text.textContent = view.text(task);
+      item.append(head, text);
       return item;
     }),
   );
