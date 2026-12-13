@@ -8,7 +8,7 @@ Anforderungen: [`docs/spec.md`](docs/spec.md) · Begriffe: [`GLOSSARY.md`](GLOSS
 
 ## Entwicklung
 
-Statische Seite ohne Build-Schritt. Voraussetzung: Node.js (für die Tests) und Python (für den lokalen Server).
+Statische Seite ohne Build-Schritt. Voraussetzung: Node.js (für die Tests; die Version nennt `engines.node` in `package.json`, der Test-Workflow liest sie von dort) und Python (für den lokalen Server).
 
 ```sh
 npm install      # einmalig: Vitest
