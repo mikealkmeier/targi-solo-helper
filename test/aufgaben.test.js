@@ -136,6 +136,64 @@ describe('Aufgabe Räuber/Auslage', () => {
   });
 });
 
+/** The Aufgaben of a new game with only Reihen switched on: start roll, Siegpunktaufgabe roll 6, then the given roll. */
+const tasksWithRowsRoll = (roll) => tasks(newGame({ rows: true }, fixedDie(MICHA_STARTS, 6, roll)));
+
+describe('Aufgabe Reihen', () => {
+  // Table from docs/spec.md, "Reihen": the roll counts as it falls.
+  const ONE_DIFFERENT = 'mindestens 1 Reihe mit unterschiedlichen Karten';
+  const ONE_SAME = 'mindestens 1 Reihe mit gleichen Karten';
+  const ONE_DIFFERENT_ONE_SAME = 'mindestens 1 Reihe mit unterschiedlichen und 1 Reihe mit gleichen Karten';
+  const TWO_DIFFERENT = 'mindestens 2 Reihen mit unterschiedlichen Karten';
+  const TWO_SAME = 'mindestens 2 Reihen mit gleichen Karten';
+  const THREE_ALL_DIFFERENT_OR_ALL_SAME = '3 Reihen, alle mit unterschiedlichen oder alle mit gleichen Karten';
+  it.each([
+    [1, ONE_DIFFERENT],
+    [2, ONE_DIFFERENT],
+    [3, ONE_SAME],
+    [4, ONE_SAME],
+    [5, ONE_DIFFERENT_ONE_SAME],
+    [6, ONE_DIFFERENT_ONE_SAME],
+    [7, TWO_DIFFERENT],
+    [8, TWO_DIFFERENT],
+    [9, TWO_SAME],
+    [10, TWO_SAME],
+    [11, THREE_ALL_DIFFERENT_OR_ALL_SAME],
+    [12, THREE_ALL_DIFFERENT_OR_ALL_SAME],
+  ])('Wurf %i → %s', (roll, condition) => {
+    expect(tasksWithRowsRoll(roll)).toEqual([
+      { area: 'victoryPoints', roll: 6, points: 35 },
+      { area: 'rows', roll, condition },
+    ]);
+  });
+
+  it.each([0, 13, 2.5])('ein Würfel außerhalb 1–12 (%s) wird abgelehnt', (roll) => {
+    expect(() => tasksWithRowsRoll(roll)).toThrow(RangeError);
+  });
+
+  it.each([
+    ['ausgeschaltet', { rows: false }],
+    ['nicht angegeben', {}],
+  ])('%s: keine Aufgabe Reihen und kein Wurf dafür', (_, settings) => {
+    // fixedDie fails when exhausted: a third roll would throw.
+    const game = newGame(settings, fixedDie(MICHA_STARTS, 6));
+
+    expect(tasks(game)).toEqual([{ area: 'victoryPoints', roll: 6, points: 35 }]);
+  });
+
+  it('wird nach Startspieler, Siegpunktaufgabe, Ressourcen und Räuber/Auslage gewürfelt', () => {
+    const game = newGame({ resources: true, robberTableau: true, rows: true }, fixedDie(ANDY_STARTS, 12, 4, 7, 9));
+
+    expect(game.startPlayer).toBe('andy');
+    expect(tasks(game)).toEqual([
+      { area: 'victoryPoints', roll: 12, points: 40 },
+      { area: 'resources', roll: 4, entry: 3, goods: '2 Salz' },
+      { area: 'robberTableau', roll: 7, condition: 'mindestens 11 Stammeskarten ausgelegt' },
+      { area: 'rows', roll: 9, condition: TWO_SAME },
+    ]);
+  });
+});
+
 describe('Übersicht vor Runde 1', () => {
   it.each([
     ['Micha', MICHA_STARTS, 'micha', 'michaStarts'],

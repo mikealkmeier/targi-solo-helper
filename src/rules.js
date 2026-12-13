@@ -67,8 +67,16 @@ export function resourcesForRoll(roll) {
 }
 
 /**
- * Räuber/Auslage: condition at game end, one entry per two rolls (1–2 → index 0,
- * …, 11–12 → index 5). The Räuber entries count him at game end; the fourth
+ * The condition at game end in a six-entry table read as the roll falls, one
+ * entry per two rolls (1–2 → index 0, …, 11–12 → index 5).
+ */
+function conditionPerTwoRolls(table, roll) {
+  assertW12(roll);
+  return { condition: table[Math.floor((roll - 1) / 2)] };
+}
+
+/**
+ * Räuber/Auslage: condition at game end, one entry per two rolls. The Räuber entries count him at game end; the fourth
  * Überfall takes him past card 15. 1–2 names Ecke 16 itself, where the game
  * ends at the latest, so it is always met (docs/spec.md, Further Notes, #69).
  */
@@ -82,10 +90,20 @@ const ROBBER_TABLEAU = [
 ];
 
 /** Aufgabe Räuber/Auslage (W12) → the condition at game end. The roll counts as it falls. */
-export function robberTableauForRoll(roll) {
-  assertW12(roll);
-  return { condition: ROBBER_TABLEAU[Math.floor((roll - 1) / 2)] };
-}
+export const robberTableauForRoll = (roll) => conditionPerTwoRolls(ROBBER_TABLEAU, roll);
+
+/** Reihen: condition on the Reihen of the Auslage at game end, one entry per two rolls. */
+const ROWS = [
+  'mindestens 1 Reihe mit unterschiedlichen Karten',
+  'mindestens 1 Reihe mit gleichen Karten',
+  'mindestens 1 Reihe mit unterschiedlichen und 1 Reihe mit gleichen Karten',
+  'mindestens 2 Reihen mit unterschiedlichen Karten',
+  'mindestens 2 Reihen mit gleichen Karten',
+  '3 Reihen, alle mit unterschiedlichen oder alle mit gleichen Karten',
+];
+
+/** Aufgabe Reihen (W12) → the condition at game end. The roll counts as it falls. */
+export const rowsForRoll = (roll) => conditionPerTwoRolls(ROWS, roll);
 
 /**
  * Startwaren: what Micha lays out before the game, in the order the Einstellungen

@@ -12,8 +12,8 @@ import {
   startingGoods,
   statusNote,
   tasks,
-} from './game.js?v=202612131714';
-import { showTitleImage } from './title-image.js?v=202612131714';
+} from './game.js?v=202612131931';
+import { showTitleImage } from './title-image.js?v=202612131931';
 
 // First of all, so that an error further down can never leave the app covered.
 showTitleImage(document.getElementById('title-image'));
@@ -60,6 +60,7 @@ const el = (id) => document.getElementById(id);
 const chosenSettings = () => ({
   resources: el('setting-resources').checked,
   robberTableau: el('setting-robber-tableau').checked,
+  rows: el('setting-rows').checked,
 });
 
 const rollAsFalls = (task) => `Wurf ${task.roll}`;
@@ -77,6 +78,7 @@ const TASK_VIEWS = {
   },
   resources: { name: 'Ressourcen', text: (task) => `am Spielende ${task.goods} besitzen`, roll: rollWithEntry },
   robberTableau: { name: 'Räuber/Auslage', text: (task) => task.condition, roll: rollAsFalls },
+  rows: { name: 'Reihen', text: (task) => `am Spielende ${task.condition}`, roll: rollAsFalls },
 };
 
 /**
