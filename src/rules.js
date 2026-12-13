@@ -72,11 +72,11 @@ export function resourcesForRoll(roll) {
  * Überfall takes him past card 16 (docs/spec.md, Further Notes).
  */
 const ROBBER_TABLEAU = [
-  'Partie endet spätestens in Runde 9 (Räuber höchstens auf Karte 13)',
+  'Partie endet spätestens in Runde 9 (Räuber höchstens auf der letzten Überfallkarte)',
   'am Spielende mindestens 10 Stammeskarten ausgelegt',
-  'Partie endet mit der 12. Stammeskarte spätestens in Runde 12, nicht durch den vierten Überfall (Räuber höchstens auf Karte 16)',
+  'Partie endet mit der 12. Stammeskarte spätestens in Runde 12, nicht durch den vierten Überfall (Räuber höchstens auf Salz (Karte 16))',
   'am Spielende mindestens 11 Stammeskarten ausgelegt',
-  'Partie endet spätestens in Runde 11 (Räuber höchstens auf Karte 15)',
+  'Partie endet spätestens in Runde 11 (Räuber höchstens auf Stammeserweiterung (Karte 15))',
   'am Spielende mindestens 12 Stammeskarten ausgelegt',
 ];
 
