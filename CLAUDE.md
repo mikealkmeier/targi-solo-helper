@@ -25,7 +25,7 @@ Eine Webseite (HTML/JS), die neben dem Spielbrett im Browser läuft, auch am Han
 4. Code Review. Ändert ein Fix aus dem Review CSS oder Markup, läuft der Handcheck im Browser danach noch einmal (#77: der Fix brachte `.task-title`, gemessen war nur der Stand davor)
 5. Commit / PR
 6. Aufräumen nach Michas Merge: `git pull` im Hauptverzeichnis, dann Worktree, lokalen Branch und Branch auf GitHub löschen, nach Vorschau und Michas Bestätigung (die Worktrees von #69 und #70 lagen nach dem Merge noch herum)
-7. Rückblick: was am Ablauf verbessern?
+7. Rückblick: was am Ablauf verbessern? Ändert der Rückblick eine Reihenfolge oder Stelle, die schon in Nachträgen offener Tickets steht, zieht er alle diese Tickets nach, nicht nur das nächste (#36: der Nachtrag zu #34 setzte „Hindernis“ in #37 noch unter „Ressourcen“, obwohl #35 und #36 Räuber/Auslage und Reihen dazwischen brachten)
 
 ## Konventionen
 
