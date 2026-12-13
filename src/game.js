@@ -11,31 +11,39 @@ import {
   ringCell,
   robberTableauForRoll,
   robberCard,
+  rowsForRoll,
   victoryPointsForRoll,
-} from './rules.js?v=202612131714';
+} from './rules.js?v=202612131929';
 
 // The Einstellungen show Michas Startwaren before a game exists; they are no part of its state.
-export { startingGoods } from './rules.js?v=202612131714';
+export { startingGoods } from './rules.js?v=202612131929';
+
+/**
+ * The areas Micha can switch on, in the fixed order their Aufgaben are rolled,
+ * each with its table. Further areas go at the end, so fixed dice of existing
+ * tests stay valid.
+ */
+const SWITCHABLE_AREAS = [
+  ['resources', resourcesForRoll],
+  ['robberTableau', robberTableauForRoll],
+  ['rows', rowsForRoll],
+];
 
 /**
  * A new game: the start player first, then the Aufgaben in fixed order: the
  * Siegpunktaufgabe, which is always part of the game, then one per area switched
- * on in the settings ({ resources: true, robberTableau: true }), in that order.
- * A missing setting counts as off. Rolls for further areas go after
- * these, so fixed dice of existing tests stay valid. The game opens with the
- * Übersicht; nobody places, and Andy does not roll, before „startGame“.
+ * on in the settings ({ resources: true, robberTableau: true, rows: true }), in
+ * the order of SWITCHABLE_AREAS. A missing setting counts as off. The game opens
+ * with the Übersicht; nobody places, and Andy does not roll, before „startGame“.
  */
 export function newGame(settings, die) {
   const startPlayer = die() % 2 === 0 ? 'micha' : 'andy';
   const victoryRoll = die();
   const gameTasks = [{ area: 'victoryPoints', roll: victoryRoll, points: victoryPointsForRoll(victoryRoll) }];
-  if (settings.resources) {
+  for (const [area, forRoll] of SWITCHABLE_AREAS) {
+    if (!settings[area]) continue;
     const roll = die();
-    gameTasks.push({ area: 'resources', roll, ...resourcesForRoll(roll) });
-  }
-  if (settings.robberTableau) {
-    const roll = die();
-    gameTasks.push({ area: 'robberTableau', roll, ...robberTableauForRoll(roll) });
+    gameTasks.push({ area, roll, ...forRoll(roll) });
   }
   const game = {
     settings: { ...settings },

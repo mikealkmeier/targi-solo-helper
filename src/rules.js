@@ -87,6 +87,22 @@ export function robberTableauForRoll(roll) {
   return { condition: ROBBER_TABLEAU[Math.floor((roll - 1) / 2)] };
 }
 
+/** Reihen: condition on the Reihen of the Auslage at game end, one entry per two rolls (1–2 → index 0, …). */
+const ROWS = [
+  'mindestens 1 Reihe mit unterschiedlichen Karten',
+  'mindestens 1 Reihe mit gleichen Karten',
+  'mindestens 1 Reihe mit unterschiedlichen und 1 Reihe mit gleichen Karten',
+  'mindestens 2 Reihen mit unterschiedlichen Karten',
+  'mindestens 2 Reihen mit gleichen Karten',
+  '3 Reihen, alle mit unterschiedlichen oder alle mit gleichen Karten',
+];
+
+/** Aufgabe Reihen (W12) → the condition at game end. The roll counts as it falls. */
+export function rowsForRoll(roll) {
+  assertW12(roll);
+  return { condition: ROWS[Math.floor((roll - 1) / 2)] };
+}
+
 /**
  * Startwaren: what Micha lays out before the game, in the order the Einstellungen
  * show them. Always the usual ones, even if the Hindernis takes them away (#62).
