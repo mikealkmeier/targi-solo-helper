@@ -69,7 +69,8 @@ export function resourcesForRoll(roll) {
 /**
  * Räuber/Auslage: condition at game end, one entry per two rolls (1–2 → index 0,
  * …, 11–12 → index 5). The Räuber entries count him at game end; the fourth
- * Überfall takes him past card 15 (docs/spec.md, Further Notes).
+ * Überfall takes him past card 15. 1–2 names Ecke 16 itself, where the game
+ * ends at the latest, so it is always met (docs/spec.md, Further Notes, #69).
  */
 const ROBBER_TABLEAU = [
   'Räuber höchstens auf der letzten Überfallkarte (Ecke 16)',
