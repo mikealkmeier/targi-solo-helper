@@ -84,15 +84,15 @@ const tasksWithRobberTableauRoll = (roll) => tasks(newGame({ robberTableau: true
 
 describe('Aufgabe Räuber/Auslage', () => {
   // Table from docs/spec.md, "Räuber/Auslage", and its reading under Further Notes: the roll counts as it falls.
-  const UP_TO_LAST_RAID = 'Räuber höchstens auf Ecke 16';
+  const UP_TO_CORNER_16 = 'Räuber höchstens auf Ecke 16';
   const TEN_CARDS = 'mindestens 10 Stammeskarten ausgelegt';
   const UP_TO_SALT = 'Räuber höchstens auf Salz (Karte 15)';
   const ELEVEN_CARDS = 'mindestens 11 Stammeskarten ausgelegt';
   const UP_TO_TRIBE_EXPANSION = 'Räuber höchstens auf Stammeserweiterung (Karte 14)';
   const TWELVE_CARDS = 'mindestens 12 Stammeskarten ausgelegt';
   it.each([
-    [1, UP_TO_LAST_RAID],
-    [2, UP_TO_LAST_RAID],
+    [1, UP_TO_CORNER_16],
+    [2, UP_TO_CORNER_16],
     [3, TEN_CARDS],
     [4, TEN_CARDS],
     [5, UP_TO_SALT],

@@ -334,7 +334,7 @@ button.secondary {
 /* Entries keep their height; the list scrolls instead of squeezing them. Compact
    (#83): with every area on and the longest texts the list takes thirteen lines,
    which fit at 390×664 (iPhone 13 in Safari) only with this line height, padding
-   and gap; measured 346 of 360 px. */
+   and gap (measured with #83: 346 of 360 px in Chrome). */
 .tasks li {
   flex-shrink: 0;
   display: flex;

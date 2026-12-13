@@ -15,7 +15,8 @@ describe('Aufgaben: Wurf in Klammern hinter dem Bereich', () => {
     expect(roll.display).toBeUndefined();
   });
 
-  it('der Wurf bleibt so klein und blass wie die frühere Wurfzeile', () => {
+  // Kept on purpose with #83: still smaller than the entry's 1rem, which ohne-scrollbar.test.js pins.
+  it('der Wurf bleibt so klein und blass wie die frühere Wurfzeile: 0.875rem, Deckkraft 0.75', () => {
     expect(roll['font-size']).toBe('0.875rem');
     expect(roll.opacity).toBe('0.75');
   });

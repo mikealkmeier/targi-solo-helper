@@ -181,16 +181,16 @@ Steht der Räuber auf der erwürfelten Karte, setzt Andy auf die nächste Randka
 | 9–10 | mindestens 2 Reihen gleich |
 | 11–12 | 3 Reihen, alle verschieden oder alle gleich |
 
-**Hindernis** (gerade → nächstniedrigere ungerade):
+**Hindernis** (gerade → nächstniedrigere ungerade; die Oberfläche zeigt die kurze Fassung der rechten Spalte, #83):
 
-| W12 | Erschwernis während der Partie |
-|---|---|
-| 1 (2) | ohne Startwaren beginnen, nur mit 4 Siegpunkten |
-| 3 (4) | den zweiten Überfall doppelt bezahlen (deutsche Fassung; die Oberfläche nennt die Fassung nicht) |
-| 5 (6) | keine Targi-Figur gegenüber dem Räuber einsetzen |
-| 7 (8) | die erste ausgelegte Stammeskarte umdrehen, sie hat keine Fähigkeit |
-| 9 (10) | bei jedem Überfall 1 Siegpunkt oder 1 Ware mehr abgeben |
-| 11 (12) | jede Reihe mit Bonuspunkten bringt 1 Punkt weniger |
+| W12 | Erschwernis während der Partie | Anzeige |
+|---|---|---|
+| 1 (2) | Start ohne die üblichen Startwaren, nur mit den 4 Siegpunkten | ohne Startwaren beginnen, nur mit 4 Siegpunkten |
+| 3 (4) | Den zweiten Überfall doppelt bezahlen (deutsche Fassung; die Oberfläche nennt die Fassung nicht) | den zweiten Überfall doppelt bezahlen |
+| 5 (6) | Keine eigene Targi-Figur gegenüber dem Räuber einsetzen | keine Targi-Figur gegenüber dem Räuber einsetzen |
+| 7 (8) | Die erste ausgelegte Stammeskarte verliert ihre Fähigkeit (umdrehen) | die erste ausgelegte Stammeskarte umdrehen, sie hat keine Fähigkeit |
+| 9 (10) | Bei jedem Überfall 1 Siegpunkt oder 1 Ware zusätzlich abgeben, jedes Mal frei wählbar | bei jedem Überfall 1 Siegpunkt oder 1 Ware mehr abgeben |
+| 11 (12) | Am Spielende bringt jede Reihe mit Bonuspunkten 1 Punkt weniger | jede Reihe mit Bonuspunkten bringt 1 Punkt weniger |
 
 ## Testing Decisions
 

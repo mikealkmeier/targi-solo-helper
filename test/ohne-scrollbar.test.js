@@ -6,22 +6,22 @@
 import { describe, expect, it } from 'vitest';
 import { rule } from './style-rules.js';
 
-describe('Aufgaben kompakt: die längste Liste passt bei 390×664', () => {
+describe('Aufgaben kompakt: Stilregeln, mit denen die längste Liste bei 390×664 passt', () => {
   const entry = rule('.tasks li');
 
   it('die Schrift der Einträge ist 1rem, nicht kleiner', () => {
     expect(entry['font-size']).toBe('1rem');
   });
 
-  it('enge Zeilen und weniger Innenabstand als vorher (0.75rem 1rem)', () => {
+  it('Zeilenhöhe 1.2, Innenabstand 0.375rem 0.75rem, kein Abstand zwischen Bereich und Text', () => {
     expect(entry['line-height']).toBe('1.2');
     expect(entry.padding).toBe('0.375rem 0.75rem');
     expect(entry.gap).toBe('0');
   });
 
-  it('weniger Abstand zwischen den Einträgen als vorher (0.75rem)', () => {
+  // That the list's gap is this property pins hindernis-anzeige.test.js.
+  it('Abstand zwischen den Einträgen 0.375rem', () => {
     expect(rule('.tasks')['--task-gap']).toBe('0.375rem');
-    expect(rule('.tasks').gap).toBe('var(--task-gap)');
   });
 });
 
@@ -30,7 +30,7 @@ describe('Einstellungen passen bei 390×664 ohne Scrollbar', () => {
     expect(rule('.setting')['min-height']).toBe('var(--tap-target)');
   });
 
-  it('weniger Abstand zwischen den Schalterzeilen als vorher (0.75rem)', () => {
+  it('Abstand zwischen den Schalterzeilen 0.5rem', () => {
     expect(rule('.settings').gap).toBe('0.5rem');
   });
 });
