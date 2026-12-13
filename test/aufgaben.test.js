@@ -84,12 +84,12 @@ const tasksWithRobberTableauRoll = (roll) => tasks(newGame({ robberTableau: true
 
 describe('Aufgabe Räuber/Auslage', () => {
   // Table from docs/spec.md, "Räuber/Auslage", and its reading under Further Notes: the roll counts as it falls.
-  const BY_ROUND_9 = 'Partie endet spätestens in Runde 9 (Räuber höchstens auf Karte 13)';
+  const BY_ROUND_9 = 'Partie endet spätestens in Runde 9 (Räuber höchstens auf der letzten Überfallkarte)';
   const TEN_CARDS = 'am Spielende mindestens 10 Stammeskarten ausgelegt';
   const TWELFTH_CARD =
-    'Partie endet mit der 12. Stammeskarte spätestens in Runde 12, nicht durch den vierten Überfall (Räuber höchstens auf Karte 16)';
+    'Partie endet mit der 12. Stammeskarte spätestens in Runde 12, nicht durch den vierten Überfall (Räuber höchstens auf Salz (Karte 16))';
   const ELEVEN_CARDS = 'am Spielende mindestens 11 Stammeskarten ausgelegt';
-  const BY_ROUND_11 = 'Partie endet spätestens in Runde 11 (Räuber höchstens auf Karte 15)';
+  const BY_ROUND_11 = 'Partie endet spätestens in Runde 11 (Räuber höchstens auf Stammeserweiterung (Karte 15))';
   const TWELVE_CARDS = 'am Spielende mindestens 12 Stammeskarten ausgelegt';
   it.each([
     [1, BY_ROUND_9],

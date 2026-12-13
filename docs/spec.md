@@ -162,11 +162,11 @@ Steht der Räuber auf der erwürfelten Karte, setzt Andy auf die nächste Randka
 
 | W12 | Bedingung am Spielende |
 |---|---|
-| 1–2 | Räuber höchstens auf der letzten Überfallkarte, Karte 13: Er erreicht sie zu Beginn von Runde 10 und überschreitet sie sofort, also Ende spätestens in Runde 9 |
+| 1–2 | Räuber höchstens auf der letzten Überfallkarte (Karte 13, eine Ecke): Er erreicht sie zu Beginn von Runde 10 und überschreitet sie sofort, also Ende spätestens in Runde 9 |
 | 3–4 | mindestens 10 Stammeskarten ausgelegt |
-| 5–6 | Räuber höchstens auf Karte 16 (Salz): Er steht dort in Runde 12, also Ende spätestens in Runde 12 mit der zwölften Stammeskarte; endet die Partie durch den vierten Überfall, ist die Bedingung verfehlt |
+| 5–6 | Räuber höchstens auf Salz (Karte 16): Er steht dort in Runde 12, also Ende spätestens in Runde 12 mit der zwölften Stammeskarte; endet die Partie durch den vierten Überfall, ist die Bedingung verfehlt |
 | 7–8 | mindestens 11 Stammeskarten ausgelegt |
-| 9–10 | Räuber höchstens auf Karte 15 (Stammeserweiterung): Er steht dort in Runde 11, also Ende spätestens in Runde 11 |
+| 9–10 | Räuber höchstens auf Stammeserweiterung (Karte 15): Er steht dort in Runde 11, also Ende spätestens in Runde 11 |
 | 11–12 | mindestens 12 Stammeskarten ausgelegt |
 
 **Reihen:**
