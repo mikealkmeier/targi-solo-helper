@@ -12,9 +12,4 @@ describe('Startwaren', () => {
       { count: 4, name: 'Siegpunkte' },
     ]);
   });
-
-  it('lassen sich nicht verändern', () => {
-    expect(Object.isFrozen(startingGoods)).toBe(true);
-    expect(startingGoods.every(Object.isFrozen)).toBe(true);
-  });
 });

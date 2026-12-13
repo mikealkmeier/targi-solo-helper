@@ -90,15 +90,13 @@ export function robberTableauForRoll(roll) {
  * Startwaren: what Micha lays out before the game, in the order the Einstellungen
  * show them. Always the usual ones, even if the Hindernis takes them away (#62).
  */
-export const startingGoods = Object.freeze(
-  [
-    { count: 2, name: 'Datteln' },
-    { count: 2, name: 'Salz' },
-    { count: 2, name: 'Pfeffer' },
-    { count: 1, name: 'Gold' },
-    { count: 4, name: 'Siegpunkte' },
-  ].map(Object.freeze),
-);
+export const startingGoods = [
+  { count: 2, name: 'Datteln' },
+  { count: 2, name: 'Salz' },
+  { count: 2, name: 'Pfeffer' },
+  { count: 1, name: 'Gold' },
+  { count: 4, name: 'Siegpunkte' },
+];
 
 /**
  * Kartenring → Brettplan cell in a 5×5 grid (row, col from 0). Card 1 top left,
