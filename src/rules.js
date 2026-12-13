@@ -72,12 +72,12 @@ export function resourcesForRoll(roll) {
  * Überfall takes him past card 15 (docs/spec.md, Further Notes).
  */
 const ROBBER_TABLEAU = [
-  'Partie endet spätestens in Runde 9 (Räuber höchstens auf der letzten Überfallkarte)',
-  'am Spielende mindestens 10 Stammeskarten ausgelegt',
-  'Partie endet mit der 12. Stammeskarte spätestens in Runde 12, nicht durch den vierten Überfall (Räuber höchstens auf Salz (Karte 15))',
-  'am Spielende mindestens 11 Stammeskarten ausgelegt',
-  'Partie endet spätestens in Runde 11 (Räuber höchstens auf Stammeserweiterung (Karte 14))',
-  'am Spielende mindestens 12 Stammeskarten ausgelegt',
+  'Räuber höchstens auf der letzten Überfallkarte (Ecke 16)',
+  'mindestens 10 Stammeskarten ausgelegt',
+  'Räuber höchstens auf Salz (Karte 15)',
+  'mindestens 11 Stammeskarten ausgelegt',
+  'Räuber höchstens auf Stammeserweiterung (Karte 14)',
+  'mindestens 12 Stammeskarten ausgelegt',
 ];
 
 /** Aufgabe Räuber/Auslage (W12) → the condition at game end. The roll counts as it falls. */

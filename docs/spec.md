@@ -162,7 +162,7 @@ Steht der Räuber auf der erwürfelten Karte, setzt Andy auf die nächste Randka
 
 | W12 | Bedingung am Spielende |
 |---|---|
-| 1–2 | Räuber höchstens auf der letzten Überfallkarte (Karte 12, eine Ecke): Er erreicht sie zu Beginn von Runde 10 und überschreitet sie sofort, also Ende spätestens in Runde 9 |
+| 1–2 | Räuber höchstens auf der letzten Überfallkarte (Ecke 16, vierter Überfall): Er überschreitet sie nie, die Bedingung ist also immer erfüllt |
 | 3–4 | mindestens 10 Stammeskarten ausgelegt |
 | 5–6 | Räuber höchstens auf Salz (Karte 15): Er steht dort in Runde 12, also Ende spätestens in Runde 12 mit der zwölften Stammeskarte; endet die Partie durch den vierten Überfall, ist die Bedingung verfehlt |
 | 7–8 | mindestens 11 Stammeskarten ausgelegt |
@@ -227,8 +227,8 @@ Steht der Räuber auf der erwürfelten Karte, setzt Andy auf die nächste Randka
 
 ## Further Notes
 
-- Räuber/Auslage 1–2: Das Beiblatt zeigt den Räuber „max.“ neben einer Überfallkarte mit durchgestrichenen Symbolen. Gemeint ist die letzte Überfallkarte, Karte 12 (geklärt in der Grilling Session zu #8, dort noch als Karte 13 gezählt, siehe unten). Da der Räuber zu Beginn von Runde 10 auf Karte 12 kommt und sofort weiterzieht, endet die Partie dafür spätestens in Runde 9 (#27).
-- Räuber/Auslage 5–6 und 9–10 zählen den Räuber ebenso am Spielende: Beim vierten Überfall zieht er auf Ecke 16, also über Karte 15 hinaus. Bei 5–6 muss Micha die Partie deshalb selbst mit der zwölften Stammeskarte beenden; ohne diese Lesart wäre die Bedingung immer erfüllt (entschieden von Micha zu #27).
+- Räuber/Auslage 1–2: Das Beiblatt zeigt den Räuber „max.“ neben einer Überfallkarte; „max.“ heißt, am Spielende darf er auf dieser Karte stehen, aber nicht weiter. Gemeint ist Ecke 16, die Karte des vierten Überfalls: Die Karten auf dem Beiblatt tragen kleine aufgedruckte Nummern, 9–10 Stammeserweiterung 14, 5–6 Salz 15, 1–2 Überfall 16, und die Überfallkarte zeigt den Räuber mit Ausrufezeichen wie beim vierten Überfall. Da die Partie spätestens auf Ecke 16 endet, ist die Bedingung immer erfüllt, auch bei einem Ende durch den vierten Überfall. Das passt zur Tabelle, die nach unten schwerer wird. Die frühere Lesart „letzte Überfallkarte = Ecke des dritten Überfalls“ (Grilling Session zu #8, damals Karte 13) und die Folgerung „Ende spätestens in Runde 9“ (#27) waren falsch (#69).
+- Räuber/Auslage 5–6 und 9–10 zählen den Räuber ebenso am Spielende: Beim vierten Überfall zieht er auf Ecke 16, also über Karte 15 hinaus. Bei 5–6 muss Micha die Partie deshalb selbst mit der zwölften Stammeskarte beenden; ohne diese Lesart wäre die Bedingung immer erfüllt (entschieden von Micha zu #27). Anders als bei 1–2: Dort zeigt das Beiblatt Ecke 16 selbst, die Bedingung ist dort bewusst immer erfüllt (#69). Die Oberfläche nennt bei 5–6 nur „Räuber höchstens auf Salz (Karte 15)“; die Einschränkung „nicht durch den vierten Überfall“ gilt weiter, steht aber nur hier (entschieden von Micha zu #69).
 - Der Räuber überspringt die Ecken: Eine frühere Fassung dieser Spec ließ ihn in Runde r auf Karte r + 1 der damaligen Zählung stehen (siehe unten), also auch auf den Ecken, und die Partie zu lang laufen. Richtig sind höchstens 12 Runden, Regelquelle Grundregel, abgeglichen mit yucata.de (#27).
 - Die Solo-Regel liegt Micha als PDF vor, auf Deutsch und auf Englisch. Wo sich die Fassungen widersprechen, gilt die deutsche (Hindernis 3: zweiter Überfall).
 - Die Kartennummern sind die auf den Karten des Spielbretts aufgedruckten, die auch das Beiblatt der Solo-Regel zeigt, mit den Ecken 4, 8, 12 und 16. Bis #70 zählte die App eins höher, mit Karte 1 an der Ecke oben links (heute Ecke 16), sodass sie am Brett auf das falsche Feld verwies; entschieden von Micha (#70). In dieser alten Zählung hatte eine noch frühere Fassung dieser Spec für die Würfe 10–12 die Karten 13–15 statt 14–16, in heutiger Zählung 12–14 statt 13–15 (geklärt in der Grilling Session zu #8).
