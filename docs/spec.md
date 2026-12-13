@@ -194,7 +194,7 @@ Steht der Räuber auf der erwürfelten Karte, setzt Andy auf die nächste Randka
 ## Testing Decisions
 
 - **Gute Tests prüfen nur äußeres Verhalten an der Seam:** Einstellungen und Würfelfolge hinein, Aktionen anwenden, den sichtbaren Zustand prüfen (Aufgaben, wer setzt, Randkarte, Runde, Ergebnis). Keine Tests auf interne Hilfsfunktionen oder die Form des Verlaufs.
-- **Eine Seam:** Getestet wird nur das Spiellogik-Modul einschließlich seiner Tabellen, mit **Vitest** unter Node und einem festen Würfel.
+- **Seams:** Getestet wird das Spiellogik-Modul einschließlich seiner Tabellen, mit **Vitest** unter Node und einem festen Würfel. Dazu kommen die Stilregeln von `style.css` und das feste Markup von `index.html` (siehe unten, Oberfläche).
 - **Pflichtfälle**, unter anderem:
   - jede Würfelzahl jeder Tabelle, einschließlich der Grundspiel-Regel bei geraden Würfen
   - die Startwaren-Tabelle: 2 Datteln, 2 Salz, 2 Pfeffer, 1 Gold, 4 Siegpunkte
@@ -212,7 +212,7 @@ Steht der Räuber auf der erwürfelten Karte, setzt Andy auf die nächste Randka
   - das Hindernis taucht nicht in der Checkliste auf
   - Zurück über einen Einsetzwurf liefert beim erneuten Auslösen dieselbe Zahl
   - der Zustand übersteht eine JSON-Hin-und-Rück-Umwandlung unverändert
-- **Speicher und Oberfläche** bekommen keine eigenen Unit-Tests. Sie enthalten keine Logik und werden im Browser von Hand geprüft. Ausnahme ist das Titelbild: sein Verschwinden nach 2 Sekunden oder per Tipp ist mit einem von Hand gesteuerten Timer getestet, und ein Test prüft, dass jedes Bild in `assets/` unter 200 KB liegt und in `assets/QUELLEN.md` eine Quelle hat.
+- **Speicher und Oberfläche** bekommen keine eigenen Unit-Tests ihres Codes. Sie enthalten keine Logik und werden im Browser von Hand geprüft. Was die Spec über das Aussehen zusagt, pinnen dagegen Tests der Stilregeln (über `test/style-rules.js`) und des festen Markups von `index.html`, bei Features wie bei Bugfixes (#43, #77), bis der echte Browsertest aus #23 sie ablöst. Ausnahme ist auch das Titelbild: sein Verschwinden nach 2 Sekunden oder per Tipp ist mit einem von Hand gesteuerten Timer getestet, und ein Test prüft, dass jedes Bild in `assets/` unter 200 KB liegt und in `assets/QUELLEN.md` eine Quelle hat.
 - **Vorbild:** keins. Das Repo hat noch keine Tests. Die ersten Tests der Spiellogik setzen den Stil.
 - **Regressionstest nach jedem Bugfix**, wie in `CLAUDE.md`. Für Fehler der Oberfläche ist ein Regressionstest erlaubt, solange es keinen Browsertest gibt (#23), z.B. eine Prüfung der Stilregel oder der Dateiverweise.
 
