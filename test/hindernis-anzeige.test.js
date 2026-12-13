@@ -12,15 +12,17 @@ describe('Hindernis in der Liste der Aufgaben', () => {
   const name = rule('.tasks .hindrance strong');
 
   // The margin adds to the list's gap, so the space above is twice that between Aufgaben.
+  // Both name the same custom property, so a new gap (#83) moves margin and line along.
   it('der Abstand darüber ist doppelt so groß wie zwischen den Aufgaben', () => {
-    expect(entry['margin-top']).toBe(rule('.tasks').gap);
+    expect(rule('.tasks').gap).toBe('var(--task-gap)');
+    expect(entry['margin-top']).toBe('var(--task-gap)');
   });
 
   it('eine Trennlinie in Akzentfarbe steht mitten im Abstand darüber', () => {
     expect(entry.position).toBe('relative');
     expect(line.content).toBe("''");
     expect(line.position).toBe('absolute');
-    expect(line.top).toBe('calc(-0.75rem - 2px)');
+    expect(line.top).toBe('calc(-1 * var(--task-gap) - 2px)');
     expect(line['border-top']).toBe('2px solid var(--accent)');
   });
 
