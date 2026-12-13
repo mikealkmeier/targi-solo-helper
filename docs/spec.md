@@ -23,6 +23,7 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 1. Als Micha möchte ich mit einem Tipp eine neue Partie beginnen, damit ich ohne echten Würfel und ohne Markierungssteine starten kann.
 2. Als Micha möchte ich, dass die Siegpunktaufgabe immer Teil der Partie ist, damit ich nie versehentlich ohne die Pflicht-Siegbedingung spiele.
 3. Als Micha möchte ich die wählbaren Bereiche Ressourcen, Räuber/Auslage, Reihen und Hindernis einzeln ein- und ausschalten, damit ich die Schwierigkeit der Partie wähle.
+3a. Als Micha möchte ich vor dem Auswürfeln meine Startwaren sehen, damit ich sie ohne Regelheft vor mich lege.
 4. Als Micha möchte ich, dass die App je eingeschaltetem Bereich eine Aufgabe mit einem zwölfseitigen Würfel auswürfelt, damit das Ergebnis so zufällig ist wie mit einem echten Würfel.
 5. Als Micha möchte ich die Würfelzahl zusammen mit einer kurzen Beschreibung sehen, damit ich nichts auf dem Beiblatt nachschlagen muss.
 6. Als Micha möchte ich, dass die App bei Ressourcen und Hindernis die Grundspiel-Regel selbst anwendet (gerade Zahl → nächstniedrigerer Eintrag), damit ich nie eine Aufgabe oder ein Hindernis bekomme, das die Erweiterung braucht.
@@ -96,7 +97,7 @@ Das Brett, die eigenen Züge und die normale Punktezählung bleiben bei Micha am
 
 - **Startspieler:** W12, gerade Zahl → Micha beginnt. Danach wechselt der Startspieler nach jeder Runde.
 - **Titelbild:** Bei jedem Öffnen und Neuladen der Seite bedeckt das Schachtelcover die ganze App, auf der Themenfarbe, ganz und unbeschnitten. Es verschwindet nach 2 Sekunden oder beim ersten Tipp. Der Tipp bewirkt sonst nichts, trifft also auch nicht „Runde 1 starten“ darunter, und das Titelbild ändert den Zustand der Partie nicht.
-- **Einstellungen:** Vor einer neuen Partie, nach dem Titelbild, zeigt die App die Bereiche als Schalter an der Stelle des Brettplans. Die Siegpunktaufgabe steht oben als „immer dabei“, ihr Schalter ist an und nicht bedienbar. Darunter folgt je wählbarem Bereich ein Schalter, bisher „Ressourcen“ und „Räuber/Auslage“, beide vorgewählt an. Zeile 1 der Statuszeile lautet „Neue Partie“, Zeile 2, Rundenanzeige und der Knopf „Aufgaben“ bleiben leer bzw. ausgeblendet. Der Weiter-Knopf heißt „Aufgaben auswürfeln“; erst er erzeugt die Partie, die Einstellungen selbst sind kein Schritt der Spiellogik. Die Spiellogik würfelt zuerst den Startspieler, dann die Siegpunktaufgabe, danach je eingeschaltetem Bereich eine Aufgabe in fester Reihenfolge: Ressourcen, Räuber/Auslage.
+- **Einstellungen:** Vor einer neuen Partie, nach dem Titelbild, zeigt die App die Bereiche als Schalter an der Stelle des Brettplans. Die Siegpunktaufgabe steht oben als „immer dabei“, ihr Schalter ist an und nicht bedienbar. Darunter folgt je wählbarem Bereich ein Schalter, bisher „Ressourcen“ und „Räuber/Auslage“, beide vorgewählt an. Unter den Schaltern steht der Block „Deine Startwaren“ mit der Zeile „2 Datteln · 2 Salz · 2 Pfeffer · 1 Gold · 4 Siegpunkte“, gebaut aus der Tabelle `startingGoods`. Er ist reine Anzeige, immer da und ohne Schalter, gilt auch bei einer künftigen Spielart (#56) gleich, nennt nur Michas Startwaren und immer die üblichen, auch wenn das Hindernis sie wegnimmt; die Korrektur steht dann im Hindernis-Text der Übersicht (#62). Zeile 1 der Statuszeile lautet „Neue Partie“, Zeile 2, Rundenanzeige und der Knopf „Aufgaben“ bleiben leer bzw. ausgeblendet. Der Weiter-Knopf heißt „Aufgaben auswürfeln“; erst er erzeugt die Partie, die Einstellungen selbst sind kein Schritt der Spiellogik. Die Spiellogik würfelt zuerst den Startspieler, dann die Siegpunktaufgabe, danach je eingeschaltetem Bereich eine Aufgabe in fester Reihenfolge: Ressourcen, Räuber/Auslage.
 - **Übersicht vor Runde 1:** Die neue Partie beginnt mit einem eigenen Schritt. Die Rundenanzeige zeigt schon Runde 1, Zeile 1 der Statuszeile lautet „Deine Aufgaben“, Zeile 2 nennt den Startspieler von Runde 1. An der Stelle des Brettplans stehen die Aufgaben, je mit Bereich, Bedeutung in eigenen Worten und Würfelzahl; greift die Grundspiel-Regel, steht der wirksame Eintrag dabei („Wurf 6, gilt als 5“). Der Knopf heißt „Runde 1 starten“. Erst dieser Tipp startet das Einsetzen; beginnt Andy, wird sein erster Einsetzwurf erst mit diesem Tipp gewürfelt.
 - **Aufgaben-Ansicht:** In jedem anderen Schritt blendet der Knopf „Aufgaben“ dieselbe Liste ein; „Schließen“ blendet sie aus. Beides ändert den Zustand der Partie nicht. Der Knopf steht in der Kopfleiste zwischen dem Titel „Targi“ und der Rundenanzeige, weit weg vom Weiter-Knopf, und ist kleiner als dieser. In der Übersicht ist er ausgeblendet; Titel und Rundenanzeige bleiben dabei an ihrem Platz.
 - **Setzablauf je Runde:** Startspieler zuerst, dann abwechselnd, bis Micha und Andy je 3 Targi gesetzt haben. Micha bestätigt nur sein eigenes Setzen; Andys Einsetzwürfe folgen ohne eigenen Tipp. Danach führt Micha am Brett die Aktionen aus, und die App erinnert daran, dass Andys Karten abgeworfen werden.
@@ -196,6 +197,7 @@ Steht der Räuber auf der erwürfelten Karte, setzt Andy auf die nächste Randka
 - **Eine Seam:** Getestet wird nur das Spiellogik-Modul einschließlich seiner Tabellen, mit **Vitest** unter Node und einem festen Würfel.
 - **Pflichtfälle**, unter anderem:
   - jede Würfelzahl jeder Tabelle, einschließlich der Grundspiel-Regel bei geraden Würfen
+  - die Startwaren-Tabelle: 2 Datteln, 2 Salz, 2 Pfeffer, 1 Gold, 4 Siegpunkte
   - Startspieler bei gerader und ungerader Zahl
   - Übersicht als erster Schritt; Andys erster Einsetzwurf erst nach „Runde 1 starten“, bei beiden Startspielern
   - die Aufgaben sind in jedem Schritt abrufbar, ohne den Zustand zu ändern
@@ -218,7 +220,7 @@ Steht der Räuber auf der erwürfelten Karte, setzt Andy auf die nächste Randka
 
 - Die Erweiterung (Wasser, Targia, Wanderdünen und ihre Sonderregeln für Andy)
 - Die **Variante** der Solo-Regel mit Schwierigkeitsstufen, die nach einem Sieg steigen, und der Speicher über mehrere Partien
-- Regeln nachschlagen
+- Regeln nachschlagen. Ausnahme sind Michas Startwaren auf dem Bildschirm Einstellungen (#62)
 - Den Stand des Bretts verfolgen, also Belegung der Randkarten, den Räuber bewegen oder eingeben und automatisches Weiterziehen im Uhrzeigersinn, außer Andys Ausweichen von der Räuberkarte (#29). Die *Anzeige* des Räubers, aus der Runde abgeleitet, gehört dazu (Brettplan).
 - Ein vollständiger Punkterechner für Stammeskarten, Waren und Gold
 - Partien zu zweit

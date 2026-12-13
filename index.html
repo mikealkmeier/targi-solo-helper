@@ -6,13 +6,13 @@
   <meta name="theme-color" content="#7a3e1d">
   <title>Targi Solo-Helfer</title>
   <!-- ?v= on every local file: new HTML never runs old cached scripts (#19). Set it with npm run bump. -->
-  <link rel="stylesheet" href="style.css?v=202612071154">
-  <script type="module" src="src/ui.js?v=202612071154"></script>
+  <link rel="stylesheet" href="style.css?v=202612130959">
+  <script type="module" src="src/ui.js?v=202612130959"></script>
 </head>
 <body>
   <!-- Titelbild (#52): disappears after 2 s or on a tap; the tap reaches nothing beneath. -->
   <div id="title-image" class="title-image">
-    <img src="assets/cover.webp?v=202612071154" alt="Targi">
+    <img src="assets/cover.webp?v=202612130959" alt="Targi">
   </div>
 
   <main>
@@ -42,6 +42,11 @@
         <input id="setting-robber-tableau" type="checkbox" checked>
         <span>Räuber/Auslage</span>
       </label>
+      <!-- Only shows what Micha lays out (#62); the line comes from startingGoods. -->
+      <div class="starting-goods">
+        <h2>Deine Startwaren</h2>
+        <p id="starting-goods"></p>
+      </div>
     </section>
 
     <!-- The Übersicht before round 1: the Aufgaben take the Brettplan's place. -->
