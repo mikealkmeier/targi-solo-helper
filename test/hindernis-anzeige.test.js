@@ -1,0 +1,38 @@
+// #37: Übersicht and Aufgaben-Ansicht show the Hindernis as the last entry of the
+// list of Aufgaben, set apart from them by a line above it and the accent colour:
+// it is a hardship for the whole game, not a condition at game end. The entry
+// itself comes from ui.js, which has no unit tests (spec, Testing Decisions).
+// A real browser check follows with #23; until then this pins the style rules.
+import { describe, expect, it } from 'vitest';
+import { rule } from './style-rules.js';
+
+describe('Hindernis in der Liste der Aufgaben', () => {
+  const entry = rule('.tasks .hindrance');
+  const line = rule('.tasks .hindrance::before');
+  const name = rule('.tasks .hindrance strong');
+
+  it('steht mit mehr Abstand als zwischen den Aufgaben', () => {
+    expect(entry['margin-top']).toBe('0.75rem');
+  });
+
+  it('eine Trennlinie in Akzentfarbe steht mitten im Abstand darüber', () => {
+    expect(entry.position).toBe('relative');
+    expect(line.content).toBe("''");
+    expect(line.position).toBe('absolute');
+    expect(line.top).toBe('calc(-0.75rem - 2px)');
+    expect(line['border-top']).toBe('2px solid var(--accent)');
+  });
+
+  // Found in the hand check at 390×844: at -1px the line reached past the list,
+  // which then scrolled sideways (overflow-y: auto makes overflow-x auto as well).
+  it('die Trennlinie ragt nicht über die Liste hinaus, sie scrollt nie seitwärts', () => {
+    expect(line.left).toBe('0');
+    expect(line.right).toBe('0');
+  });
+
+  it('Rahmen und Name in Akzentfarbe, der Rahmen gestrichelt statt durchgezogen wie bei den Aufgaben', () => {
+    expect(entry['border-color']).toBe('var(--accent)');
+    expect(entry['border-style']).toBe('dashed');
+    expect(name.color).toBe('var(--accent)');
+  });
+});

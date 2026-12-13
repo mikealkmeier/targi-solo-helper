@@ -56,13 +56,15 @@ const RESOURCES = {
   11: '3 beliebige Waren',
 };
 
-/**
- * Ressourcenaufgabe (W12) → effective entry and the goods to own at game end.
- * Grundspiel-Regel: an even roll counts as the next lower odd one.
- */
-export function resourcesForRoll(roll) {
+/** Grundspiel-Regel: an even roll counts as the next lower odd one. */
+function baseGameEntry(roll) {
   assertW12(roll);
-  const entry = roll % 2 === 0 ? roll - 1 : roll;
+  return roll % 2 === 0 ? roll - 1 : roll;
+}
+
+/** Ressourcenaufgabe (W12) → effective entry and the goods to own at game end (Grundspiel-Regel). */
+export function resourcesForRoll(roll) {
+  const entry = baseGameEntry(roll);
   return { entry, goods: RESOURCES[entry] };
 }
 
@@ -104,6 +106,25 @@ const ROWS = [
 
 /** Aufgabe Reihen (W12) → the condition at game end. The roll counts as it falls. */
 export const rowsForRoll = (roll) => conditionPerTwoRolls(ROWS, roll);
+
+/**
+ * Hindernis: effective entry (odd roll) → the hardship that holds for the whole
+ * game. Where the German and English solo rules differ, the German one counts (3: second Überfall).
+ */
+const HINDRANCES = {
+  1: 'ohne die üblichen Startwaren beginnen, nur mit den 4 Siegpunkten',
+  3: 'den zweiten Überfall doppelt bezahlen',
+  5: 'keine eigene Targi-Figur gegenüber dem Räuber einsetzen',
+  7: 'die erste ausgelegte Stammeskarte verliert ihre Fähigkeit (umdrehen)',
+  9: 'bei jedem Überfall 1 Siegpunkt oder 1 Ware zusätzlich abgeben, jedes Mal frei wählbar',
+  11: 'am Spielende bringt jede Reihe mit Bonuspunkten 1 Punkt weniger',
+};
+
+/** Hindernis (W12) → effective entry and the hardship (Grundspiel-Regel). It is no Aufgabe. */
+export function hindranceForRoll(roll) {
+  const entry = baseGameEntry(roll);
+  return { entry, effect: HINDRANCES[entry] };
+}
 
 /**
  * Startwaren: what Micha lays out before the game, in the order the Einstellungen

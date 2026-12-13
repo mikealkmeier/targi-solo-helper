@@ -57,7 +57,7 @@ _Avoid_: Spielziel, Ziel
 Die Pflicht-**Aufgabe**: die erwürfelte Mindestzahl an Siegpunkten am Spielende.
 
 **Hindernis**:
-Eine vor der Partie erwürfelte Erschwernis, die während der ganzen Partie gilt, aber am Ende nicht erfüllt werden muss; höchstens eines pro Partie.
+Eine vor der Partie erwürfelte Erschwernis, die während der ganzen Partie gilt, aber am Ende nicht erfüllt werden muss; höchstens eines pro Partie. Im Code `hindrance`, getrennt von den **Aufgaben** (#37).
 _Avoid_: Hürde, Aufgabe
 
 ### Anzeige
@@ -71,11 +71,11 @@ Das Schachtelcover des Spiels, das beim Öffnen der Seite kurz die ganze App bed
 _Avoid_: Cover, Splash, Startbildschirm
 
 **Einstellungen**:
-Der Bildschirm vor einer neuen Partie, nach dem **Titelbild**: Schalter für die wählbaren Bereiche, die **Siegpunktaufgabe** als immer dabei, darunter Michas **Startwaren**. Sein Weiter-Knopf „Aufgaben auswürfeln“ erzeugt die Partie; die Einstellungen selbst sind noch kein Schritt der Partie.
+Der Bildschirm vor einer neuen Partie, nach dem **Titelbild**: Schalter für die wählbaren Bereiche und das **Hindernis**, die **Siegpunktaufgabe** als immer dabei, darunter Michas **Startwaren**. Sein Weiter-Knopf „Aufgaben auswürfeln“ erzeugt die Partie; die Einstellungen selbst sind noch kein Schritt der Partie.
 _Avoid_: Optionen, Setup, Konfiguration
 
 **Übersicht**:
-Der erste Schritt einer neuen Partie, vor Runde 1: zeigt die **Aufgaben** und den Startspieler, damit Micha das Brett vorbereitet. Erst ihr Tipp startet Runde 1.
+Der erste Schritt einer neuen Partie, vor Runde 1: zeigt die **Aufgaben**, darunter abgesetzt das **Hindernis**, und den Startspieler, damit Micha das Brett vorbereitet. Erst ihr Tipp startet Runde 1.
 _Avoid_: Startbildschirm, Setup
 
 **Kopfleiste**:
