@@ -12,10 +12,10 @@ import {
   robberTableauForRoll,
   robberCard,
   victoryPointsForRoll,
-} from './rules.js?v=202612131304';
+} from './rules.js?v=202612131309';
 
 // The Einstellungen show Michas Startwaren before a game exists; they are no part of its state.
-export { startingGoods } from './rules.js?v=202612131304';
+export { startingGoods } from './rules.js?v=202612131309';
 
 /**
  * A new game: the start player first, then the Aufgaben in fixed order: the

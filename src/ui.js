@@ -12,8 +12,8 @@ import {
   startingGoods,
   statusNote,
   tasks,
-} from './game.js?v=202612131304';
-import { showTitleImage } from './title-image.js?v=202612131304';
+} from './game.js?v=202612131309';
+import { showTitleImage } from './title-image.js?v=202612131309';
 
 // First of all, so that an error further down can never leave the app covered.
 showTitleImage(document.getElementById('title-image'));

@@ -84,24 +84,23 @@ const tasksWithRobberTableauRoll = (roll) => tasks(newGame({ robberTableau: true
 
 describe('Aufgabe Räuber/Auslage', () => {
   // Table from docs/spec.md, "Räuber/Auslage", and its reading under Further Notes: the roll counts as it falls.
-  const BY_ROUND_9 = 'Partie endet spätestens in Runde 9 (Räuber höchstens auf der letzten Überfallkarte)';
-  const TEN_CARDS = 'am Spielende mindestens 10 Stammeskarten ausgelegt';
-  const TWELFTH_CARD =
-    'Partie endet mit der 12. Stammeskarte spätestens in Runde 12, nicht durch den vierten Überfall (Räuber höchstens auf Salz (Karte 15))';
-  const ELEVEN_CARDS = 'am Spielende mindestens 11 Stammeskarten ausgelegt';
-  const BY_ROUND_11 = 'Partie endet spätestens in Runde 11 (Räuber höchstens auf Stammeserweiterung (Karte 14))';
-  const TWELVE_CARDS = 'am Spielende mindestens 12 Stammeskarten ausgelegt';
+  const UP_TO_LAST_RAID = 'Räuber höchstens auf der letzten Überfallkarte (Ecke 16)';
+  const TEN_CARDS = 'mindestens 10 Stammeskarten ausgelegt';
+  const UP_TO_SALT = 'Räuber höchstens auf Salz (Karte 15)';
+  const ELEVEN_CARDS = 'mindestens 11 Stammeskarten ausgelegt';
+  const UP_TO_TRIBE_EXPANSION = 'Räuber höchstens auf Stammeserweiterung (Karte 14)';
+  const TWELVE_CARDS = 'mindestens 12 Stammeskarten ausgelegt';
   it.each([
-    [1, BY_ROUND_9],
-    [2, BY_ROUND_9],
+    [1, UP_TO_LAST_RAID],
+    [2, UP_TO_LAST_RAID],
     [3, TEN_CARDS],
     [4, TEN_CARDS],
-    [5, TWELFTH_CARD],
-    [6, TWELFTH_CARD],
+    [5, UP_TO_SALT],
+    [6, UP_TO_SALT],
     [7, ELEVEN_CARDS],
     [8, ELEVEN_CARDS],
-    [9, BY_ROUND_11],
-    [10, BY_ROUND_11],
+    [9, UP_TO_TRIBE_EXPANSION],
+    [10, UP_TO_TRIBE_EXPANSION],
     [11, TWELVE_CARDS],
     [12, TWELVE_CARDS],
   ])('Wurf %i → %s', (roll, condition) => {
@@ -132,7 +131,7 @@ describe('Aufgabe Räuber/Auslage', () => {
     expect(tasks(game)).toEqual([
       { area: 'victoryPoints', roll: 12, points: 40 },
       { area: 'resources', roll: 4, entry: 3, goods: '2 Salz' },
-      { area: 'robberTableau', roll: 7, condition: 'am Spielende mindestens 11 Stammeskarten ausgelegt' },
+      { area: 'robberTableau', roll: 7, condition: 'mindestens 11 Stammeskarten ausgelegt' },
     ]);
   });
 });
