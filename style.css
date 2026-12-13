@@ -339,6 +339,10 @@ button.secondary {
   font-size: 1.125rem;
 }
 
+/* Area and roll share one line of text (#77): a plain block whose content flows
+   inline, not a flex row or column that would stack or squeeze them. */
+.task-title { display: block; }
+
 /* The roll in brackets behind the area, on the same line (#77). It never breaks
    inside; if it does not fit behind the area, it moves to the next line whole. */
 .task-roll {

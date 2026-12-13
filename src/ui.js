@@ -12,8 +12,8 @@ import {
   startingGoods,
   statusNote,
   tasks,
-} from './game.js?v=202612131712';
-import { showTitleImage } from './title-image.js?v=202612131712';
+} from './game.js?v=202612131714';
+import { showTitleImage } from './title-image.js?v=202612131714';
 
 // First of all, so that an error further down can never leave the app covered.
 showTitleImage(document.getElementById('title-image'));
@@ -88,16 +88,17 @@ function renderTasks(list, gameTasks) {
     ...gameTasks.map((task) => {
       const view = TASK_VIEWS[task.area];
       const item = document.createElement('li');
-      const head = document.createElement('span');
+      const titleLine = document.createElement('span');
+      titleLine.className = 'task-title';
       const name = document.createElement('strong');
       name.textContent = view.name;
       const roll = document.createElement('span');
       roll.className = 'task-roll';
       roll.textContent = `(${view.roll(task)})`;
-      head.append(name, ' ', roll);
+      titleLine.append(name, ' ', roll);
       const text = document.createElement('span');
       text.textContent = view.text(task);
-      item.append(head, text);
+      item.append(titleLine, text);
       return item;
     }),
   );
