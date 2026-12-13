@@ -18,6 +18,18 @@ _Avoid_: Andi, Solo-Agent, Bot, Solo-Gegner
 Die Wahl vor einer neuen Partie, wie viel die App übernimmt: bei „Mit Andy“ führt sie durch die Runden und würfelt **Andys** **Einsetzwürfe**, bei „Nur Aufgaben“ würfelt sie nur die **Aufgaben** aus, und Micha würfelt Andy selbst am Brett. Eine laufende Partie behält ihre Spielart.
 _Avoid_: Modus, Solo-Modus, Variante
 
+**Vorbereitung**:
+Die erste der drei Phasen einer Partie, von den **Einstellungen** bis zum Tipp auf „Runde 1 starten“: Die App würfelt **Aufgaben**, **Hindernis** und Startspieler aus und zeigt sie in der **Übersicht**; am Brett wird noch nichts gesetzt. Die Einstellungen gehören dazu, obwohl die Partie in der Spiellogik erst mit „Aufgaben auswürfeln“ entsteht. Im Code `preparation`.
+_Avoid_: Setup, Spielvorbereitung, Solo-Modus
+
+**Rundenablauf**:
+Die zweite Phase einer Partie, von Runde 1 bis zum letzten **Überfall** oder bis Micha mit der zwölften Stammeskarte beendet: Setzen, **Einsetzwürfe**, Rundenende und Überfälle. Im Code `roundPlay`.
+_Avoid_: Spielverlauf, Spielphase, Solo-Modus
+
+**Spielende**:
+Die dritte Phase einer Partie, nach dem **Rundenablauf**: heute der Schritt „Partie zu Ende“, künftig die Checkliste der **Aufgaben** und das Ergebnis. Die Rundenanzeige zeigt „Spielende“ schon ab dem vierten **Überfall**, der noch zum Rundenablauf gehört. Im Code `gameEnd`.
+_Avoid_: Auswertung, Abrechnung
+
 **Randkarte**:
 Eine der zwölf Karten am Rand des Spielfelds ohne die vier Ecken (4, 8, 12, 16); auf sie setzen Micha und **Andy** ihre Targi-Figuren.
 _Avoid_: Feld, Aktionskarte
