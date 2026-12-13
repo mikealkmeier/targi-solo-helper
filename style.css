@@ -351,6 +351,28 @@ button.secondary {
   white-space: nowrap;
 }
 
+/* The Hindernis (#37): last in the list, set apart from the Aufgaben, since it is
+   a hardship for the whole game, not a condition at game end. A line in the accent
+   colour halfway through the wider gap above it, a dashed accent frame, an accent name. */
+.tasks .hindrance {
+  position: relative;
+  margin-top: 0.75rem;
+  border-color: var(--accent);
+  border-style: dashed;
+}
+
+.tasks .hindrance::before {
+  content: '';
+  position: absolute;
+  top: calc(-0.75rem - 2px);
+  /* Inside the entry's frame: 1px further out reaches past the list, which then scrolls sideways. */
+  left: 0;
+  right: 0;
+  border-top: 2px solid var(--accent);
+}
+
+.tasks .hindrance strong { color: var(--accent); }
+
 .tasks-dialog {
   width: min(28rem, calc(100% - 2rem));
   border: 0;

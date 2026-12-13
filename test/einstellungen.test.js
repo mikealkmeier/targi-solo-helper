@@ -24,12 +24,13 @@ const switches = [
 }));
 
 describe('Einstellungen', () => {
-  it('oben die Siegpunktaufgabe „immer dabei“, an und nicht bedienbar, darunter Ressourcen, Räuber/Auslage, Reihen, alle vorgewählt an', () => {
+  it('oben die Siegpunktaufgabe „immer dabei“, an und nicht bedienbar, darunter Ressourcen, Räuber/Auslage, Reihen, Hindernis, alle vorgewählt an', () => {
     expect(switches).toEqual([
       { id: null, label: 'Siegpunktaufgabe', note: 'immer dabei', checked: true, disabled: true },
       { id: 'setting-resources', label: 'Ressourcen', note: null, checked: true, disabled: false },
       { id: 'setting-robber-tableau', label: 'Räuber/Auslage', note: null, checked: true, disabled: false },
       { id: 'setting-rows', label: 'Reihen', note: null, checked: true, disabled: false },
+      { id: 'setting-hindrance', label: 'Hindernis', note: null, checked: true, disabled: false },
     ]);
   });
 });

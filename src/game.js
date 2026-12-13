@@ -5,6 +5,7 @@ import {
   CARD_COUNT,
   CORNER_CARDS,
   edgeCardForRoll,
+  hindranceForRoll,
   nextEdgeCardAfterRoll,
   raidCorner,
   resourcesForRoll,
@@ -13,10 +14,10 @@ import {
   robberCard,
   rowsForRoll,
   victoryPointsForRoll,
-} from './rules.js?v=202612131931';
+} from './rules.js?v=202612131955';
 
 // The Einstellungen show Michas Startwaren before a game exists; they are no part of its state.
-export { startingGoods } from './rules.js?v=202612131931';
+export { startingGoods } from './rules.js?v=202612131955';
 
 /**
  * The areas Micha can switch on, in the fixed order their Aufgaben are rolled,
@@ -33,8 +34,10 @@ const SWITCHABLE_AREAS = [
  * A new game: the start player first, then the Aufgaben in fixed order: the
  * Siegpunktaufgabe, which is always part of the game, then one per area switched
  * on in the settings ({ resources: true, robberTableau: true, rows: true }), in
- * the order of SWITCHABLE_AREAS. A missing setting counts as off. The game opens
- * with the Übersicht; nobody places, and Andy does not roll, before „startGame“.
+ * the order of SWITCHABLE_AREAS. Last the Hindernis, if switched on ({ hindrance:
+ * true }); it is no Aufgabe, so it stays out of tasks(). A missing setting counts
+ * as off. The game opens with the Übersicht; nobody places, and Andy does not
+ * roll, before „startGame“.
  */
 export function newGame(settings, die) {
   const startPlayer = die() % 2 === 0 ? 'micha' : 'andy';
@@ -45,10 +48,16 @@ export function newGame(settings, die) {
     const roll = die();
     gameTasks.push({ area, roll, ...forRoll(roll) });
   }
+  let gameHindrance = null;
+  if (settings.hindrance) {
+    const roll = die();
+    gameHindrance = { roll, ...hindranceForRoll(roll) };
+  }
   const game = {
     settings: { ...settings },
     startPlayer,
     tasks: gameTasks,
+    hindrance: gameHindrance,
     overviewDue: true,
     round: 1,
     raidDue: false,
@@ -60,6 +69,12 @@ export function newGame(settings, die) {
 
 /** The game's Aufgaben in fixed order, each with its roll and effective entry. Reading them changes nothing. */
 export const tasks = (state) => state.tasks;
+
+/**
+ * The game's Hindernis with its roll and effective entry, or null if switched off.
+ * A hardship for the whole game, not checked at game end. Reading it changes nothing.
+ */
+export const hindrance = (state) => state.hindrance;
 
 const TARGI_PER_PLAYER = 3;
 export const LAST_ROUND = 12;

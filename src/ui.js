@@ -6,14 +6,15 @@ import {
   applyAction,
   boardPlan,
   currentStep,
+  hindrance,
   newGame,
   nextAction,
   shownRound,
   startingGoods,
   statusNote,
   tasks,
-} from './game.js?v=202612131931';
-import { showTitleImage } from './title-image.js?v=202612131931';
+} from './game.js?v=202612131955';
+import { showTitleImage } from './title-image.js?v=202612131955';
 
 // First of all, so that an error further down can never leave the app covered.
 showTitleImage(document.getElementById('title-image'));
@@ -61,6 +62,7 @@ const chosenSettings = () => ({
   resources: el('setting-resources').checked,
   robberTableau: el('setting-robber-tableau').checked,
   rows: el('setting-rows').checked,
+  hindrance: el('setting-hindrance').checked,
 });
 
 const rollAsFalls = (task) => `Wurf ${task.roll}`;
@@ -82,28 +84,41 @@ const TASK_VIEWS = {
 };
 
 /**
- * Fills a list with Aufgaben: name with the roll it came from in brackets on one
+ * One entry of the list: name with the roll it came from in brackets on one
  * line, „Ressourcen (Wurf 6, gilt als 5)“, then the meaning (#77).
  */
-function renderTasks(list, gameTasks) {
-  list.replaceChildren(
-    ...gameTasks.map((task) => {
-      const view = TASK_VIEWS[task.area];
-      const item = document.createElement('li');
-      const titleLine = document.createElement('span');
-      titleLine.className = 'task-title';
-      const name = document.createElement('strong');
-      name.textContent = view.name;
-      const roll = document.createElement('span');
-      roll.className = 'task-roll';
-      roll.textContent = `(${view.roll(task)})`;
-      titleLine.append(name, ' ', roll);
-      const text = document.createElement('span');
-      text.textContent = view.text(task);
-      item.append(titleLine, text);
-      return item;
-    }),
-  );
+function listEntry(nameText, rollText, meaning) {
+  const item = document.createElement('li');
+  const titleLine = document.createElement('span');
+  titleLine.className = 'task-title';
+  const name = document.createElement('strong');
+  name.textContent = nameText;
+  const roll = document.createElement('span');
+  roll.className = 'task-roll';
+  roll.textContent = `(${rollText})`;
+  titleLine.append(name, ' ', roll);
+  const text = document.createElement('span');
+  text.textContent = meaning;
+  item.append(titleLine, text);
+  return item;
+}
+
+/**
+ * Fills a list with the game's Aufgaben, then its Hindernis, if any, as the last
+ * entry, set apart from them: a hardship, not a condition at game end (#37).
+ */
+function renderTaskList(list, game) {
+  const entries = tasks(game).map((task) => {
+    const view = TASK_VIEWS[task.area];
+    return listEntry(view.name, view.roll(task), view.text(task));
+  });
+  const gameHindrance = hindrance(game);
+  if (gameHindrance) {
+    const item = listEntry('Hindernis', rollWithEntry(gameHindrance), gameHindrance.effect);
+    item.className = 'hindrance';
+    entries.push(item);
+  }
+  list.replaceChildren(...entries);
 }
 
 const ANDY_LABEL = { current: ', Andy setzt hier', earlier: ', Andy hat hier gesetzt' };
@@ -152,7 +167,7 @@ function render() {
   el('settings').hidden = !settings;
   // In the Übersicht the Aufgaben show in place of the Brettplan, so the button to show them is not needed.
   el('overview').hidden = !overview;
-  if (overview) renderTasks(el('overview-tasks'), tasks(state));
+  if (overview) renderTaskList(el('overview-tasks'), state);
   el('show-tasks').hidden = settings || overview;
   el('placement').hidden = settings || over || overview;
   if (settings) return;
@@ -171,7 +186,7 @@ el('next').addEventListener('click', () => {
 el('starting-goods').textContent = startingGoods.map(({ count, name }) => `${count} ${name}`).join(' · ');
 
 el('show-tasks').addEventListener('click', () => {
-  renderTasks(el('dialog-tasks'), tasks(state));
+  renderTaskList(el('dialog-tasks'), state);
   el('tasks-dialog').showModal();
 });
 
