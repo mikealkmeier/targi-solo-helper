@@ -24,7 +24,8 @@ Eine Webseite (HTML/JS), die neben dem Spielbrett im Browser läuft, auch am Han
 3. Eine Claude-Sitzung pro Ticket, jede in einem frischen Git-Worktree auf ihrem Ticket-Branch; die Sitzung startet in diesem Worktree (#43). Das Hauptverzeichnis bleibt auf `main`, so können Sitzungen parallel laufen, ohne sich Branch oder Dateien zu teilen (Beispiel: #9 und #29). Anlegen vom Hauptverzeichnis aus: `git worktree add --no-track -b <branch> .claude/worktrees/<name> origin/main`; `--no-track`, sonst hängt der Branch an `origin/main` und `git pull` holt `main` herein (#21). Vorher im Hauptverzeichnis `git pull`: Eine Sitzung, die dort startet, liest sonst eine veraltete CLAUDE.md und kennt diese Regel nicht (#49 begann vom lokalen `main` von vor #43 und bekam Konflikte)
 4. Code Review
 5. Commit / PR
-6. Rückblick: was am Ablauf verbessern?
+6. Aufräumen nach Michas Merge: `git pull` im Hauptverzeichnis, dann Worktree, lokalen Branch und Branch auf GitHub löschen, nach Vorschau und Michas Bestätigung (die Worktrees von #69 und #70 lagen nach dem Merge noch herum)
+7. Rückblick: was am Ablauf verbessern?
 
 ## Konventionen
 
