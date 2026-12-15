@@ -2,8 +2,8 @@ name: Tests
 
 on:
   pull_request:
-  push:
-    branches: [main]
+  # Bei Push auf main ruft der Deploy-Workflow diese Tests vor dem Deploy auf (#22).
+  workflow_call:
 
 permissions:
   contents: read
