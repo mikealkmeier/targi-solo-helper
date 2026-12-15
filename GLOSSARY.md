@@ -34,6 +34,10 @@ _Avoid_: Auswertung, Abrechnung
 Der erste Schritt des **Spielendes**, Statuszeile „Partie zu Ende“: Micha gibt seine Siegpunkte ein und hakt jede **Aufgabe** außer der **Siegpunktaufgabe** ab; das **Hindernis** steht nicht darin. Sein Weiter-Knopf heißt „Auswerten“, im Code die Aktion `evaluate`. Im Code `checklist`, auch als Schritt.
 _Avoid_: Prüfliste, Abfrage
 
+**Zählhinweis**:
+Eine Zeile der **Checkliste** unter „Deine Siegpunkte“, die einen Fall der **Solo-Regel** nennt, der Michas Zählen am Brett ändert: immer einer zum **Rundenbonus** („Rundenbonus +3 rechnet die App dazu“ oder „Kein Rundenbonus“), bei **Hindernis** 11 einer zu den **Reihen**. Reine Anzeige (#90). Im Code `countingHint`.
+_Avoid_: Tipp, Warnung, Regelhinweis
+
 **Ergebnis**:
 „Sieg!“ oder „Niederlage“ nach „Auswerten“, mit jeder **Aufgabe** und ob sie erfüllt ist. Im Code `result`.
 _Avoid_: Auswertung, Endstand
