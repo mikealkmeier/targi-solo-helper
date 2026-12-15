@@ -27,8 +27,16 @@ Die zweite Phase einer Partie, von Runde 1 bis zum letzten **Überfall** oder bi
 _Avoid_: Spielverlauf, Spielphase, Solo-Modus
 
 **Spielende**:
-Die dritte Phase einer Partie, nach dem **Rundenablauf**: heute der Schritt „Partie zu Ende“, künftig die Checkliste der **Aufgaben** und das Ergebnis. Die Rundenanzeige zeigt „Spielende“ schon ab dem vierten **Überfall**, der noch zum Rundenablauf gehört. Im Code `gameEnd`.
+Die dritte Phase einer Partie, nach dem **Rundenablauf**: die **Checkliste** und das **Ergebnis**. Die Rundenanzeige zeigt „Spielende“ schon ab dem vierten **Überfall**, der noch zum Rundenablauf gehört. Im Code `gameEnd`.
 _Avoid_: Auswertung, Abrechnung
+
+**Checkliste**:
+Der erste Schritt des **Spielendes**, Statuszeile „Partie zu Ende“: Micha gibt seine Siegpunkte ein und hakt jede **Aufgabe** außer der **Siegpunktaufgabe** ab; das **Hindernis** steht nicht darin. Sein Weiter-Knopf heißt „Auswerten“, im Code die Aktion `evaluate`. Im Code `checklist`, auch als Schritt.
+_Avoid_: Prüfliste, Abfrage
+
+**Ergebnis**:
+„Sieg!“ oder „Niederlage“ nach „Auswerten“, mit jeder **Aufgabe** und ob sie erfüllt ist. Im Code `result`.
+_Avoid_: Auswertung, Endstand
 
 **Randkarte**:
 Eine der zwölf Karten am Rand des Spielfelds ohne die vier Ecken (4, 8, 12, 16); auf sie setzen Micha und **Andy** ihre Targi-Figuren.
@@ -41,7 +49,7 @@ Die Figur, die zu Beginn jeder Runde eine Karte im Uhrzeigersinn um das Spielfel
 Die Abgabe, die fällig wird, wenn der **Räuber** zu Beginn einer Runde eine Ecke erreicht: viermal pro Partie, in den Runden 4, 7, 10 und 13 auf den Ecken 4, 8, 12 und 16. Nach den ersten drei wird die Runde ganz normal gespielt; der vierte beendet die Partie.
 
 **Rundenbonus**:
-Ein Siegpunkt je Runde, die noch zu spielen gewesen wäre, wenn Micha die Partie durch das Auslegen seiner zwölften Stammeskarte beendet.
+Ein Siegpunkt je Runde, die noch zu spielen gewesen wäre, wenn Micha die Partie durch das Auslegen seiner zwölften Stammeskarte beendet: 12 − Runde. Micha meldet das mit dem Knopf „Zwölfte Stammeskarte“ am Rundenende, im Code die Aktion `twelfthCard`. Im Code `roundBonus`.
 
 **Auslage**:
 Michas ausgelegte Stammeskarten vor ihm, höchstens zwölf in drei **Reihen** zu je vier. Im Code `tableau` (#35: `robberDisplay` las sich als Bildschirm).
@@ -91,7 +99,7 @@ Der erste Schritt einer neuen Partie, vor Runde 1: zeigt die **Aufgaben**, darun
 _Avoid_: Startbildschirm, Setup
 
 **Kopfleiste**:
-Die oberste Zeile der App: links der Titel „Targi“, in der Mitte der Knopf „Aufgaben“, rechts die Rundenanzeige. Sie bricht nie um; in der **Übersicht** ist der Knopf ausgeblendet, Titel und Rundenanzeige bleiben an ihrem Platz.
+Die oberste Zeile der App: links der Titel „Targi“, in der Mitte der Knopf „Aufgaben“, rechts die Rundenanzeige. Sie bricht nie um; in der **Übersicht** und im **Spielende** ist der Knopf ausgeblendet, Titel und Rundenanzeige bleiben an ihrem Platz.
 _Avoid_: Header, Titelleiste
 
 **Weiter-Knopf**:
@@ -99,5 +107,5 @@ Der große Knopf unten, der die Partie einen Schritt weiterbringt; seine Beschri
 _Avoid_: Weiter-Button, Hauptknopf
 
 **Statuszeile**:
-Die zwei Zeilen oben unter der **Kopfleiste**: die erste sagt, welcher Schritt dran ist, die zweite, wer die Runde beginnt, am Rundenende stattdessen die Erinnerung, **Andys** Karten abzuwerfen. Innerhalb einer Phase verändert keine der beiden Zeilen ihre Höhe, damit **Brettplan** und **Weiter-Knopf** nicht springen: die erste ist in **Rundenablauf** und **Spielende** zwei Textzeilen hoch, in der **Vorbereitung** eine, denn dort bricht ihr Text nie um; die zweite ist immer eine Textzeile hoch.
+Die zwei Zeilen oben unter der **Kopfleiste**: die erste sagt, welcher Schritt dran ist, die zweite, wer die Runde beginnt, am Rundenende stattdessen die Erinnerung, **Andys** Karten abzuwerfen, im **Spielende** nichts. Innerhalb einer Phase verändert keine der beiden Zeilen ihre Höhe, damit **Brettplan** und **Weiter-Knopf** nicht springen: die erste ist in **Rundenablauf** und **Spielende** zwei Textzeilen hoch, in der **Vorbereitung** eine, denn dort bricht ihr Text nie um; die zweite ist immer eine Textzeile hoch.
 _Avoid_: Statusleiste, Header, Hinweisbox

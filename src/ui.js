@@ -5,17 +5,23 @@ import {
   andyRoll,
   applyAction,
   boardPlan,
+  canEndWithTwelfthCard,
+  checklist,
   currentPhase,
   currentStep,
   hindrance,
+  isValidVictoryPoints,
   newGame,
   nextAction,
+  result,
+  roundBonus,
   shownRound,
   startingGoods,
   statusNote,
   tasks,
-} from './game.js?v=202612150807';
-import { showTitleImage } from './title-image.js?v=202612150807';
+  victoryTask,
+} from './game.js?v=202612150918';
+import { showTitleImage } from './title-image.js?v=202612150918';
 
 // First of all, so that an error further down can never leave the app covered.
 showTitleImage(document.getElementById('title-image'));
@@ -34,8 +40,9 @@ const STATUS_NOTES = {
 };
 
 /**
- * Per step: status text, the text when the last tap also rolled for Andy (his
- * move is named first), and the label of the button that sends the next action.
+ * Per step: status text (or a function of the game giving it), the text when the
+ * last tap also rolled for Andy (his move is named first), and the label of the
+ * button that sends the next action.
  */
 const STEPS = {
   // Not a step of the Spiellogik: the Einstellungen show before a game exists.
@@ -49,7 +56,11 @@ const STEPS = {
     afterAndy: (andyText) => `${andyText}. Alle Targi gesetzt`,
     button: 'Runde beenden',
   },
-  gameOver: { text: 'Partie zu Ende', button: null },
+  // The checklist of the Spielende (#6).
+  checklist: { text: 'Partie zu Ende', button: 'Auswerten' },
+  // „Neue Partie“ is no action of the Spiellogik: the game is over, so it goes back
+  // to the Einstellungen without asking; nothing is lost (#6).
+  result: { text: (game) => (result(game).victory ? 'Sieg!' : 'Niederlage'), button: 'Neue Partie' },
 };
 
 // The card itself shows on the Brettplan; the counter keeps the text changing
@@ -124,6 +135,70 @@ function renderTaskList(list, game) {
 
 const ANDY_LABEL = { current: ', Andy setzt hier', earlier: ', Andy hat hier gesetzt' };
 
+/** Michas Siegpunkte as entered: a whole number from 0, or null while the field is empty or invalid. */
+function enteredVictoryPoints() {
+  const value = el('victory-points').value.trim();
+  const victoryPoints = value === '' ? NaN : Number(value);
+  return isValidVictoryPoints(victoryPoints) ? victoryPoints : null;
+}
+
+/** „Auswerten“: Michas Siegpunkte and the areas of the Aufgaben he ticked. */
+const evaluation = () => ({
+  type: 'evaluate',
+  victoryPoints: enteredVictoryPoints(),
+  fulfilled: [...el('checklist-tasks').querySelectorAll('input:checked')].map((input) => input.dataset.area),
+});
+
+/**
+ * The checklist, filled on entering the Spielende: the Siegpunkte field empty with
+ * the Siegpunktaufgabe beside it, the Rundenbonus if there is one, and one switch
+ * per further Aufgabe, preselected off (#6).
+ */
+function renderChecklist() {
+  el('victory-target').textContent = `Siegpunktaufgabe: mindestens ${victoryTask(state).points}`;
+  const bonus = roundBonus(state);
+  el('round-bonus').textContent = `Rundenbonus: +${bonus} Siegpunkte`;
+  el('round-bonus').hidden = bonus === 0;
+  const rows = checklist(state).map((task) => {
+    const view = TASK_VIEWS[task.area];
+    const row = document.createElement('label');
+    row.className = 'setting';
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.dataset.area = task.area;
+    const text = document.createElement('span');
+    text.className = 'checklist-task';
+    const name = document.createElement('strong');
+    name.textContent = view.name;
+    const meaning = document.createElement('span');
+    meaning.textContent = view.text(task);
+    text.append(name, meaning);
+    row.append(input, text);
+    return row;
+  });
+  el('checklist-tasks').replaceChildren(...rows);
+}
+
+/** The Siegpunktaufgabe in the Ergebnis: Michas Siegpunkte, with the Rundenbonus added if there is one. */
+function victoryPointsSum({ victoryPoints, roundBonus: bonus, total }, task) {
+  const sum = bonus > 0 ? `${victoryPoints} + ${bonus} Rundenbonus = ${total}` : `${total}`;
+  return `${sum} Siegpunkte, mindestens ${task.points}`;
+}
+
+/** The Ergebnis: every Aufgabe with whether it is fulfilled; the Siegpunktaufgabe with the sum. */
+function renderResult() {
+  const gameResult = result(state);
+  const entries = gameResult.tasks.map((task) => {
+    const view = TASK_VIEWS[task.area];
+    // The Ergebnis lists copies of the Aufgaben, so compare by area, not by identity.
+    const meaning = task.area === victoryTask(state).area ? victoryPointsSum(gameResult, task) : view.text(task);
+    const item = listEntry(view.name, task.fulfilled ? 'erfüllt' : 'nicht erfüllt', meaning);
+    item.toggleAttribute('data-missed', !task.fulfilled);
+    return item;
+  });
+  el('result-tasks').replaceChildren(...entries);
+}
+
 /** Draws the Brettplan cells around the centre, exactly as the Spiellogik describes them. */
 function renderBoard() {
   const board = el('board');
@@ -153,14 +228,16 @@ function render() {
   const settings = state === null;
   const step = settings ? 'settings' : currentStep(state);
   const view = STEPS[step];
-  const over = step === 'gameOver';
+  // The Einstellungen come before a game exists but belong to the Vorbereitung.
+  const phase = settings ? 'preparation' : currentPhase(state);
+  const over = phase === 'gameEnd';
   const overview = step === 'overview';
   const andy = settings ? null : andyRoll(state);
+  const stepText = typeof view.text === 'function' ? view.text(state) : view.text;
 
   el('round').textContent = settings ? '' : roundText(shownRound(state));
-  el('step').textContent = andy?.justRolled && view.afterAndy ? view.afterAndy(andyCountText(andy)) : view.text;
-  // The Einstellungen come before a game exists but belong to the Vorbereitung.
-  el('step').dataset.phase = settings ? 'preparation' : currentPhase(state);
+  el('step').textContent = andy?.justRolled && view.afterAndy ? view.afterAndy(andyCountText(andy)) : stepText;
+  el('step').dataset.phase = phase;
   const note = settings ? null : STATUS_NOTES[statusNote(state)];
   el('status-note').textContent = note?.text ?? '';
   el('status-note').toggleAttribute('data-reminder', Boolean(note?.reminder));
@@ -171,17 +248,43 @@ function render() {
   // In the Übersicht the Aufgaben show in place of the Brettplan, so the button to show them is not needed.
   el('overview').hidden = !overview;
   if (overview) renderTaskList(el('overview-tasks'), state);
-  el('show-tasks').hidden = settings || overview;
+  // In the Spielende the checklist and the Ergebnis show the Aufgaben themselves.
+  el('show-tasks').hidden = settings || overview || over;
   el('placement').hidden = settings || over || overview;
-  if (settings) return;
+  el('twelfth-card-row').hidden = phase !== 'roundPlay';
+  el('twelfth-card').hidden = settings || !canEndWithTwelfthCard(state);
+  // Only on entering the checklist: a later render must not wipe what Micha entered.
+  if (step === 'checklist' && el('checklist').hidden) {
+    el('victory-points').value = '';
+    renderChecklist();
+  }
+  el('checklist').hidden = step !== 'checklist';
+  el('next').disabled = step === 'checklist' && enteredVictoryPoints() === null;
+  el('result').hidden = step !== 'result';
+  if (step === 'result') renderResult();
+  if (settings || over) return;
   el('card-name').textContent = andy ? andy.edgeCard.name : '';
   renderBoard();
 }
 
+/** The action the Weiter-Knopf sends: „Auswerten“ carries what Micha entered. */
+const nextButtonAction = () => (nextAction(state) === 'evaluate' ? evaluation() : { type: nextAction(state) });
+
 el('next').addEventListener('click', () => {
-  state =
-    state === null ? newGame(chosenSettings(), rollD12) : applyAction(state, { type: nextAction(state) }, rollD12);
+  if (state === null) state = newGame(chosenSettings(), rollD12);
+  else if (currentStep(state) === 'result') state = null;
+  else state = applyAction(state, nextButtonAction(), rollD12);
   render();
+});
+
+el('twelfth-card').addEventListener('click', () => {
+  state = applyAction(state, { type: 'twelfthCard' }, rollD12);
+  render();
+});
+
+// „Auswerten“ only once the Siegpunkte are a whole number from 0.
+el('victory-points').addEventListener('input', () => {
+  el('next').disabled = enteredVictoryPoints() === null;
 });
 
 // Michas Startwaren never change, so the Einstellungen get their line once. On a

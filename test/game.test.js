@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { andyRoll, applyAction, currentPhase, currentStep, newGame, nextAction, statusNote } from '../src/game.js';
 import { edgeCardForRoll } from '../src/rules.js';
-import { ANDY_STARTS, MICHA_STARTS, constantDie, fixedDie, startedGame } from './helpers.js';
+import { ANDY_STARTS, MICHA_STARTS, constantDie, fixedDie, nextButtonAction, startedGame } from './helpers.js';
 
 /** Taps „Gesetzt“ until the round's placements are done, recording what each tap changed. */
 function playPlacements(game, die) {
@@ -156,13 +156,13 @@ describe('Runden', () => {
 
     game = applyAction(game, { type: 'raidPaid' }, fixedDie());
 
-    expect(currentStep(game)).toBe('gameOver');
+    expect(currentStep(game)).toBe('checklist');
     expect(game.andyPlacements).toEqual([]);
     expect(() => applyAction(game, { type: 'raidPaid' }, fixedDie())).toThrow();
     expect(() => applyAction(game, { type: 'endRound' }, fixedDie())).toThrow();
     expect(() => applyAction(game, { type: 'michaPlaces' }, fixedDie())).toThrow();
     expect(() => applyAction(game, { type: 'andyPlaces' }, fixedDie(9))).toThrow();
-    expect(nextAction(game)).toBeNull();
+    expect(nextAction(game)).toBe('evaluate');
   });
 });
 
@@ -225,7 +225,7 @@ describe('zweite Zeile der Statuszeile', () => {
   it('bei Spielende ist sie leer', () => {
     const game = playToGameOver();
 
-    expect(currentStep(game)).toBe('gameOver');
+    expect(currentStep(game)).toBe('checklist');
     expect(statusNote(game)).toBeNull();
   });
 });
@@ -270,7 +270,7 @@ describe('Andys Wurf in der Anzeige', () => {
   it('nach der letzten Runde ist kein Wurf mehr frisch', () => {
     const game = playToGameOver();
 
-    expect(currentStep(game)).toBe('gameOver');
+    expect(currentStep(game)).toBe('checklist');
     expect(andyRoll(game)?.justRolled ?? false).toBe(false);
   });
 });
@@ -342,8 +342,8 @@ describe('Phase der Partie', () => {
     const die = constantDie(9);
     let game = newGame({}, fixedDie(MICHA_STARTS, 6));
     const phases = new Map([[currentStep(game), currentPhase(game)]]);
-    while (nextAction(game)) {
-      game = applyAction(game, { type: nextAction(game) }, die);
+    while (nextButtonAction(game)) {
+      game = applyAction(game, nextButtonAction(game), die);
       phases.set(currentStep(game), currentPhase(game));
     }
 
@@ -353,7 +353,8 @@ describe('Phase der Partie', () => {
       roundEnd: 'roundPlay',
       raid: 'roundPlay',
       finalRaid: 'roundPlay',
-      gameOver: 'gameEnd',
+      checklist: 'gameEnd',
+      result: 'gameEnd',
     });
   });
 });

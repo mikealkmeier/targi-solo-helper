@@ -6,13 +6,13 @@
   <meta name="theme-color" content="#7a3e1d">
   <title>Targi Solo-Helfer</title>
   <!-- ?v= on every local file: new HTML never runs old cached scripts (#19). Set it with npm run bump. -->
-  <link rel="stylesheet" href="style.css?v=202612150807">
-  <script type="module" src="src/ui.js?v=202612150807"></script>
+  <link rel="stylesheet" href="style.css?v=202612150918">
+  <script type="module" src="src/ui.js?v=202612150918"></script>
 </head>
 <body>
   <!-- Titelbild (#52): disappears after 2 s or on a tap; the tap reaches nothing beneath. -->
   <div id="title-image" class="title-image">
-    <img src="assets/cover.webp?v=202612150807" alt="Targi">
+    <img src="assets/cover.webp?v=202612150918" alt="Targi">
   </div>
 
   <main>
@@ -72,6 +72,29 @@
         <span class="swatch" data-andy="current" aria-hidden="true"></span> Andy setzt hier
         · <span class="swatch" data-robber aria-hidden="true">R</span> Räuber
       </p>
+    </section>
+
+    <!-- Rundenablauf: the second way on from the Rundenende (#6). The row keeps its
+         place in every step of the Rundenablauf, so the Brettplan never jumps; the
+         button shows only at the Rundenende. -->
+    <div id="twelfth-card-row" class="twelfth-card-row">
+      <button id="twelfth-card" type="button" class="secondary">Zwölfte Stammeskarte</button>
+    </div>
+
+    <!-- Spielende (#6): Michas Siegpunkte and one switch per further Aufgabe, in the
+         Brettplan's place. The Hindernis is no Aufgabe and never in it. -->
+    <section id="checklist" class="checklist" aria-label="Checkliste">
+      <label class="setting">
+        <span class="checklist-task"><strong>Deine Siegpunkte</strong><span id="victory-target" class="setting-note"></span></span>
+        <input id="victory-points" type="number" inputmode="numeric" min="0" step="1">
+      </label>
+      <p id="round-bonus" class="round-bonus"></p>
+      <div id="checklist-tasks" class="checklist-tasks"></div>
+    </section>
+
+    <!-- The Ergebnis: Sieg or Niederlage in the Statuszeile, here every Aufgabe with whether it is fulfilled. -->
+    <section id="result" class="overview" aria-label="Ergebnis">
+      <ul id="result-tasks" class="tasks"></ul>
     </section>
 
     <button id="next" type="button" class="primary"></button>
