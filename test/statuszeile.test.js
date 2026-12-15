@@ -28,7 +28,7 @@ describe('Statuszeile, erste Zeile', () => {
     expect(preparation).toEqual({ height: step['line-height'] });
   });
 
-  it('zentriert einen einzeiligen Text vertikal im Zwei-Zeilen-Raum', () => {
+  it('zentriert in Rundenablauf und Spielende einen einzeiligen Text vertikal im Zwei-Zeilen-Raum', () => {
     expect(step.display).toBe('flex');
     expect(step['align-items']).toBe('center');
     expect(step['justify-content']).toBe('center');
