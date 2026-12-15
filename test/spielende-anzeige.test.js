@@ -11,7 +11,7 @@ const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const tagOf = (id) => html.match(new RegExp(`<[a-z]+ [^>]*id="${id}"[^>]*>`))?.[0] ?? '';
 
 describe('Knopf „Zwölfte Stammeskarte“', () => {
-  const endRow = html.match(/<div id="end-row"[^>]*>\s*<button([^>]*)>([^<]*)<\/button>\s*<\/div>/);
+  const endRow = html.match(/<div id="twelfth-card-row"[^>]*>\s*<button([^>]*)>([^<]*)<\/button>\s*<\/div>/);
 
   it('steht als kleiner Knopf in einer eigenen Zeile', () => {
     expect(endRow?.[2]).toBe('Zwölfte Stammeskarte');
@@ -19,15 +19,15 @@ describe('Knopf „Zwölfte Stammeskarte“', () => {
     expect(endRow?.[1]).toMatch(/\bclass="secondary"/);
   });
 
-  it('seine Zeile folgt auf den Brettplan; bis zum Weiter-Knopf kommen nur noch Checkliste und Ergebnis, die im Rundenablauf ausgeblendet sind', () => {
-    const order = ['placement', 'end-row', 'checklist', 'result', 'next'].map((id) => html.indexOf(`id="${id}"`));
+  it('seine Zeile folgt auf den Brettplan; bis zum Weiter-Knopf kommen im Markup nur noch Checkliste und Ergebnis', () => {
+    const order = ['placement', 'twelfth-card-row', 'checklist', 'result', 'next'].map((id) => html.indexOf(`id="${id}"`));
 
     expect(order.every((position) => position >= 0)).toBe(true);
     expect(order).toEqual([...order].sort((a, b) => a - b));
   });
 
   it('seine Zeile behält die Höhe der Mindest-Tippfläche, auch wenn der Knopf ausgeblendet ist, damit der Brettplan nicht springt', () => {
-    expect(rule('.end-row')['min-height']).toBe('var(--tap-target)');
+    expect(rule('.twelfth-card-row')['min-height']).toBe('var(--tap-target)');
   });
 });
 
@@ -36,6 +36,7 @@ describe('Checkliste am Spielende', () => {
     const section = html.match(/<section id="checklist"[\s\S]*?<\/section>/)?.[0] ?? '';
 
     expect(section).toContain('<strong>Deine Siegpunkte</strong>');
+    expect(section).toMatch(/<input id="victory-points"/);
     expect(tagOf('victory-points')).toMatch(/type="number"/);
     expect(tagOf('victory-points')).toMatch(/min="0"/);
     expect(tagOf('victory-points')).toMatch(/step="1"/);
@@ -56,6 +57,16 @@ describe('Checkliste am Spielende', () => {
     expect(rule('.setting')['min-height']).toBe('var(--tap-target)');
     expect(rule('.checklist').gap).toBe('0.375rem');
     expect(rule('.checklist-tasks').gap).toBe('0.375rem');
+  });
+
+  it('darunter steht die Siegpunktaufgabe klein, 0.875rem wie „immer dabei“', () => {
+    expect(tagOf('victory-target')).toMatch(/class="setting-note"/);
+    expect(rule('.checklist-task .setting-note')).toEqual({ 'font-size': '0.875rem' });
+    expect(rule('.setting-note')['font-size']).toBe('0.875rem');
+  });
+
+  it('„Auswerten“ ist ausgegraut, solange die Siegpunkte fehlen', () => {
+    expect(rule('button.primary:disabled')).toEqual({ opacity: '0.5', filter: 'none' });
   });
 
   it('ein zweizeiliger Text staucht die Checkbox nicht', () => {

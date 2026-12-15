@@ -86,7 +86,7 @@ describe('Überfall', () => {
     }
 
     expect(raidsAfterRound).toEqual([3, 6, 9, 12]);
-    expect(currentStep(game)).toBe('gameOver');
+    expect(currentStep(game)).toBe('checklist');
   });
 
   it.each(BOTH_STARTERS)('%s beginnt Runde 1: nach Runde 12 kommt der letzte Überfall mit dem Räuber auf Karte 16, dann Spielende', (_, starter) => {
@@ -100,7 +100,7 @@ describe('Überfall', () => {
 
     game = applyAction(game, { type: 'raidPaid' }, fixedDie());
 
-    expect(currentStep(game)).toBe('gameOver');
+    expect(currentStep(game)).toBe('checklist');
     expect(nextAction(game)).toBe('evaluate');
   });
 

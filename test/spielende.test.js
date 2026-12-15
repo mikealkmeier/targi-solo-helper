@@ -4,6 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   applyAction,
+  canEndWithTwelfthCard,
   checklist,
   currentPhase,
   currentStep,
@@ -13,6 +14,7 @@ import {
   roundBonus,
   shownRound,
   statusNote,
+  victoryTask,
 } from '../src/game.js';
 import { MICHA_STARTS, constantDie, fixedDie, startedGame } from './helpers.js';
 
@@ -28,7 +30,7 @@ function playToRoundEnd(game, round) {
 
 /** Plays every round and pays the fourth Überfall. */
 function playToLastRoundEnd(game) {
-  while (currentStep(game) !== 'gameOver') game = applyAction(game, { type: nextAction(game) }, die);
+  while (currentStep(game) !== 'checklist') game = applyAction(game, { type: nextAction(game) }, die);
   return game;
 }
 
@@ -36,7 +38,7 @@ describe('Spielende mit der zwölften Stammeskarte', () => {
   it('ist im Schritt Rundenende möglich und führt zur Checkliste „Partie zu Ende“ in der Phase Spielende', () => {
     const game = applyAction(playToRoundEnd(startedGame(MICHA_STARTS), 9), { type: 'twelfthCard' }, die);
 
-    expect(currentStep(game)).toBe('gameOver');
+    expect(currentStep(game)).toBe('checklist');
     expect(currentPhase(game)).toBe('gameEnd');
     expect(shownRound(game)).toBeNull();
   });
@@ -52,12 +54,17 @@ describe('Spielende mit der zwölften Stammeskarte', () => {
   });
 
   it('ist nur im Schritt Rundenende möglich, nicht beim Setzen, im Überfall oder in der Übersicht', () => {
+    const overview = newGame({}, fixedDie(MICHA_STARTS, 6));
     const placing = startedGame(MICHA_STARTS);
     const raid = applyAction(playToRoundEnd(placing, 3), { type: 'endRound' }, die);
 
+    expect(currentStep(overview)).toBe('overview');
     expect(currentStep(raid)).toBe('raid');
-    expect(() => applyAction(placing, { type: 'twelfthCard' }, die)).toThrow();
-    expect(() => applyAction(raid, { type: 'twelfthCard' }, die)).toThrow();
+    for (const game of [overview, placing, raid]) {
+      expect(canEndWithTwelfthCard(game)).toBe(false);
+      expect(() => applyAction(game, { type: 'twelfthCard' }, die)).toThrow();
+    }
+    expect(canEndWithTwelfthCard(playToRoundEnd(placing, 3))).toBe(true);
   });
 
   it('würfelt nicht für Andy', () => {
@@ -136,6 +143,7 @@ describe('Ergebnis', () => {
       victory: true,
       victoryPoints: 31,
       roundBonus: 3,
+      total: 34,
       tasks: [
         { area: 'victoryPoints', roll: 5, points: 34, fulfilled: true },
         { area: 'resources', roll: 1, entry: 1, goods: '2 Datteln', fulfilled: true },
@@ -171,6 +179,11 @@ describe('Ergebnis', () => {
 
     expect(checklist(game)).toEqual([]);
     expect(result(evaluate(game, 35, [])).victory).toBe(true);
+  });
+
+  it('die Siegpunktaufgabe ist in jeder Partie dabei, auch ohne weitere Bereiche', () => {
+    expect(victoryTask(fullGame())).toEqual({ area: 'victoryPoints', roll: 5, points: 34 });
+    expect(victoryTask(startedGame(MICHA_STARTS))).toEqual({ area: 'victoryPoints', roll: 6, points: 35 });
   });
 
   it('gibt es erst nach „Auswerten“', () => {

@@ -10,6 +10,7 @@ import {
   currentPhase,
   currentStep,
   hindrance,
+  isValidVictoryPoints,
   newGame,
   nextAction,
   result,
@@ -18,8 +19,9 @@ import {
   startingGoods,
   statusNote,
   tasks,
-} from './game.js?v=202612150915';
-import { showTitleImage } from './title-image.js?v=202612150915';
+  victoryTask,
+} from './game.js?v=202612150918';
+import { showTitleImage } from './title-image.js?v=202612150918';
 
 // First of all, so that an error further down can never leave the app covered.
 showTitleImage(document.getElementById('title-image'));
@@ -55,7 +57,7 @@ const STEPS = {
     button: 'Runde beenden',
   },
   // The checklist of the Spielende (#6).
-  gameOver: { text: 'Partie zu Ende', button: 'Auswerten' },
+  checklist: { text: 'Partie zu Ende', button: 'Auswerten' },
   // „Neue Partie“ is no action of the Spiellogik: the game is over, so it goes back
   // to the Einstellungen without asking; nothing is lost (#6).
   result: { text: (game) => (result(game).victory ? 'Sieg!' : 'Niederlage'), button: 'Neue Partie' },
@@ -136,7 +138,8 @@ const ANDY_LABEL = { current: ', Andy setzt hier', earlier: ', Andy hat hier ges
 /** Michas Siegpunkte as entered: a whole number from 0, or null while the field is empty or invalid. */
 function enteredVictoryPoints() {
   const value = el('victory-points').value.trim();
-  return /^\d+$/.test(value) ? Number(value) : null;
+  const victoryPoints = value === '' ? NaN : Number(value);
+  return isValidVictoryPoints(victoryPoints) ? victoryPoints : null;
 }
 
 /** „Auswerten“: Michas Siegpunkte and the areas of the Aufgaben he ticked. */
@@ -146,16 +149,13 @@ const evaluation = () => ({
   fulfilled: [...el('checklist-tasks').querySelectorAll('input:checked')].map((input) => input.dataset.area),
 });
 
-const victoryTask = (game) => tasks(game).find((task) => task.area === 'victoryPoints');
-
 /**
- * The checklist, fresh on entering the Spielende: the Siegpunkte field empty with
+ * The checklist, filled on entering the Spielende: the Siegpunkte field empty with
  * the Siegpunktaufgabe beside it, the Rundenbonus if there is one, and one switch
  * per further Aufgabe, preselected off (#6).
  */
 function renderChecklist() {
   el('victory-target').textContent = `Siegpunktaufgabe: mindestens ${victoryTask(state).points}`;
-  el('victory-points').value = '';
   const bonus = roundBonus(state);
   el('round-bonus').textContent = `Rundenbonus: +${bonus} Siegpunkte`;
   el('round-bonus').hidden = bonus === 0;
@@ -180,8 +180,8 @@ function renderChecklist() {
 }
 
 /** The Siegpunktaufgabe in the Ergebnis: Michas Siegpunkte, with the Rundenbonus added if there is one. */
-function victoryPointsSum({ victoryPoints, roundBonus: bonus }, task) {
-  const sum = bonus > 0 ? `${victoryPoints} + ${bonus} Rundenbonus = ${victoryPoints + bonus}` : `${victoryPoints}`;
+function victoryPointsSum({ victoryPoints, roundBonus: bonus, total }, task) {
+  const sum = bonus > 0 ? `${victoryPoints} + ${bonus} Rundenbonus = ${total}` : `${total}`;
   return `${sum} Siegpunkte, mindestens ${task.points}`;
 }
 
@@ -190,7 +190,8 @@ function renderResult() {
   const gameResult = result(state);
   const entries = gameResult.tasks.map((task) => {
     const view = TASK_VIEWS[task.area];
-    const meaning = task.area === 'victoryPoints' ? victoryPointsSum(gameResult, task) : view.text(task);
+    // The Ergebnis lists copies of the Aufgaben, so compare by area, not by identity.
+    const meaning = task.area === victoryTask(state).area ? victoryPointsSum(gameResult, task) : view.text(task);
     const item = listEntry(view.name, task.fulfilled ? 'erfüllt' : 'nicht erfüllt', meaning);
     item.toggleAttribute('data-missed', !task.fulfilled);
     return item;
@@ -242,7 +243,6 @@ function render() {
   el('status-note').toggleAttribute('data-reminder', Boolean(note?.reminder));
   el('next').hidden = !view.button;
   el('next').textContent = view.button ?? '';
-  el('next').disabled = false;
 
   el('settings').hidden = !settings;
   // In the Übersicht the Aufgaben show in place of the Brettplan, so the button to show them is not needed.
@@ -251,14 +251,16 @@ function render() {
   // In the Spielende the checklist and the Ergebnis show the Aufgaben themselves.
   el('show-tasks').hidden = settings || overview || over;
   el('placement').hidden = settings || over || overview;
-  el('end-row').hidden = phase !== 'roundPlay';
+  el('twelfth-card-row').hidden = phase !== 'roundPlay';
   el('twelfth-card').hidden = settings || !canEndWithTwelfthCard(state);
-  el('checklist').hidden = step !== 'gameOver';
-  el('result').hidden = step !== 'result';
-  if (step === 'gameOver') {
+  // Only on entering the checklist: a later render must not wipe what Micha entered.
+  if (step === 'checklist' && el('checklist').hidden) {
+    el('victory-points').value = '';
     renderChecklist();
-    el('next').disabled = true;
   }
+  el('checklist').hidden = step !== 'checklist';
+  el('next').disabled = step === 'checklist' && enteredVictoryPoints() === null;
+  el('result').hidden = step !== 'result';
   if (step === 'result') renderResult();
   if (settings || over) return;
   el('card-name').textContent = andy ? andy.edgeCard.name : '';

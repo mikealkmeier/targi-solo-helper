@@ -156,7 +156,7 @@ describe('Runden', () => {
 
     game = applyAction(game, { type: 'raidPaid' }, fixedDie());
 
-    expect(currentStep(game)).toBe('gameOver');
+    expect(currentStep(game)).toBe('checklist');
     expect(game.andyPlacements).toEqual([]);
     expect(() => applyAction(game, { type: 'raidPaid' }, fixedDie())).toThrow();
     expect(() => applyAction(game, { type: 'endRound' }, fixedDie())).toThrow();
@@ -225,7 +225,7 @@ describe('zweite Zeile der Statuszeile', () => {
   it('bei Spielende ist sie leer', () => {
     const game = playToGameOver();
 
-    expect(currentStep(game)).toBe('gameOver');
+    expect(currentStep(game)).toBe('checklist');
     expect(statusNote(game)).toBeNull();
   });
 });
@@ -270,7 +270,7 @@ describe('Andys Wurf in der Anzeige', () => {
   it('nach der letzten Runde ist kein Wurf mehr frisch', () => {
     const game = playToGameOver();
 
-    expect(currentStep(game)).toBe('gameOver');
+    expect(currentStep(game)).toBe('checklist');
     expect(andyRoll(game)?.justRolled ?? false).toBe(false);
   });
 });
@@ -353,7 +353,7 @@ describe('Phase der Partie', () => {
       roundEnd: 'roundPlay',
       raid: 'roundPlay',
       finalRaid: 'roundPlay',
-      gameOver: 'gameEnd',
+      checklist: 'gameEnd',
       result: 'gameEnd',
     });
   });

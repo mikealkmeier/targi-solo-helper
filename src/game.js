@@ -14,10 +14,10 @@ import {
   robberCard,
   rowsForRoll,
   victoryPointsForRoll,
-} from './rules.js?v=202612150915';
+} from './rules.js?v=202612150918';
 
 // The Einstellungen show Michas Startwaren before a game exists; they are no part of its state.
-export { startingGoods } from './rules.js?v=202612150915';
+export { startingGoods } from './rules.js?v=202612150918';
 
 /**
  * The areas Micha can switch on, in the fixed order their Aufgaben are rolled,
@@ -104,17 +104,16 @@ function nextPlacer(state) {
  * What happens next: 'overview' before round 1 (Aufgaben and start player),
  * 'raid' at the start of a round whose Überfall is still to
  * be paid ('finalRaid' for the fourth, which ends the game), 'micha' places a
- * Targi, 'roundEnd' once both have placed all Targi, or 'gameOver' (the
- * checklist „Partie zu Ende“) after the fourth Überfall or once Micha ended the
+ * Targi, 'roundEnd' once both have placed all Targi, or 'checklist' („Partie zu Ende“) after the fourth Überfall or once Micha ended the
  * game with his twelfth Stammeskarte, then 'result' after „Auswerten“. Andy has no step of his own: his Einsetzwurf happens within
  * the action that makes it his turn.
  */
 export function currentStep(state) {
   if (state.overviewDue) return 'overview';
   if (state.evaluation) return 'result';
-  if (state.endedWithTwelfthCard) return 'gameOver';
+  if (state.endedWithTwelfthCard) return 'checklist';
   if (state.raidDue) return pastLastRound(state) ? 'finalRaid' : 'raid';
-  if (pastLastRound(state)) return 'gameOver';
+  if (pastLastRound(state)) return 'checklist';
   return nextPlacer(state) ? 'micha' : 'roundEnd';
 }
 
@@ -127,7 +126,7 @@ export function currentStep(state) {
 export function currentPhase(state) {
   const step = currentStep(state);
   if (step === 'overview') return 'preparation';
-  return step === 'gameOver' || step === 'result' ? 'gameEnd' : 'roundPlay';
+  return step === 'checklist' || step === 'result' ? 'gameEnd' : 'roundPlay';
 }
 
 /**
@@ -167,7 +166,7 @@ export function statusNote(state) {
 
 /** The one action that moves the game on from each step; none once the Ergebnis shows. */
 const ACTION_FOR_STEP = {
-  gameOver: 'evaluate',
+  checklist: 'evaluate',
   overview: 'startGame',
   raid: 'raidPaid',
   finalRaid: 'raidPaid',
@@ -193,15 +192,21 @@ export const canEndWithTwelfthCard = (state) => currentStep(state) === 'roundEnd
  */
 export function checklist(state) {
   if (currentPhase(state) !== 'gameEnd') return [];
-  return state.tasks.filter((task) => task.area !== 'victoryPoints');
+  return state.tasks.filter((task) => task !== victoryTask(state));
 }
+
+/** The Siegpunktaufgabe, part of every game. */
+export const victoryTask = (state) => state.tasks.find((task) => task.area === 'victoryPoints');
+
+/** Whether a number can be Michas Siegpunkte: a whole number from 0. */
+export const isValidVictoryPoints = (victoryPoints) => Number.isInteger(victoryPoints) && victoryPoints >= 0;
 
 /**
  * „Auswerten“ carries Michas Siegpunkte, a whole number from 0, and the areas of
  * the Aufgaben he ticked, each one of the checklist.
  */
 function validEvaluation(state, { victoryPoints, fulfilled }) {
-  if (!Number.isInteger(victoryPoints) || victoryPoints < 0) {
+  if (!isValidVictoryPoints(victoryPoints)) {
     throw new Error(`Siegpunkte must be a whole number from 0: ${victoryPoints}`);
   }
   const areas = checklist(state).map((task) => task.area);
@@ -212,21 +217,23 @@ function validEvaluation(state, { victoryPoints, fulfilled }) {
 
 /**
  * The Ergebnis after „Auswerten“, null before: Sieg if Siegpunkte plus
- * Rundenbonus reach the Siegpunktaufgabe and every further Aufgabe is ticked,
+ * Rundenbonus (the total) reach the Siegpunktaufgabe and every further Aufgabe is ticked,
  * otherwise Niederlage. Each Aufgabe comes with whether it is fulfilled.
  */
 export function result(state) {
   if (!state.evaluation) return null;
   const { victoryPoints, fulfilled } = state.evaluation;
   const bonus = roundBonus(state);
+  const total = victoryPoints + bonus;
   const resultTasks = state.tasks.map((task) => ({
     ...task,
-    fulfilled: task.area === 'victoryPoints' ? victoryPoints + bonus >= task.points : fulfilled.includes(task.area),
+    fulfilled: task === victoryTask(state) ? total >= task.points : fulfilled.includes(task.area),
   }));
   return {
     victory: resultTasks.every((task) => task.fulfilled),
     victoryPoints,
     roundBonus: bonus,
+    total,
     tasks: resultTasks,
   };
 }

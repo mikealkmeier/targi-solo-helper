@@ -301,7 +301,7 @@ button.secondary {
 /* Rundenablauf (#6): the row of „Zwölfte Stammeskarte“ above the Weiter-Knopf. It
    keeps its height in every step of the Rundenablauf, also while its button is
    hidden, so the Brettplan never jumps when the Rundenende comes. */
-.end-row {
+.twelfth-card-row {
   display: flex;
   justify-content: center;
   min-height: var(--tap-target);
@@ -346,6 +346,9 @@ button.secondary {
 }
 
 .checklist-task span { font-size: 1rem; }
+
+/* „Siegpunktaufgabe: mindestens N“ under „Deine Siegpunkte“: small, like the note „immer dabei“. */
+.checklist-task .setting-note { font-size: 0.875rem; }
 
 /* A two-line text beside it never squeezes the checkbox. */
 .checklist .setting input { flex-shrink: 0; }

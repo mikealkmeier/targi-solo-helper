@@ -265,7 +265,7 @@ describe('Aufgaben-Ansicht', () => {
       game = applyAction(game, action, die);
     }
 
-    expect([...seenSteps].sort()).toEqual(['finalRaid', 'gameOver', 'micha', 'overview', 'raid', 'result', 'roundEnd']);
+    expect([...seenSteps].sort()).toEqual(['checklist', 'finalRaid', 'micha', 'overview', 'raid', 'result', 'roundEnd']);
   });
 });
 

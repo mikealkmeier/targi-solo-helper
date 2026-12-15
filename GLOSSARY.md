@@ -31,7 +31,7 @@ Die dritte Phase einer Partie, nach dem **Rundenablauf**: die **Checkliste** und
 _Avoid_: Auswertung, Abrechnung
 
 **Checkliste**:
-Der erste Schritt des **Spielendes**, Statuszeile „Partie zu Ende“: Micha gibt seine Siegpunkte ein und hakt jede **Aufgabe** außer der **Siegpunktaufgabe** ab; das **Hindernis** steht nicht darin. Sein Weiter-Knopf heißt „Auswerten“. Im Code `checklist`, der Schritt `gameOver`.
+Der erste Schritt des **Spielendes**, Statuszeile „Partie zu Ende“: Micha gibt seine Siegpunkte ein und hakt jede **Aufgabe** außer der **Siegpunktaufgabe** ab; das **Hindernis** steht nicht darin. Sein Weiter-Knopf heißt „Auswerten“, im Code die Aktion `evaluate`. Im Code `checklist`, auch als Schritt.
 _Avoid_: Prüfliste, Abfrage
 
 **Ergebnis**:
@@ -49,7 +49,7 @@ Die Figur, die zu Beginn jeder Runde eine Karte im Uhrzeigersinn um das Spielfel
 Die Abgabe, die fällig wird, wenn der **Räuber** zu Beginn einer Runde eine Ecke erreicht: viermal pro Partie, in den Runden 4, 7, 10 und 13 auf den Ecken 4, 8, 12 und 16. Nach den ersten drei wird die Runde ganz normal gespielt; der vierte beendet die Partie.
 
 **Rundenbonus**:
-Ein Siegpunkt je Runde, die noch zu spielen gewesen wäre, wenn Micha die Partie durch das Auslegen seiner zwölften Stammeskarte beendet.
+Ein Siegpunkt je Runde, die noch zu spielen gewesen wäre, wenn Micha die Partie durch das Auslegen seiner zwölften Stammeskarte beendet: 12 − Runde. Micha meldet das mit dem Knopf „Zwölfte Stammeskarte“ am Rundenende, im Code die Aktion `twelfthCard`. Im Code `roundBonus`.
 
 **Auslage**:
 Michas ausgelegte Stammeskarten vor ihm, höchstens zwölf in drei **Reihen** zu je vier. Im Code `tableau` (#35: `robberDisplay` las sich als Bildschirm).
