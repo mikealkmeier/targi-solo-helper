@@ -62,8 +62,8 @@ h1 {
 
 .status { text-align: center; }
 
-/* Always two text lines high, one-line texts centred, so Brettplan and button
-   never move when a step text wraps on a narrow phone (#25). */
+/* In Rundenablauf and Spielende two text lines high, one-line texts centred, so
+   Brettplan and button never move when a step text wraps on a narrow phone (#25). */
 .step {
   margin: 0;
   font-size: 1.5rem;
@@ -73,6 +73,12 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+/* In the Vorbereitung the text never wraps: one text line, the rest goes to the
+   switches or the Aufgaben (#86). */
+.step[data-phase="preparation"] {
+  height: 2rem;
 }
 
 /* Fixed height, so Brettplan and button never move when the text changes or empties. */
@@ -334,7 +340,8 @@ button.secondary {
 /* Entries keep their height; the list scrolls instead of squeezing them. Compact
    (#83): with every area on and the longest texts the list takes thirteen lines,
    which fit at 390×664 (iPhone 13 in Safari) only with this line height, padding
-   and gap (measured with #83: 346 of 360 px in Chrome). */
+   and gap (measured with #83: 346 of 360 px in Chrome; with the one-line Statuszeile
+   of #86: 346 of 392 px, so more than one text line spare). */
 .tasks li {
   flex-shrink: 0;
   display: flex;

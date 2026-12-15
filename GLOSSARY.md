@@ -99,5 +99,5 @@ Der große Knopf unten, der die Partie einen Schritt weiterbringt; seine Beschri
 _Avoid_: Weiter-Button, Hauptknopf
 
 **Statuszeile**:
-Die zwei Zeilen oben unter der **Kopfleiste**: die erste sagt, welcher Schritt dran ist, die zweite, wer die Runde beginnt, am Rundenende stattdessen die Erinnerung, **Andys** Karten abzuwerfen. Keine der beiden Zeilen verändert ihre Höhe, damit **Brettplan** und **Weiter-Knopf** nicht springen: die erste ist immer zwei Textzeilen hoch, die zweite eine.
+Die zwei Zeilen oben unter der **Kopfleiste**: die erste sagt, welcher Schritt dran ist, die zweite, wer die Runde beginnt, am Rundenende stattdessen die Erinnerung, **Andys** Karten abzuwerfen. Innerhalb einer Phase verändert keine der beiden Zeilen ihre Höhe, damit **Brettplan** und **Weiter-Knopf** nicht springen: die erste ist in **Rundenablauf** und **Spielende** zwei Textzeilen hoch, in der **Vorbereitung** eine, denn dort bricht ihr Text nie um; die zweite ist immer eine Textzeile hoch.
 _Avoid_: Statusleiste, Header, Hinweisbox

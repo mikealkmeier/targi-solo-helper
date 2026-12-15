@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { andyRoll, applyAction, currentStep, newGame, nextAction, statusNote } from '../src/game.js';
+import { andyRoll, applyAction, currentPhase, currentStep, newGame, nextAction, statusNote } from '../src/game.js';
 import { edgeCardForRoll } from '../src/rules.js';
 import { ANDY_STARTS, MICHA_STARTS, constantDie, fixedDie, startedGame } from './helpers.js';
 
@@ -333,5 +333,27 @@ describe('Zustand', () => {
     applyAction(game, { type: 'michaPlaces' }, fixedDie(3));
 
     expect(game).toEqual(snapshot);
+  });
+});
+
+// #86: the three phases of a Partie (GLOSSARY.md), named in the code as in the glossary.
+describe('Phase der Partie', () => {
+  it('über eine ganze Partie: Übersicht ist Vorbereitung, Überfälle, Setzen und Rundenende sind Rundenablauf, danach Spielende', () => {
+    const die = constantDie(9);
+    let game = newGame({}, fixedDie(MICHA_STARTS, 6));
+    const phases = new Map([[currentStep(game), currentPhase(game)]]);
+    while (nextAction(game)) {
+      game = applyAction(game, { type: nextAction(game) }, die);
+      phases.set(currentStep(game), currentPhase(game));
+    }
+
+    expect(Object.fromEntries(phases)).toEqual({
+      overview: 'preparation',
+      micha: 'roundPlay',
+      roundEnd: 'roundPlay',
+      raid: 'roundPlay',
+      finalRaid: 'roundPlay',
+      gameOver: 'gameEnd',
+    });
   });
 });

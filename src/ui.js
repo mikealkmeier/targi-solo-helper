@@ -5,6 +5,7 @@ import {
   andyRoll,
   applyAction,
   boardPlan,
+  currentPhase,
   currentStep,
   hindrance,
   newGame,
@@ -13,8 +14,8 @@ import {
   startingGoods,
   statusNote,
   tasks,
-} from './game.js?v=202612132044';
-import { showTitleImage } from './title-image.js?v=202612132044';
+} from './game.js?v=202612150807';
+import { showTitleImage } from './title-image.js?v=202612150807';
 
 // First of all, so that an error further down can never leave the app covered.
 showTitleImage(document.getElementById('title-image'));
@@ -158,6 +159,8 @@ function render() {
 
   el('round').textContent = settings ? '' : roundText(shownRound(state));
   el('step').textContent = andy?.justRolled && view.afterAndy ? view.afterAndy(andyCountText(andy)) : view.text;
+  // The Einstellungen come before a game exists but belong to the Vorbereitung.
+  el('step').dataset.phase = settings ? 'preparation' : currentPhase(state);
   const note = settings ? null : STATUS_NOTES[statusNote(state)];
   el('status-note').textContent = note?.text ?? '';
   el('status-note').toggleAttribute('data-reminder', Boolean(note?.reminder));

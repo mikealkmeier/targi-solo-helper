@@ -14,10 +14,10 @@ import {
   robberCard,
   rowsForRoll,
   victoryPointsForRoll,
-} from './rules.js?v=202612132044';
+} from './rules.js?v=202612150807';
 
 // The Einstellungen show Michas Startwaren before a game exists; they are no part of its state.
-export { startingGoods } from './rules.js?v=202612132044';
+export { startingGoods } from './rules.js?v=202612150807';
 
 /**
  * The areas Micha can switch on, in the fixed order their Aufgaben are rolled,
@@ -109,6 +109,17 @@ export function currentStep(state) {
   if (state.raidDue) return pastLastRound(state) ? 'finalRaid' : 'raid';
   if (pastLastRound(state)) return 'gameOver';
   return nextPlacer(state) ? 'micha' : 'roundEnd';
+}
+
+/**
+ * The phase of the Partie (GLOSSARY.md): 'preparation' in the Übersicht,
+ * 'roundPlay' from round 1 up to and including the fourth Überfall, 'gameEnd' after it.
+ * The Einstellungen belong to the Vorbereitung too, but come before a game exists.
+ */
+export function currentPhase(state) {
+  const step = currentStep(state);
+  if (step === 'overview') return 'preparation';
+  return step === 'gameOver' ? 'gameEnd' : 'roundPlay';
 }
 
 /**
