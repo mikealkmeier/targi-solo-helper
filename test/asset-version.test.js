@@ -3,7 +3,7 @@
 // Every local reference carries the same ?v= version, so new HTML always loads new files.
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { bumpVersion } from '../scripts/bump-version.mjs';
+import { bumpVersion, versionFrom } from '../scripts/bump-version.mjs';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
@@ -45,5 +45,16 @@ describe('bumpVersion', () => {
 
   it('lässt Text ohne Versionsnummer unverändert', () => {
     expect(bumpVersion('const v = 1;', '2')).toBe('const v = 1;');
+  });
+});
+
+// #22: der Deploy-Workflow übergibt die kurze Commit-SHA; von Hand bleibt der Zeitstempel.
+describe('versionFrom', () => {
+  it('nimmt die übergebene Version', () => {
+    expect(versionFrom('81987e5', new Date('2026-12-15T09:30:00Z'))).toBe('81987e5');
+  });
+
+  it('ohne Argument den Zeitstempel bis zur Minute', () => {
+    expect(versionFrom(undefined, new Date('2026-12-15T09:30:45Z'))).toBe('202612150930');
   });
 });

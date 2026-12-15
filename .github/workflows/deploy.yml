@@ -1,0 +1,46 @@
+name: Deploy
+
+# Bei Push auf main: Tests, dann trägt jeder Dateiverweis die kurze Commit-SHA als
+# Versionsnummer, dann geht die Seite auf GitHub Pages (#22, Hintergrund #19).
+on:
+  push:
+    branches: [main]
+  # Von Hand, etwa für den ersten Deploy nach dem Umstellen der Pages-Quelle.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+      - name: Set version to short commit SHA
+        run: node scripts/bump-version.mjs "${GITHUB_SHA::7}"
+      - name: Collect site files
+        run: |
+          mkdir _site
+          cp -r index.html style.css src assets _site/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v5
