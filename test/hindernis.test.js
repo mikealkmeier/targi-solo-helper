@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { applyAction, hindrance, newGame, nextAction, tasks } from '../src/game.js';
-import { ANDY_STARTS, MICHA_STARTS, fixedDie } from './helpers.js';
+import { applyAction, hindrance, newGame, tasks } from '../src/game.js';
+import { ANDY_STARTS, MICHA_STARTS, fixedDie, nextButtonAction } from './helpers.js';
 
 /** A new game with only the Hindernis switched on: start roll, Siegpunktaufgabe roll 6, then the given Hindernis roll. */
 const gameWithHindranceRoll = (roll) => newGame({ hindrance: true }, fixedDie(MICHA_STARTS, 6, roll));
@@ -75,8 +75,9 @@ describe('Hindernis', () => {
       expect(hindrance(game)).toEqual({ roll: 4, entry: 3, effect: SECOND_RAID_TWICE });
       expect(game).toEqual(snapshot);
 
-      if (!nextAction(game)) break;
-      game = applyAction(game, { type: nextAction(game) }, die);
+      const action = nextButtonAction(game);
+      if (!action) break;
+      game = applyAction(game, action, die);
     }
   });
 

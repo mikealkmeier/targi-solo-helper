@@ -228,6 +228,12 @@ button.primary {
 
 button.primary:active { filter: brightness(1.15); }
 
+/* „Auswerten“ before the Siegpunkte are entered (#6). */
+button.primary:disabled {
+  opacity: 0.5;
+  filter: none;
+}
+
 /* Secondary action in the Kopfleiste: shows the Aufgaben, leaves the game alone.
    Minimum tap target high, clearly smaller than the Weiter-Knopf. */
 button.secondary {
@@ -290,6 +296,79 @@ button.secondary {
 .setting-note {
   font-size: 0.875rem;
   opacity: 0.75;
+}
+
+/* Rundenablauf (#6): the row of „Zwölfte Stammeskarte“ above the Weiter-Knopf. It
+   keeps its height in every step of the Rundenablauf, also while its button is
+   hidden, so the Brettplan never jumps when the Rundenende comes. */
+.end-row {
+  display: flex;
+  justify-content: center;
+  min-height: var(--tap-target);
+}
+
+/* Spielende (#6): the checklist in the Brettplan's place, built like the Einstellungen.
+   Like the Übersicht it never grows past that place: in windows smaller than
+   390×664 it scrolls in itself, rows unsqueezed, Weiter-Knopf in place. Centred
+   while it fits; „safe“ keeps the top reachable when it does not. */
+.checklist {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  gap: 0.375rem;
+}
+
+.checklist > * { flex-shrink: 0; }
+
+.checklist-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+/* Compact like the entries of the Aufgaben (#83), but still the minimum tap target
+   high: with the longest texts the checklist fits at 390×664 with more than one
+   text line to spare. */
+.checklist .setting {
+  padding: 0.375rem 0.75rem;
+  font-size: 1rem;
+}
+
+/* Area name, then what it asks for, as in the list of Aufgaben. */
+.checklist-task {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.checklist-task span { font-size: 1rem; }
+
+/* A two-line text beside it never squeezes the checkbox. */
+.checklist .setting input { flex-shrink: 0; }
+
+/* The Siegpunkte field at the end of its row, wide enough for three digits. */
+.setting input[type="number"] {
+  width: 5rem;
+  height: 2.25rem;
+  margin-left: auto;
+  padding: 0 0.5rem;
+  border: 2px solid var(--accent);
+  border-radius: 0.5rem;
+  background: var(--accent-ink);
+  color: var(--ink);
+  font: inherit;
+  text-align: right;
+}
+
+.round-bonus {
+  margin: 0;
+  padding: 0 1rem;
+  font-size: 1.125rem;
+  font-weight: 600;
 }
 
 /* Michas Startwaren below the switches (#62): only text, so no frame like a switch row. */
@@ -387,6 +466,13 @@ button.secondary {
 }
 
 .tasks .hindrance strong { color: var(--accent); }
+
+/* Ergebnis (#6): an Aufgabe that is not fulfilled says so in the accent colour. */
+.tasks li[data-missed] .task-roll {
+  color: var(--accent);
+  font-weight: 700;
+  opacity: 1;
+}
 
 .tasks-dialog {
   width: min(28rem, calc(100% - 2rem));

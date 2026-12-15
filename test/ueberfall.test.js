@@ -101,7 +101,7 @@ describe('Überfall', () => {
     game = applyAction(game, { type: 'raidPaid' }, fixedDie());
 
     expect(currentStep(game)).toBe('gameOver');
-    expect(nextAction(game)).toBeNull();
+    expect(nextAction(game)).toBe('evaluate');
   });
 
   it('der Zustand im Überfall übersteht eine JSON-Hin-und-Rück-Umwandlung', () => {

@@ -14,10 +14,10 @@ import {
   robberCard,
   rowsForRoll,
   victoryPointsForRoll,
-} from './rules.js?v=202612150807';
+} from './rules.js?v=202612150915';
 
 // The Einstellungen show Michas Startwaren before a game exists; they are no part of its state.
-export { startingGoods } from './rules.js?v=202612150807';
+export { startingGoods } from './rules.js?v=202612150915';
 
 /**
  * The areas Micha can switch on, in the fixed order their Aufgaben are rolled,
@@ -63,6 +63,10 @@ export function newGame(settings, die) {
     raidDue: false,
     michaPlaced: 0,
     andyPlacements: [],
+    // Set by „Zwölfte Stammeskarte“: the game ends with this round, with a Rundenbonus.
+    endedWithTwelfthCard: false,
+    // Set by „Auswerten“: Michas Siegpunkte and the areas of the Aufgaben he ticked.
+    evaluation: null,
   };
   return game;
 }
@@ -100,12 +104,15 @@ function nextPlacer(state) {
  * What happens next: 'overview' before round 1 (Aufgaben and start player),
  * 'raid' at the start of a round whose Überfall is still to
  * be paid ('finalRaid' for the fourth, which ends the game), 'micha' places a
- * Targi, 'roundEnd' once both have placed all Targi, or 'gameOver' after the
- * fourth Überfall. Andy has no step of his own: his Einsetzwurf happens within
+ * Targi, 'roundEnd' once both have placed all Targi, or 'gameOver' (the
+ * checklist „Partie zu Ende“) after the fourth Überfall or once Micha ended the
+ * game with his twelfth Stammeskarte, then 'result' after „Auswerten“. Andy has no step of his own: his Einsetzwurf happens within
  * the action that makes it his turn.
  */
 export function currentStep(state) {
   if (state.overviewDue) return 'overview';
+  if (state.evaluation) return 'result';
+  if (state.endedWithTwelfthCard) return 'gameOver';
   if (state.raidDue) return pastLastRound(state) ? 'finalRaid' : 'raid';
   if (pastLastRound(state)) return 'gameOver';
   return nextPlacer(state) ? 'micha' : 'roundEnd';
@@ -113,13 +120,14 @@ export function currentStep(state) {
 
 /**
  * The phase of the Partie (GLOSSARY.md): 'preparation' in the Übersicht,
- * 'roundPlay' from round 1 up to and including the fourth Überfall, 'gameEnd' after it.
+ * 'roundPlay' from round 1 up to and including the fourth Überfall, 'gameEnd' after
+ * it or after the twelfth Stammeskarte.
  * The Einstellungen belong to the Vorbereitung too, but come before a game exists.
  */
 export function currentPhase(state) {
   const step = currentStep(state);
   if (step === 'overview') return 'preparation';
-  return step === 'gameOver' ? 'gameEnd' : 'roundPlay';
+  return step === 'gameOver' || step === 'result' ? 'gameEnd' : 'roundPlay';
 }
 
 /**
@@ -128,8 +136,21 @@ export function currentPhase(state) {
  */
 const pastLastRound = (state) => state.round > LAST_ROUND;
 
-/** The round for the Rundenanzeige, or null from the fourth Überfall on (the UI shows „Spielende“). */
-export const shownRound = (state) => (pastLastRound(state) ? null : state.round);
+/**
+ * The round for the Rundenanzeige, or null from the fourth Überfall on and
+ * throughout the Spielende (the UI shows „Spielende“).
+ */
+export const shownRound = (state) =>
+  pastLastRound(state) || currentPhase(state) === 'gameEnd' ? null : state.round;
+
+/**
+ * The Rundenbonus in the Spielende: 12 − round when Micha ended the game with
+ * his twelfth Stammeskarte, 0 after the last round; null before the Spielende.
+ */
+export function roundBonus(state) {
+  if (currentPhase(state) !== 'gameEnd') return null;
+  return state.endedWithTwelfthCard ? LAST_ROUND - state.round : 0;
+}
 
 const START_NOTE = { micha: 'michaStarts', andy: 'andyStarts' };
 
@@ -140,12 +161,13 @@ const START_NOTE = { micha: 'michaStarts', andy: 'andyStarts' };
  */
 export function statusNote(state) {
   const step = currentStep(state);
-  if (step === 'gameOver') return null;
+  if (currentPhase(state) === 'gameEnd') return null;
   return step === 'roundEnd' ? 'discardAndyCards' : START_NOTE[state.startPlayer];
 }
 
-/** The one action that moves the game on from each step; none once the game is over. */
+/** The one action that moves the game on from each step; none once the Ergebnis shows. */
 const ACTION_FOR_STEP = {
+  gameOver: 'evaluate',
   overview: 'startGame',
   raid: 'raidPaid',
   finalRaid: 'raidPaid',
@@ -153,9 +175,60 @@ const ACTION_FOR_STEP = {
   roundEnd: 'endRound',
 };
 
-/** The action type that moves the game on, or null once the game is over. */
+/** The action type that moves the game on, or null once the Ergebnis shows. */
 export function nextAction(state) {
   return ACTION_FOR_STEP[currentStep(state)] ?? null;
+}
+
+/**
+ * Whether Micha can end the game with his twelfth Stammeskarte: only at the
+ * Rundenende, where he lays out Stammeskarten; the game ends with that round.
+ */
+export const canEndWithTwelfthCard = (state) => currentStep(state) === 'roundEnd';
+
+/**
+ * The Aufgaben Micha ticks at the Spielende: every Aufgabe but the
+ * Siegpunktaufgabe, which the app checks from his Siegpunkte. The Hindernis is
+ * no Aufgabe and never in it. Empty before the Spielende.
+ */
+export function checklist(state) {
+  if (currentPhase(state) !== 'gameEnd') return [];
+  return state.tasks.filter((task) => task.area !== 'victoryPoints');
+}
+
+/**
+ * „Auswerten“ carries Michas Siegpunkte, a whole number from 0, and the areas of
+ * the Aufgaben he ticked, each one of the checklist.
+ */
+function validEvaluation(state, { victoryPoints, fulfilled }) {
+  if (!Number.isInteger(victoryPoints) || victoryPoints < 0) {
+    throw new Error(`Siegpunkte must be a whole number from 0: ${victoryPoints}`);
+  }
+  const areas = checklist(state).map((task) => task.area);
+  const unknown = fulfilled.filter((area) => !areas.includes(area));
+  if (unknown.length > 0) throw new Error(`Not on the checklist: ${unknown.join(', ')}`);
+  return { victoryPoints, fulfilled: [...fulfilled] };
+}
+
+/**
+ * The Ergebnis after „Auswerten“, null before: Sieg if Siegpunkte plus
+ * Rundenbonus reach the Siegpunktaufgabe and every further Aufgabe is ticked,
+ * otherwise Niederlage. Each Aufgabe comes with whether it is fulfilled.
+ */
+export function result(state) {
+  if (!state.evaluation) return null;
+  const { victoryPoints, fulfilled } = state.evaluation;
+  const bonus = roundBonus(state);
+  const resultTasks = state.tasks.map((task) => ({
+    ...task,
+    fulfilled: task.area === 'victoryPoints' ? victoryPoints + bonus >= task.points : fulfilled.includes(task.area),
+  }));
+  return {
+    victory: resultTasks.every((task) => task.fulfilled),
+    victoryPoints,
+    roundBonus: bonus,
+    tasks: resultTasks,
+  };
 }
 
 function expectNextAction(state, actionType) {
@@ -224,6 +297,13 @@ function actionResult(state, action) {
     case 'raidPaid':
       expectNextAction(state, action.type);
       return { ...state, raidDue: false };
+    case 'evaluate':
+      expectNextAction(state, action.type);
+      return { ...state, evaluation: validEvaluation(state, action) };
+    // The second way on from the Rundenende, besides „Runde beenden“.
+    case 'twelfthCard':
+      if (!canEndWithTwelfthCard(state)) throw new Error(`twelfthCard not allowed at step ${currentStep(state)}`);
+      return { ...state, endedWithTwelfthCard: true };
     default:
       throw new Error(`Unknown action: ${action.type}`);
   }

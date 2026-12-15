@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { applyAction, currentStep, newGame, nextAction, shownRound, statusNote, tasks } from '../src/game.js';
-import { ANDY_STARTS, MICHA_STARTS, fixedDie } from './helpers.js';
+import { ANDY_STARTS, MICHA_STARTS, fixedDie, nextButtonAction } from './helpers.js';
 
 /** A new game whose Siegpunktaufgabe roll is the given number. */
 const gameWithVictoryRoll = (roll) => newGame({}, fixedDie(MICHA_STARTS, roll));
@@ -260,11 +260,12 @@ describe('Aufgaben-Ansicht', () => {
       ]);
       expect(game).toEqual(snapshot);
 
-      if (!nextAction(game)) break;
-      game = applyAction(game, { type: nextAction(game) }, die);
+      const action = nextButtonAction(game);
+      if (!action) break;
+      game = applyAction(game, action, die);
     }
 
-    expect([...seenSteps].sort()).toEqual(['finalRaid', 'gameOver', 'micha', 'overview', 'raid', 'roundEnd']);
+    expect([...seenSteps].sort()).toEqual(['finalRaid', 'gameOver', 'micha', 'overview', 'raid', 'result', 'roundEnd']);
   });
 });
 

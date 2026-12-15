@@ -1,6 +1,6 @@
 // Shared test helpers: fixed dice for the Spiellogik seam.
 
-import { applyAction, newGame } from '../src/game.js';
+import { applyAction, newGame, nextAction } from '../src/game.js';
 
 /** Start roll: even → Micha places first, odd → Andy. */
 export const MICHA_STARTS = 2;
@@ -26,3 +26,13 @@ const ANY_VICTORY_ROLL = 6;
  */
 export const startedGame = (startRoll, ...andyRolls) =>
   applyAction(newGame({}, fixedDie(startRoll, ANY_VICTORY_ROLL)), { type: 'startGame' }, fixedDie(...andyRolls));
+
+/**
+ * The action of the Weiter-Knopf for this step, as the UI sends it: „Auswerten“
+ * carries Siegpunkte and ticked Aufgaben, here 0 and none. Null once the Ergebnis shows.
+ */
+export function nextButtonAction(game) {
+  const type = nextAction(game);
+  if (type === 'evaluate') return { type, victoryPoints: 0, fulfilled: [] };
+  return type && { type };
+}
