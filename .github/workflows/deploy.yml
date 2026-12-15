@@ -5,6 +5,7 @@ name: Deploy
 on:
   push:
     branches: [main]
+  # Von Hand, etwa für den ersten Deploy nach dem Umstellen der Pages-Quelle.
   workflow_dispatch:
 
 permissions:
@@ -32,9 +33,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: package.json
-      - name: Versionsnummer = kurze Commit-SHA
+      - name: Set version to short commit SHA
         run: node scripts/bump-version.mjs "${GITHUB_SHA::7}"
-      - name: Seite zusammenstellen
+      - name: Collect site files
         run: |
           mkdir _site
           cp -r index.html style.css src assets _site/

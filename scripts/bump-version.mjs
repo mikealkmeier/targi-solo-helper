@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 export const bumpVersion = (text, version) => text.replace(/\?v=[\w-]+/g, `?v=${version}`);
 
 /** The given version, or else the time `now` in UTC down to the minute (YYYYMMDDhhmm). */
-export const versionFrom = (arg, now) => arg || now.toISOString().replace(/\D/g, '').slice(0, 12);
+export const versionFrom = (version, now) => version || now.toISOString().replace(/\D/g, '').slice(0, 12);
 
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
 if (isMain) {
